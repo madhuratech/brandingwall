@@ -1,0 +1,517 @@
+@extends('user.layouts.layout', ['visible' => true])
+
+@section('content')
+    <div class="container py-4 py-lg-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Flash Sale Header - Improved -->
+                <div
+                    class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
+                    <div class="mb-3 mb-md-0">
+                        <nav aria-label="breadcrumb" class="mb-2">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="{{ route('user.flashsales.index') }}"
+                                        class="text-decoration-none">Flash Sales</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">{{ $flashsale->title }}</li>
+                            </ol>
+                        </nav>
+                        <h1 class="h2 mb-1">{{ $flashsale->title }}</h1>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                            @if($flashsale->company)
+                                <div class="mb-4">
+                                    <a href="{{ URL::to('brandflashsale/' .$flashsale->company->user_id) }}" 
+                                    class="btn btn-outline-primary">
+                                        <i class="fas fa-store me-2"></i> Visit {{ $flashsale->company->company_name }}
+                                    </a>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="d-flex flex-column align-items-end">
+    <span class="badge bg-danger rounded-pill px-3 py-2 mb-2" style="color:#fff">
+        <i class="fas fa-bolt me-1"></i>
+        @if($currentLevel->discount_type == 'percentage')
+            {{ $currentLevel->discount }}% OFF
+        @else
+            @php
+                // Calculate discount amount for fixed type
+                $discountAmount = $currentLevel->actual_price - $currentLevel->offer_price;
+                // Calculate equivalent percentage for display
+                $discountPercentage = round(($discountAmount / $currentLevel->actual_price) * 100);
+            @endphp
+            {{ $discountPercentage }}% OFF
+        @endif
+    </span>
+</div>
+                </div>
+
+                <!-- Sale Banner - Improved -->
+                <div class="banner-container mb-4 rounded-3 overflow-hidden" style="height: 300px;">
+                    @if ($flashsale->offer_banner)
+                        <img src="{{ asset($flashsale->offer_banner) }}" alt="{{ $flashsale->title }}"
+                            class="h-100 w-100 object-fit-cover"
+                            onerror="this.onerror=null;this.src='{{ asset('images/default-banner.jpg') }}'">
+                    @endif
+                </div>
+
+                <!-- Price Display - Improved -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h3 class="text-danger fw-bold mb-0">Rs.{{ number_format($currentLevel->offer_price, 2) }}</h3>
+                                <del class="text-muted">Rs.{{ number_format($currentLevel->actual_price, 2) }}</del>
+                                <div class="mt-1">
+                                    <small class="text-success">
+                                        <i class="fas fa-wallet me-1"></i>
+                                        Save Rs.{{ number_format($currentLevel->actual_price - $currentLevel->offer_price, 2) }}
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <div class="d-flex align-items-center justify-content-end mb-1">
+                                    <div class="me-2">
+                                        <i class="fas fa-fire text-warning"></i>
+                                    </div>
+                                    <div>
+                                        <small class="d-block text-muted">HOT DEAL</small>
+                                        <small class="d-block fw-bold">Limited Time Offer</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p>{{ $flashsale->description }}</p> 
+                <!-- Progress Bar - Improved -->
+                @php
+                    $totalSlots = $flashsale->levels->sum('total_slots');
+                    $bookedSlots = $totalSlots - $flashsale->levels->sum('available_slots');
+                    $percentage = $totalSlots > 0 ? ($bookedSlots / $totalSlots) * 100 : 0;
+                @endphp
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-bold">Deal Progress</span>
+                            <span class="text-danger fw-bold">{{ intval($percentage) }}% booked</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-danger progress-bar-striped progress-bar-animated"
+                                role="progressbar" style="width: {{ $percentage }}%" aria-valuenow="{{ $percentage }}"
+                                aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-2 small text-muted">
+                            <span><i class="fas fa-ticket-alt me-1"></i> {{ $bookedSlots }} booked</span>
+                            <span><i class="fas fa-clock me-1"></i> {{ $totalSlots - $bookedSlots }} remaining</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Countdown Timer - Improved -->
+                <div class="card border-danger border-2 mb-4 countdown-section">
+                    <div class="card-body text-center bg-light bg-opacity-10">
+                        <h5 class="mb-3 text-danger"><i class="fas fa-stopwatch me-2"></i>Deal Ends In:</h5>
+                        <div class="d-flex justify-content-center">
+                            <div class="countdown-item text-center mx-2">
+                                <div class="countdown-value bg-danger text-white rounded p-2 fw-bold fs-4">00</div>
+                                <div class="countdown-label small text-muted mt-1">Days</div>
+                            </div>
+                            <div class="countdown-separator px-1 d-flex align-items-center text-danger fw-bold">:</div>
+                            <div class="countdown-item text-center mx-2">
+                                <div class="countdown-value bg-danger text-white rounded p-2 fw-bold fs-4">00</div>
+                                <div class="countdown-label small text-muted mt-1">Hrs</div>
+                            </div>
+                            <div class="countdown-separator px-1 d-flex align-items-center text-danger fw-bold">:</div>
+                            <div class="countdown-item text-center mx-2">
+                                <div class="countdown-value bg-danger text-white rounded p-2 fw-bold fs-4">00</div>
+                                <div class="countdown-label small text-muted mt-1">Min</div>
+                            </div>
+                            <div class="countdown-separator px-1 d-flex align-items-center text-danger fw-bold">:</div>
+                            <div class="countdown-item text-center mx-2">
+                                <div class="countdown-value bg-danger text-white rounded p-2 fw-bold fs-4">00</div>
+                                <div class="countdown-label small text-muted mt-1">Sec</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Levels Section - Improved -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fas fa-layer-group me-2"></i>Available Levels</h5>
+                        <small class="text-muted">{{ $flashsale->levels->count() }} levels available</small>
+                    </div>
+                    <div class="card-body">
+                        @foreach ($flashsale->levels as $level)
+                            <div
+                                class="level-card mb-3 border rounded-3 p-3 {{ $level->available_slots > 0 && $thisLevelAvailable($flashsale, $level) ? 'border-primary' : 'border-light' }}">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div>
+                                        <h6 class="mb-0 fw-bold d-flex align-items-center">
+                                            <span class="badge  me-2">{{ $level->level_order }}</span>
+                                            {{ $level->name }}
+                                        </h6>
+                                        <small class="text-muted">
+                                            <i class="fas fa-ticket-alt me-1"></i>
+                                            {{ $level->available_slots }} of {{ $level->total_slots }} slots available
+                                        </small>
+                                    </div>
+                                    <div class="text-end">
+                                        <span
+                                            class="badge text-danger rounded-pill px-3 py-2 fs-6">Rs.{{ number_format($level->offer_price, 2) }}</span>
+                                    </div>
+                                </div>
+
+                                @if ($level->available_slots > 0)
+                                    <div class="progress mb-3" style="height: 6px;">
+                                        @php
+                                            $levelPercentage =
+                                                (($level->total_slots - $level->available_slots) /
+                                                    $level->total_slots) *
+                                                100;
+                                        @endphp
+                                        <div class="progress-bar bg-success" role="progressbar"
+                                            style="width: {{ $levelPercentage }}%" aria-valuenow="{{ $levelPercentage }}"
+                                            aria-valuemin="0" aria-valuemax="100">
+                                        </div>
+                                    </div>
+                                @endif
+
+                                <div class="d-flex justify-content-between align-items-center">
+                                    @if ($level->available_slots > 0 && $thisLevelAvailable($flashsale, $level))
+                                        <button class="btn btn-primary guest-booking-btn flex-grow-1 me-2"
+                                            data-level="{{ $level->id }}" data-max="{{ $level->available_slots }}">
+                                            <i class="fas fa-calendar-check me-2"></i>Book Now
+                                        </button>
+                                    @elseif($level->available_slots == 0)
+                                        <span class="badge bg-danger text-white py-2 w-100">
+                                            <i class="fas fa-times-circle me-1"></i> Sold Out
+                                        </span>
+                                    @else
+                                        <span class="badge bg-warning text-dark py-2 w-100">
+                                            <i class="fas fa-lock me-1"></i> Complete previous level first
+                                        </span>
+                                    @endif
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Column -->
+            <div class="col-lg-4">
+                <!-- Quick Stats Card -->
+                <div class="card border-0 shadow-sm mb-4 sticky-top" style="top: 20px;">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Quick Stats</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                                <span class="text-muted"><i class="fas fa-layer-group me-2"></i>Total Levels</span>
+                                <span class="fw-bold">{{ $flashsale->levels->count() }}</span>
+                            </li>
+                            <li class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                                <span class="text-muted"><i class="fas fa-ticket-alt me-2"></i>Total Slots</span>
+                                <span class="fw-bold">{{ $totalSlots }}</span>
+                            </li>
+                            <li class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                                <span class="text-muted"><i class="fas fa-check-circle me-2"></i>Booked Slots</span>
+                                <span class="fw-bold text-danger">{{ $bookedSlots }}</span>
+                            </li>
+                            <li class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                                <span class="text-muted"><i class="fas fa-clock me-2"></i>Remaining Slots</span>
+                                <span class="fw-bold text-success">{{ $totalSlots - $bookedSlots }}</span>
+                            </li>
+                           <li class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                            <span class="text-muted"><i class="fas fa-percentage me-2"></i>Discount</span>
+                            <span class="fw-bold text-danger">
+                                @if($currentLevel->discount_type == 'percentage')
+                                    {{ $currentLevel->discount }}% OFF
+                                @else
+                                    @php
+                                        // Calculate discount amount for fixed type
+                                        $discountAmount = $currentLevel->actual_price - $currentLevel->offer_price;
+                                        // Calculate equivalent percentage for display
+                                        $discountPercentage = round(($discountAmount / $currentLevel->actual_price) * 100);
+                                    @endphp
+                                    {{ $discountPercentage }}% OFF
+                                @endif
+                            </span>
+                        </li>
+                        </ul>
+
+                    </div>
+                </div>
+
+                <!-- Safety Tips Card -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0"><i class="fas fa-shield-alt me-2"></i>Safety Tips</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-2 d-flex">
+                                <span class="badge bg-primary rounded-circle me-2"
+                                    style="width: 24px; height: 24px; line-height: 24px;color:#fff;padding-top: 1px;">1</span>
+                                <span>&nbsp; Never pay outside the platform</span>
+                            </li>
+                            <li class="mb-2 d-flex">
+                                <span class="badge bg-primary rounded-circle me-2"
+                                    style="width: 24px; height: 24px; line-height: 24px;color:#fff;padding-top: 1px;">2</span>
+                                <span>&nbsp; Check seller ratings before booking</span>
+                            </li>
+                            <li class="mb-2 d-flex">
+                                <span class="badge bg-primary rounded-circle me-2"
+                                    style="width: 24px; height: 24px; line-height: 24px;color:#fff;padding-top: 1px;">3</span>
+                                <span>&nbsp; Read terms and conditions carefully</span>
+                            </li>
+                            <li class="d-flex">
+                                <span class="badge bg-primary rounded-circle me-2"
+                                    style="width: 24px; height: 24px; line-height: 24px;color:#fff;padding-top: 1px;">4</span>
+                                <span>&nbsp; Report suspicious activity immediately</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guest Booking Modal - Improved -->
+    <!-- Guest Booking Modal - Improved -->
+<div class="modal fade" id="guestBookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="guestBookingForm" action="{{ route('user.flashsales.book', $flashsale) }}" method="POST">
+                @csrf
+                <input type="hidden" name="level_id" value="">
+                <input type="hidden" name="quantity" value="1">
+                <input type="hidden" name="additional_quantity" value="0">
+                <input type="hidden" name="total_price" value="0">
+                
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-calendar-check me-2"></i>Complete Your Booking
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="alert alert-info mb-4">
+                        <i class="fas fa-info-circle me-2"></i> All fields are required for booking confirmation.
+                    </div>
+                    
+                    <!-- Full Name Field -->
+                    <div class="mb-3">
+                        <label for="fullName" class="form-label fw-bold">Full Name *</label>
+                        <input type="text" id="fullName" name="name" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <!-- Email Field -->
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-bold">Email *</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <!-- Phone Field -->
+                    <div class="mb-3">
+                        <label for="phone" class="form-label fw-bold">Phone *</label>
+                        <input type="tel" id="phone" name="phone" class="form-control" placeholder="Enter your phone number" required>
+                    </div>
+                    
+                    <!-- Quantity Field -->
+                    <div class="mb-3">
+                        <label for="quantity" class="form-label fw-bold">Quantity *</label>
+                        <input type="number" id="quantity" class="form-control quantity-input" min="1" value="1" required readonly>
+                    </div>
+                    
+                    <!-- Additional Order Checkbox -->
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="additionalOrderCheck">
+                        <label class="form-check-label fw-bold" for="additionalOrderCheck">Add Additional Order</label>
+                    </div>
+                    
+                    <!-- Additional Quantity Field (Hidden by default) -->
+                    <div id="additionalQuantityField" class="mb-3" style="display: none;">
+                        <label for="additional_quantity" class="form-label fw-bold">Additional Quantity *</label>
+                        <input type="number" id="additional_quantity" class="form-control" min="1" value="1">
+                        <small class="text-muted">Additional price: Rs.{{ number_format($flashsale->additional_order_price, 2) }} per item</small>
+                    </div>
+                    
+                    <!-- Price Summary -->
+                    <div class="card border-0 bg-light mt-3">
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold">Order Summary</h6>
+                            <div class="d-flex justify-content-between">
+                                <span>Base Price:</span>
+                                <span id="basePriceText">Rs.{{ number_format($currentLevel->offer_price, 2) }}</span>
+                            </div>
+                            <div id="additionalPriceRow" style="display: none;">
+                                <div class="d-flex justify-content-between">
+                                    <span>Additional Items:</span>
+                                    <span id="additionalPriceText">Rs.0.00</span>
+                                </div>
+                            </div>
+                            <hr class="my-2">
+                            <div class="d-flex justify-content-between fw-bold">
+                                <span>Total Price:</span>
+                                <span id="totalPriceText">Rs.{{ number_format($currentLevel->offer_price, 2) }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check me-1"></i> Confirm Booking
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@endsection
+
+
+@stack('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+    // Get the offer_end_time from PHP (format: 'H:i:s')
+    const offerEndTime = @json($flashsale->offer_end_time);
+    
+    // Create today's date with the offer end time
+    const today = new Date();
+    const [hours, minutes, seconds] = offerEndTime.split(':');
+    
+    const endDate = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate(),
+        parseInt(hours),
+        parseInt(minutes),
+        parseInt(seconds)
+    );
+
+    // Verify the date is valid
+    if (isNaN(endDate.getTime())) {
+        console.error("Invalid date format!");
+        document.querySelector('.countdown-section').innerHTML =
+            '<div class="alert alert-warning">Countdown unavailable</div>';
+        return;
+    }
+
+    function updateCountdown() {
+        const now = new Date();
+        const diff = endDate - now;
+
+        if (diff <= 0) {
+            document.querySelector('.countdown-section').innerHTML =
+                '<div class="alert alert-danger">Today\'s flash sale has ended</div>';
+            clearInterval(timer);
+            return;
+        }
+
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        const values = document.querySelectorAll('.countdown-value');
+        if (values.length === 4) {
+            // Days will always be 00 since it's same-day
+            values[0].textContent = '00'; 
+            values[1].textContent = String(hours).padStart(2, '0');
+            values[2].textContent = String(minutes).padStart(2, '0');
+            values[3].textContent = String(seconds).padStart(2, '0');
+        }
+    }
+
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+
+    // Guest Booking Modal
+        document.querySelectorAll('.guest-booking-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const modal = new bootstrap.Modal(document.getElementById('guestBookingModal'));
+            const form = document.getElementById('guestBookingForm');
+            const levelId = this.dataset.level;
+            const maxQuantity = parseInt(this.dataset.max);
+            
+            // Set the level ID
+            form.querySelector('input[name="level_id"]').value = levelId;
+            
+            // Reset form fields
+            form.querySelector('#quantity').value = 1;
+            form.querySelector('#additionalOrderCheck').checked = false;
+            form.querySelector('#additional_quantity').value = 1;
+            document.getElementById('additionalQuantityField').style.display = 'none';
+            document.getElementById('additionalPriceRow').style.display = 'none';
+            
+            // Set max quantity
+            form.querySelector('#quantity').max = maxQuantity;
+            form.querySelector('#additional_quantity').max = maxQuantity;
+            
+            // Calculate initial price
+            calculateTotalPrice();
+            
+            modal.show();
+        });
+    });
+
+    // Additional order checkbox handler
+    document.getElementById('additionalOrderCheck').addEventListener('change', function() {
+        const additionalField = document.getElementById('additionalQuantityField');
+        const additionalPriceRow = document.getElementById('additionalPriceRow');
+        
+        if (this.checked) {
+            additionalField.style.display = 'block';
+            additionalPriceRow.style.display = 'flex';
+        } else {
+            additionalField.style.display = 'none';
+            additionalPriceRow.style.display = 'none';
+            document.getElementById('additional_quantity').value = 0;
+        }
+        
+        calculateTotalPrice();
+    });
+
+    // Quantity change handlers
+    document.getElementById('quantity').addEventListener('change', function() {
+        calculateTotalPrice();
+    });
+
+    document.getElementById('additional_quantity').addEventListener('change', function() {
+        calculateTotalPrice();
+    });
+
+    // Calculate total price function
+    function calculateTotalPrice() {
+        const quantity = parseInt(document.getElementById('quantity').value) || 0;
+        const additionalQuantity = document.getElementById('additionalOrderCheck').checked 
+            ? parseInt(document.getElementById('additional_quantity').value) || 0 
+            : 0;
+        
+        const offerPrice = {{ $currentLevel->offer_price }};
+        const additionalPrice = {{ $flashsale->additional_order_price ?? 0 }};
+        
+        const basePrice = quantity * offerPrice;
+        const additionalTotal = additionalQuantity * additionalPrice;
+        const totalPrice = basePrice + additionalTotal;
+        
+        // Update displayed prices
+        document.getElementById('basePriceText').textContent = `Rs.${basePrice.toFixed(2)}`;
+        document.getElementById('additionalPriceText').textContent = `Rs.${additionalTotal.toFixed(2)}`;
+        document.getElementById('totalPriceText').textContent = `Rs.${totalPrice.toFixed(2)}`;
+        
+        // Update hidden form fields
+        document.querySelector('input[name="quantity"]').value = quantity;
+        document.querySelector('input[name="additional_quantity"]').value = additionalQuantity;
+        document.querySelector('input[name="total_price"]').value = totalPrice;
+    }
+});
+</script>

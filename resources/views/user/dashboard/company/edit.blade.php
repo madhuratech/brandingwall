@@ -1,0 +1,155 @@
+@extends('user.layouts.layout', ['visible' => true])
+@section('content')
+    <div class="page-content">
+        <div class="container">
+            @include('user.dashboard.includes.nav-header', ['user' => auth()->guard('web')->user()])
+            @if (session('info'))
+                <div class="alert alert-info" role="alert">
+                    <h4 class="alert-heading">Please Note. Info!</h4>
+                    {{ session('info') }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            @endif
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="widget widget-user-about">
+                        <div class="block-box post-input-tab custom-tab">
+                           
+                            
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active">
+                                    
+                                    {{ Form::model($model, ['route' => USER_ROUTE_NAME_PREFIX . '.dashboard.profile.personal', 'method' => 'POST', 'files' => true, 'id' => 'profile']) }}
+                                    <div class="form-row">
+                                        {{ Form::hidden('user_id', $model->user_id) }}
+                                        <div class="form-group col-md-6">
+                                            {{ Form::label('name', 'User name') }}
+                                            {{ Form::text('name', $model->name, ['class' => 'form-control', 'placeholder' => 'User Name']) }}
+                                        </div>
+                                       
+                                        <div class="form-group col-md-6">
+                                            {{ Form::label('email', 'Email Address') }}
+                                            {{ Form::text('email', $model->email, ['class' => 'form-control', 'placeholder' => 'Email Address']) }}
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            {{ Form::label('phone_number', 'Phone Number') }}
+                                            {{ Form::number('phone_number', $model->phone_number, ['class' => 'form-control', 'placeholder' => 'Phone Number']) }}
+                                        </div>
+                                      
+                                         <div class="form-group col-md-6">
+                                            {{ Form::label('cover_img', 'Cover Image (W: 1170px, H: 340px)') }}
+                                            {{ Form::file('cover_img', ['class' => 'form-control', 'placeholder' => 'Cover Iamge']) }}
+                                        </div> 
+                                      
+                                        <div class="form-group col-md-6">
+                                            {{ Form::label('profile_img', 'Profile Picture (W: 115px, H:115px)') }}
+                                            {{ Form::file('profile_img', ['class' => 'form-control', 'placeholder' => 'Profile Picture']) }}
+                                        </div>
+                                       <div class="form-group col-md-6">
+                                            {{ Form::label('facebook_link', 'Facebook Link') }}
+                                            {{ Form::text('facebook_link', $model->facebook_link, ['class' => 'form-control', 'placeholder' => 'Facebook Link']) }}
+                                        </div>
+                                        <div class="form-row">
+                                            {{ Form::hidden('user_id', $model->user_id) }}
+                                            <div class="form-group col-md-6">
+                                                {{ Form::label('country_id', 'Select Country') }}
+                                                {{ Form::select('country_id', $countryList, $model->country_id, ['class' => 'custom-select', 'id' => 'country_dropdown', 'placeholder' => 'Select Country']) }}
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                {{ Form::label('state_id', 'Select State') }}
+                                                {{ Form::select('state_id', $stateList, $model->state_id, ['class' => 'custom-select', 'id' => 'state_dropdown', 'placeholder' => 'Select State']) }}
+                                            </div>
+    
+                                            <div class="form-group col-md-6">
+                                                {{ Form::label('city_id', 'Select City') }}
+                                                {{ Form::select('city_id', $cityList, $model->city_id, ['class' => 'custom-select', 'id' => 'city_dropdown', 'placeholder' => 'Select City']) }}
+                                            </div>
+    
+                                            <div class="form-group col-md-6">
+                                                {{ Form::label('address_line_1', 'Address Line 1') }}
+                                                {{ Form::text('address_line_1', $model->address_line_1, ['class' => 'form-control', 'placeholder' => 'Address Line 1']) }}
+                                            </div>
+    
+                                            <div class="form-group col-md-6">
+                                                {{ Form::label('address_line_2', 'Address Line 2') }}
+                                                {{ Form::text('address_line_2', $model->address_line_2, ['class' => 'form-control', 'placeholder' => 'Address Line 2']) }}
+                                            </div>
+    
+                                            <div class="form-group col-md-6">
+                                                {{ Form::label('pincode', 'Pincode') }}
+                                                {{ Form::text('pincode', $model->pincode, ['class' => 'form-control', 'placeholder' => 'Pincode']) }}
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    <div class="mt-4">
+                                        <button type="reset" class="btn btn-secondary">Reset</button>
+                                        <button type="submit" class="btn btn-primary float-right">Submit</button>
+                                    </div>
+                                    {{ Form::close() }}
+                                </div>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+        <script>
+            $(document).ready(function() {
+
+                $('#country_dropdown').change(function(e) {
+                    let value = $(this).val();
+                    loadStates(value)
+                });
+                $('#state_dropdown').change(function(e) {
+                    let value = $(this).val();
+                    loadCities(value);
+                });
+
+                function loadStates(countryId) {
+                    $("#state_dropdown").find('option').remove();
+                    $.ajax({
+                        url: "{{ route(USER_ROUTE_NAME_PREFIX . '.state.index') }}",
+                        type: 'GET',
+                        data: {
+                            country_id: countryId
+                        },
+                        success: function(data) {
+                            $.each(data, function(key, value) {
+                                $('#state_dropdown')
+                                    .append($("<option></option>")
+                                        .attr("value", value.id)
+                                        .text(value.text));
+                            });
+                            loadCities($("#state_dropdown").val());
+                        }
+                    });
+                }
+
+                function loadCities(stateId) {
+                    $("#city_dropdown").find('option').remove();
+                    $.ajax({
+                        url: "{{ route(USER_ROUTE_NAME_PREFIX . '.city.index') }}",
+                        type: 'GET',
+                        data: {
+                            state_id: stateId
+                        },
+                        success: function(data) {
+                            $.each(data, function(key, value) {
+                                $('#city_dropdown')
+                                    .append($("<option></option>")
+                                        .attr("value", value.id)
+                                        .text(value.text));
+                            });
+                        }
+                    });
+                }
+            });
+        </script>
+      
+@endsection

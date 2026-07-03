@@ -1,0 +1,191 @@
+@font-face {
+  font-family: 'Bamini Plain';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Bamini Plain'), url('fonts/Bamini.woff') format('woff');
+}
+.tamil-font {
+  font-family: "Bamini Plain";
+}
+
+/* The switch - the box around the slider */
+.switch {
+position: relative;
+display: inline-block;
+width: 60px;
+height: 34px;
+}
+
+/* Hide default HTML checkbox */
+.switch input {
+opacity: 0;
+width: 0;
+height: 0;
+}
+
+/* The slider */
+.slider {
+position: absolute;
+cursor: pointer;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background-color: #ccc;
+-webkit-transition: .4s;
+transition: .4s;
+}
+
+.slider:before {
+position: absolute;
+content: "";
+height: 26px;
+width: 26px;
+left: 4px;
+bottom: 4px;
+background-color: white;
+-webkit-transition: .4s;
+transition: .4s;
+}
+
+input:checked + .slider {
+background-color: #4e73df;
+}
+
+input:focus + .slider {
+box-shadow: 0 0 1px #4e73df;
+}
+
+input:checked + .slider:before {
+-webkit-transform: translateX(26px);
+-ms-transform: translateX(26px);
+transform: translateX(26px);
+}
+
+/* Rounded sliders */
+.slider.round {
+border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+.select2-container .select2-selection--single {
+  height: calc(1.5em + .75rem + 2px);
+}
+.select2-container--default .select2-selection--single .select2-selection__rendered{
+  line-height: 36px;
+}
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  top: 6px;
+}
+.select2-container--default .select2-selection--single {
+  border: 1px solid #d1d3e2;
+}
+.select2-container .select2-selection--single .select2-selection__rendered{
+  padding-left: .75rem;
+}
+.select2-container--default .select2-selection--multiple{
+  border: 1px solid #d1d3e2;
+}
+.select2-container {
+  width: 100% !important;
+}
+
+.select2-selection.is-invalid {
+  border-color: #e74a3b;
+  padding-right: calc(1.5em + .75rem);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23e74a3b' viewBox='-2 -2 7 7'%3e%3cpath stroke='%23e74a3b' d='M0 0l3 3m0-3L0 3'/%3e%3ccircle r='.5'/%3e%3ccircle cx='3' r='.5'/%3e%3ccircle cy='3' r='.5'/%3e%3ccircle cx='3' cy='3' r='.5'/%3e%3c/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center right calc(.375em + .1875rem);
+  background-size: calc(.75em + .375rem) calc(.75em + .375rem);
+}
+.select2-selection.is-valid {
+  border-color: #1cc88a;
+  padding-right: calc(1.5em + .75rem);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%231cc88a' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: center right calc(.375em + .1875rem);
+  background-size: calc(.75em + .375rem) calc(.75em + .375rem);
+}
+.select2-container--default .select2-selection--single .select2-selection__rendered{
+  color: #6e707e !important;
+}
+.select2-selection__placeholder{
+  font-size: 1rem;
+  color: #6e707e !important;
+}
+.select2-container--default .select2-search--inline .select2-search__field{
+  font-size: 1rem;
+  color: #6e707e !important;
+}
+
+.select2-container--default .select2-selection--single{
+  border-radius: .35rem;
+}
+
+.datepicker table tr td.new, .datepicker table tr td.old, .datepicker table tr td span.new, .datepicker table tr td span.old{
+  color: #000;
+}
+.datepicker table tr td.day.focused, .datepicker table tr td.day:hover, .datepicker table tr td span.focused, .datepicker table tr td span:hover, .datepicker .datepicker-switch:hover, .datepicker .next:hover, .datepicker .prev:hover, .datepicker tfoot tr th:hover{
+  background: #0b0f24;
+  color:white;
+}
+.datepicker-dropdown{
+  background: #4e73df;
+  color: white;
+}
+.datepicker {
+  padding: .375rem .75rem;
+}
+.hide{
+  display: none;
+}
+.inactiveTab li a{
+  pointer-events: none;
+}
+.top-search-button {
+  z-index: 0;
+}
+
+
+#billing_table .btn-sm {
+    border-color:unset;
+}
+#billing_table thead tr th{
+    text-align: center;
+}
+#billing_table tbody tr td:last-child, #billing_table tfoot tr td:last-child{
+    text-align: right;
+}
+#billing_table tfoot tr td:nth-child(2) {
+    text-align: right;
+    font-weight: 800;
+}
+#billing_table tfoot tr:nth-child(2) td:nth-child(3) .form-control {
+    text-align: right;
+}
+#billing_table tfoot tr td:first-child {
+    border: none;
+}
+
+.cur-pointer {
+    cursor: pointer;
+}
+
+.make_attendance {
+    cursor: pointer;
+    width: max-content;
+}

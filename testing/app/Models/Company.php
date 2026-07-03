@@ -1,0 +1,80 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use App\Traits\UuidGenerator;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Company extends Model
+{
+    use HasFactory, SoftDeletes, UuidGenerator;
+
+    protected $uuid = 'company_id';
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'user_id',
+        'company_name',
+        'title',
+        'business_type',
+        'cover_img',
+        'comapny_logo',
+        'description',
+        'keywords',
+        'registration_certificate',
+        'email',
+        'phone_number',
+        'alternate_phone_number',
+        'gst_pan',
+        'starts_at',
+        'country_id',
+        'state_id',
+        'city_id',
+        'address_line_1',
+        'address_line_2',
+        'pincode',        
+        'youtube_link',
+        'facebook_link',
+        'twitter_link',
+        'linkedin_link',
+        'whatsapp_link',
+        'instagram_link',
+        'website',
+        'steps_completed',
+        'status',
+    ];
+
+    public function country()
+    {
+        return $this->hasOne(Country::class, 'id', 'country_id');
+    }
+
+    public function state()
+    {
+        return $this->hasOne(State::class, 'id', 'state_id');
+    }
+
+    public function city()
+    {
+        return $this->hasOne(City::class, 'id', 'city_id');
+    }
+
+    public function user()
+    {
+        return $this->hasOne(User::class, 'id', 'user_id');
+    }
+    public static function dropdown($countryId = null)
+    {
+        return self::where('status', ITEM_STATUS_ACTIVE)
+        ->when($countryId, function($query) use($countryId) {
+            return $query->where('company_id', $countryId);
+        })->orderBy('company_name')->pluck('company_name', 'id');
+    }
+}

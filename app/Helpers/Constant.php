@@ -1,0 +1,27 @@
+<?php
+
+const HTTP_SUCCESS = 200;
+
+const ITEM_STATUS_ACTIVE = 1;
+const ITEM_STATUS_INACTIVE = 0;
+
+const DISPLAY_DATETIME_FORMAT = 'd M Y h:i a';
+const DISPLAY_DATE_FORMAT = 'd M Y';
+const DB_DATE_FORMAT = 'Y-m-d';
+const DB_DATETIME_FORMAT = 'Y-m-d H:i:s';
+
+const USER_ROUTE_NAME_PREFIX = 'user';
+const USER_ROUTE_PREFIX = 'dashboard';
+const ADMIN_ROUTE_NAME_PREFIX = 'admin';
+const ADMIN_ROUTE_PREFIX = 'admin';
+const SHOP_KEEPER_ROUTE_NAME_PREFIX = 'shopKeeper';
+const SHOP_KEEPER_ROUTE_PREFIX = 'shopkeeper';
+
+const DEFAULT_COUNTRY_ID = 103;
+const DEFAULT_STATE_ID = 31;
+const DEFAULT_CITY_ID = 579;
+
+
+const PACKAGE_PAYMENT_STATUS_PENDING = 0;
+const PACKAGE_PAYMENT_STATUS_APPROVED = 1;
+const PACKAGE_PAYMENT_STATUS_REJECTED = 2;

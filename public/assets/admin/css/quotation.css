@@ -1,0 +1,123 @@
+.clearfix:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+  a {
+    color: #5D6975;
+    text-decoration: underline;
+  }
+
+  body {
+    position: relative;
+    width: 21cm;
+    height: 29.7cm;
+    margin: 0 auto;
+    color: #001028;
+    background: #FFFFFF;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+  }
+
+
+#company {
+    float: left;
+    text-align: left;
+}
+
+#company div {
+    white-space: nowrap;
+    margin-left: 2rem;
+    font-size: 1rem;
+    line-height: 1.3rem;
+}
+
+#subject {
+    margin-bottom: 1rem;
+}
+
+#subject .sub{
+    margin-left: 5rem;
+    font-size: 1rem;
+}
+#subject .sub span{
+    font-weight: bold;
+}
+
+#subject .message{
+    margin-top: 1rem;
+    margin-left: 5rem;
+    font-size: 1rem;
+}
+
+
+main table {
+    width: 100%;
+    /* border-collapse: collapse;
+    border-spacing: 0; */
+    margin-bottom: 20px;
+}
+
+main table tr:nth-child(2n-1) td {
+    background: #F5F5F5;
+}
+
+main table th,
+main table td {
+    text-align: center;
+}
+
+main table th {
+    padding: 5px 20px;
+    /* border: 1px solid #181a1d; */
+    white-space: nowrap;
+    font-weight: normal;
+}
+
+main table .service,
+main table .desc {
+    text-align: left;
+}
+
+main table td {
+    padding: 10px;
+    text-align: center;
+}
+
+main table td.service,
+main table td.desc {
+    vertical-align: top;
+}
+
+main table td.unit,
+main table td.qty,
+main table td.total {
+    font-size: 1rem;
+}
+
+main table td.grand {
+    /* border-top: 1px solid #5D6975; */
+    text-align: right;
+}
+
+#notices div{
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: underline;
+}
+#notices ol {
+    list-style-type: lower-roman;
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.2rem;
+}
+
+footer {
+    width: 100%;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    border-top: 1px solid #C1CED9;
+    margin-top: 3rem;
+    text-align: center;
+}

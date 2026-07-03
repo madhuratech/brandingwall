@@ -1,0 +1,92 @@
+@php
+$routeName = request()->route()->getName();
+@endphp
+<!--=====================================-->
+<!--=        Footer Area Start       	=-->
+<!--=====================================-->
+<footer class="footer-wrap {{ ($routeName !== 'user.community' && $routeName !== 'user.contact') ? 'footer-dashboard' : '' }}">
+    @if($routeName === 'user.community' || $routeName === 'user.contact')
+    <ul class="footer-top-image">
+        <li data-sal="slide-up" data-sal-duration="500" data-sal-delay="400"><img src="{{ asset('assets/user/media/figure/man_5.png') }}"
+                alt="Man"></li>
+        <li data-sal="slide-up" data-sal-duration="500" data-sal-delay="500"><img src="{{ asset('assets/user/media/figure/man_6.png') }}"
+                alt="Man"></li>
+        <li data-sal="slide-up" data-sal-duration="500" data-sal-delay="300"><img src="{{ asset('assets/user/media/figure/man_4.png') }}"
+                alt="Man"></li>
+        <li data-sal="slide-up" data-sal-duration="500" data-sal-delay="600"><img src="{{ asset('assets/user/media/figure/man_7.png') }}"
+                alt="Man"></li>
+        <li data-sal="slide-up" data-sal-duration="500" data-sal-delay="200"><img src="{{ asset('assets/user/media/figure/man_3.png') }}"
+                alt="Man"></li>
+        <li data-sal="slide-up" data-sal-duration="500" data-sal-delay="700"><img src="{{ asset('assets/user/media/figure/man_8.png') }}"
+                alt="Man"></li>
+        <li data-sal="slide-up" data-sal-duration="500" data-sal-delay="100"><img src="{{ asset('assets/user/media/figure/man_2.png') }}"
+                alt="Man"></li>
+        <li data-sal="slide-up" data-sal-duration="500" data-sal-delay="800"><img src="{{ asset('assets/user/media/figure/man_9.png') }}"
+                alt="Man"></li>
+        <li data-sal="slide-up" data-sal-duration="500"><img src="{{ asset('assets/user/media/figure/man_1.png') }}" alt="Man"></li>
+    </ul>
+    @endif
+    <div class="main-footer">
+        <div class="container-fluid">
+            <div class="row row-cols-lg-4 row-cols-sm-2 row-cols-1">
+                <div class="col">
+                    <div class="footer-box">
+                        <div class="footer-logo">
+                            <a href="index.html"><img src="{{ asset('assets/user/media/logo.jpg') }}" alt="Logo"></a>
+                        </div>
+                        <p style="color:#fff";>At BrandingWall, we specialize in creating innovative and impactful design solutions. Our team is dedicated to bringing your brand vision to life with cutting-edge graphics, thoughtful branding strategies, and expert execution.</p>
+                    </div>
+                </div>
+                <div class="col d-flex justify-content-lg-center">
+                    <div class="footer-box">
+                        <h3 class="footer-title">
+                            Important Links
+                        </h3>
+                        <div class="footer-link">
+                            <ul>
+                                <li><a href="{{ route('user.home') }}">Home</a></li>
+                                <li><a href="{{ route('user.about') }}">About us</a></li>
+                                <li><a href="{{URL::to('emart_flash_sale')}}">Emart Flash Sale</a></li>
+                                <li><a href="{{ route('user.contact') }}">Contact</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col d-flex justify-content-lg-center">
+                    <div class="footer-box">
+                        <h3 class="footer-title">
+                            Community
+                        </h3>
+                        <div class="footer-link">
+                            <ul>
+                                <li><a href="{{ route('user.news-feed') }}">NewsFeed</a></li>
+                                <li><a href="{{ route('user.dashboard.profile') }}">Profile</a></li>
+                                <li><a href="javascript:">Friends</a></li>
+                                <li><a href="javascript:">Groups</a></li>
+                                <!-- <li><a href="javascript:">Forums</a></li> -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col d-flex justify-content-lg-center">
+                    <div class="footer-box">
+                        <h3 class="footer-title">
+                            Follow Us on
+                        </h3>
+                        <div class="footer-link">
+                            <ul>
+                                <li><a href="https://www.facebook.com/">Facebook</a></li>
+                                <li><a href="https://www.instagram.com/">Instagram</a></li>
+                                <li><a href="https://www.youtube.com/">Youtube</a></li>
+                                <li><a href="https://www.skype.com/">Skype</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-copyright">Copy © <span class="font-weight-bold">BrandingWall</span> 2025. All Rights Reserved</div>
+    </div>
+</footer>

@@ -1,0 +1,19 @@
+DB Name: emartconsulting_brandingwall
+Username : emartconsulting_brandingwall
+Password : Brand@1994
+
+Login Details
+
+Control Panel URL: https://brandingwall.com/cpanel
+Username : emartconsulting
+Password : l8$APUL3[_ZW
+
+SMTP Details : 
+Mail Driver : smtp
+Mail Host : mail.regetworld.com
+Mail Port : 587
+Mail Username : info@regetworld.com
+Password : BE8ydpX8^nlJ
+Encryption Mode : tls
+
+sudo chmod -R 777 storage

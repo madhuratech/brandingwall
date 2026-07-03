@@ -1,0 +1,10 @@
+.bg-login-image {
+    background:url(../../common/images/reget-logo-blue.png);
+    background-position:center;
+    background-size:cover
+}
+.bg-password-image {
+    background:url(../../common/images/reget-logo-blue.png);
+    background-position:center;
+    background-size:cover
+}
