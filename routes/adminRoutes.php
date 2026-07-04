@@ -101,6 +101,9 @@ Route::prefix(ADMIN_ROUTE_PREFIX)->name(ADMIN_ROUTE_NAME_PREFIX.".")->group(func
                 'members' => MemberController::class,
                 'banners' => BannerController::class
             ]);
+
+            Route::post('members/reset-scorecard', [MemberController::class, 'resetScorecard'])
+                ->name('members.resetScorecard');
         });
     });
 });

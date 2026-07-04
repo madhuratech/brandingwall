@@ -3,7 +3,12 @@
 @section('content')
     <div class="d-flex justify-content-between mb-3">
         <h2></h2>
-        <a href="{{ route('admin.members.create') }}" class="btn btn-primary">+ New Member</a>
+        <div class="d-flex gap-2">
+            <a href="{{ route('admin.members.create') }}" class="btn btn-primary">+ New Member</a>
+            <button type="button" class="btn btn-warning" data-toggle="modal" data-target="#resetScorecardModal">
+                Reset Scorecard
+            </button>
+        </div>
     </div>
 
     @include('admin.layouts.errors')
@@ -47,4 +52,28 @@
         </table>
     </div>
     {{ $members->links() }}
+
+    <!-- Reset Scorecard Modal -->
+    <div class="modal fade" id="resetScorecardModal" tabindex="-1" role="dialog" aria-labelledby="resetScorecardModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="resetScorecardModalLabel">Reset Scorecard</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form method="POST" action="{{ route('admin.members.resetScorecard') }}">
+                    @csrf
+                    <div class="modal-body">
+                        <p>Are you sure you want to reset the scorecard? This action will reset all team and member points to zero and cannot be undone.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                        <button class="btn btn-danger" type="submit">Reset</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 @endsection

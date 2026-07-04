@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers\Admin;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use App\Models\Member;
 use App\Models\Groups;
 use App\Models\Company;
+use App\Models\FlashSaleBooking;
+use App\Models\ScorecardResetLog;
 use App\Http\Requests\Admin\StoreMemberRequest;
 use App\Http\Requests\Admin\UpdateMemberRequest;
 
@@ -18,7 +22,7 @@ class MemberController extends Controller
                 $query->select('id', 'company_name', 'phone_number');
             }
         ])->latest()->paginate(10);
-       
+        
         return view('admin.members.index', compact('members'));
     }
 
@@ -27,7 +31,7 @@ class MemberController extends Controller
         $groups = Groups::pluck('name', 'id');
         $company = Company::whereNotNull('company_name')
                ->get(['id', 'company_name', 'phone_number']);
-      
+       
         return view('admin.members.create', compact('groups','company'));
     }
 
@@ -56,5 +60,23 @@ class MemberController extends Controller
     {
         $member->delete();
         return redirect()->route('admin.members.index')->with('success', 'Member deleted.');
+    }
+
+    public function resetScorecard(Request $request)
+    {
+        $admin = Auth::guard('admin')->user();
+
+        DB::transaction(function () use ($admin) {
+            FlashSaleBooking::query()->update(['points' => 0]);
+
+            ScorecardResetLog::create([
+                'admin_name' => $admin->name,
+                'action' => 'Scorecard Reset',
+                'reset_date' => now(),
+            ]);
+        });
+
+        return redirect()->route('admin.members.index')
+                         ->with('success', 'Scorecard has been reset successfully.');
     }
 }
