@@ -4,7 +4,7 @@
         <!-- Hero Section -->
         @if ($banner)
             <div class="banner-container mb-4">
-                 <a href="{{ $banner->redirect_url }}" target="_blank"><img src="{{ asset('storage/' . $banner->image) }}" alt="{{ $banner->title }}"
+                 <a href="{{ $banner->redirect_url }}" target="_blank"><img src="{{ \App\Services\ImageUploadService::resolveUrl($banner->image) }}" alt="{{ $banner->title }}"
                     class="img-fluid rounded-3"></a>
             </div>
         @endif

@@ -79,7 +79,7 @@
                                                         @foreach ($model->media as $key => $value)
                                                             <li>
                                                                 @if ((int) $value->media_type === 1)
-                                                                    <img src="{{ url('storage/' . $value->media_path) }}"
+                                                                    <img src="{{ \App\Services\ImageUploadService::resolveUrl($value->media_path) }}"
                                                                         alt="{{ $model->article_title }}">
                                                                 @endif
                                                             </li>

@@ -100,6 +100,21 @@ $company = $model;
          <li class="{{ (request()->is('dashboard/package*')) ? 'active' : '' }}"><a href="{{ route(USER_ROUTE_NAME_PREFIX. '.dashboard.package') }}">Packages</a></li>
         <li class="{{ (request()->is('dashboard/transaction*')) ? 'active' : '' }}"><a href="{{ route(USER_ROUTE_NAME_PREFIX. '.dashboard.transaction.index') }}">Transactions</a></li>
         <li><a href="javascript:" data-toggle="modal" data-target="#passwordModalToggle">Change Password</a></li>
+        <li>
+            <a href="{{ URL::to('scorecard') }}" style="display:inline-flex;align-items:center;gap:6px;">
+                <i class="icofont-star" style="color:#f7c948;"></i>
+                Brand Score:
+                <span class="badge badge-primary" style="font-size:13px;padding:4px 10px;border-radius:12px;background:linear-gradient(135deg,#4361ee,#3a0ca3);">
+                    @php
+                        $brandScoreValue = isset($brandScore) ? $brandScore : \Illuminate\Support\Facades\DB::table('flash_sale_bookings')
+                            ->where('company_user_id', auth()->id())
+                            ->whereIn('status', ['pending', 'confirmed'])
+                            ->sum('points');
+                    @endphp
+                    {{ number_format($brandScoreValue) }}
+                </span>
+            </a>
+        </li>
         @elseif((int)$user->account_type === 3)
         <li class="{{ (request()->is('dashboard/profile*')) ? 'active' : '' }}"><a href="{{ route(USER_ROUTE_NAME_PREFIX . '.dashboard.profile') }}">Profile</a></li>
         <li class="{{ (request()->is('dashboard/supplier*')) ? 'active' : '' }}"><a href="{{ route(USER_ROUTE_NAME_PREFIX. '.dashboard.supplier.index') }}">Flash Sale</a></li>

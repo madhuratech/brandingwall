@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\ImageUploadService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -14,6 +15,11 @@ class FlashSale extends Model
         'offer_start_time', 'offer_end_time', 'location_map', 'phone_number',
         'start_date', 'end_date', 'is_active', 'offer_banner', 'user_id', 'description', 'locations', 'otp', 'offer_id'
     ];
+    
+    public function getDiscountTypeAttribute()
+    {
+        return $this->levels->first()?->discount_type ?? 'combo';
+    }
     
     protected $casts = [
         'locations' => 'array',
@@ -43,6 +49,11 @@ class FlashSale extends Model
             return substr($value, 7);
         }
         return $value;
+    }
+
+    public function getOfferBannerUrlAttribute()
+    {
+        return ImageUploadService::resolveUrl($this->offer_banner, 'assets/user/media/user-placeholder.png');
     }
 
     public function company()

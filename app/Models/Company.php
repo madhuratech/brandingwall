@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use App\Services\ImageUploadService;
 use App\Traits\UuidGenerator;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -100,19 +101,11 @@ class Company extends Model
 
     public function getLogoUrlAttribute()
     {
-        if (!$this->company_logo) return asset('assets/user/media/user-placeholder.png');
-        $path = str_starts_with($this->company_logo, 'public/')
-            ? substr($this->company_logo, 7)
-            : $this->company_logo;
-        return asset($path);
+        return ImageUploadService::resolveUrl($this->company_logo, 'assets/user/media/user-placeholder.png');
     }
 
     public function getCoverImgUrlAttribute()
     {
-        if (!$this->cover_img) return asset('assets/user/media/cover-placeholder.png');
-        $path = str_starts_with($this->cover_img, 'public/')
-            ? substr($this->cover_img, 7)
-            : $this->cover_img;
-        return asset($path);
+        return ImageUploadService::resolveUrl($this->cover_img, 'assets/user/media/cover-placeholder.png');
     }
 }

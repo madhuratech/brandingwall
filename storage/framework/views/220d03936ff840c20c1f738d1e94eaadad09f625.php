@@ -8,6 +8,7 @@
     <title>BrandingWall | Social Community</title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="csrf-token" content="<?php echo e(csrf_token()); ?>">
     <!-- Favicon -->
     <link rel="shortcut icon" type="image/x-icon" href="<?php echo e(asset('assets/user/media/favicon.png')); ?>">
     <link rel="stylesheet" href="<?php echo e(asset('assets/user/dependencies/bootstrap/css/bootstrap.min.css')); ?>">
@@ -145,6 +146,11 @@
 
     <script>
         $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
             $('.dropify').dropify();
 
             <?php if(session('success')): ?>
@@ -157,7 +163,7 @@
                 toastr["info"](<?php echo json_encode(session('info')); ?>, "Something went wrong!")
             <?php endif; ?>
 
-            <?php if(!session('zone_id')): ?>
+            <?php if(!session('zone_id') && !(auth()->guard('web')->check() && in_array((int)auth()->guard('web')->user()->account_type, [2, 3])) && !request()->is('dashboard*') && !request()->is('admin*')): ?>
                 $('#zoneModalToggle').modal('show');
             <?php endif; ?>
 

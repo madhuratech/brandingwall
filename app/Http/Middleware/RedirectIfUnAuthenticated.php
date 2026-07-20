@@ -22,6 +22,11 @@ class RedirectIfUnAuthenticated
 
         foreach ($guards as $guard) {
             if (!Auth::guard($guard)->check()) {
+                \Illuminate\Support\Facades\Log::info('AUTH_CHECK_FAIL: Redirecting to login', [
+                    'guard' => $guard,
+                    'url' => $request->fullUrl(),
+                    'session_id' => $request->session() ? $request->session()->getId() : 'N/A'
+                ]);
 
                 switch ($guard) {
                     case 'admin':

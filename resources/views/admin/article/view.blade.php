@@ -206,7 +206,7 @@
 
 							@if((int)$media->media_type === 1)
 
-                            <a href="{{ url('storage/' . $media->media_path) }}" target="_blank" download><img class="card-img-top" src="{{ url('storage/' . $media->media_path) }}" alt="{{ $model->article_title }}"></a>
+                            <a href="{{ \App\Services\ImageUploadService::resolveUrl($media->media_path) }}" target="_blank" download><img class="card-img-top" src="{{ \App\Services\ImageUploadService::resolveUrl($media->media_path) }}" alt="{{ $model->article_title }}"></a>
 
                             
 

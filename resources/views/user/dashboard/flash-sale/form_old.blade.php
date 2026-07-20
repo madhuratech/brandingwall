@@ -74,7 +74,7 @@ $route = $model->exists ? [USER_ROUTE_NAME_PREFIX . '.dashboard.flash-sale.updat
                                                
                                                     <li>
                                                         @if ((int) $model->media_type === 1)
-                                                            <img src="{{ url('storage/' . $model->media_path) }}"
+                                                            <img src="{{ \App\Services\ImageUploadService::resolveUrl($model->media_path) }}"
                                                                 alt="{{ $model->article_title }}">
                                                         @endif
                                                     </li>

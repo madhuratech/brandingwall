@@ -40,7 +40,7 @@
         <input type="file" name="group_logo" class="form-control" accept="image/jpeg,image/png,image/webp">
         @if($g->group_logo)
             <div class="mt-2">
-                <img src="{{ asset($g->group_logo) }}" alt="Group Logo" style="max-height:80px;border-radius:6px;border:1px solid #ddd;">
+                <img src="{{ \App\Services\ImageUploadService::resolveUrl($g->group_logo) }}" alt="Group Logo" style="max-height:80px;border-radius:6px;border:1px solid #ddd;">
             </div>
         @endif
     </div>

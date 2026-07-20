@@ -9,58 +9,12 @@
         </div>
 
         <div class="container">
-            <div class="block-box user-timeline-header" style="width: 16%;">
-                <ul class="menu-list d-md-block">
-                    <li><a href="{{ route('user.dashboard.flash-sale.create') }}">Create New</a></li>
-                </ul>
-            </div>
             @if(isset($message))
                 <div class="alert alert-warning text-center">
                     <i class="fas fa-exclamation-triangle mr-2"></i> {{ $message }}
                 </div>
             @endif
             <br>
-            <!-- Filters and Search -->
-            <div class="dashboard-filters">
-                <div class="row">
-                    <div class="col-md-4 mb-3">
-                        <!-- Status Filter Dropdown -->
-                        <div class="dropdown">
-                            <button class="btn btn-filter dropdown-toggle" type="button" data-toggle="dropdown"
-                                aria-haspopup="true" aria-expanded="false">
-                                <i class="fas fa-filter mr-2"></i> Filter By Status
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-right">
-                                <a class="dropdown-item {{ request('status') == ITEM_STATUS_ACTIVE ? 'active' : '' }}"
-                                    href="{{ route('user.dashboard.flash-sale.index', ['status' => ITEM_STATUS_ACTIVE]) }}">
-                                    <i class="fas fa-check-circle text-success"></i> Active
-                                </a>
-                                <a class="dropdown-item {{ request('status') == ITEM_STATUS_INACTIVE ? 'active' : '' }}"
-                                    href="{{ route('user.dashboard.flash-sale.index', ['status' => ITEM_STATUS_INACTIVE]) }}">
-                                    <i class="fas fa-times-circle text-secondary"></i> Inactive
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-8 mb-3">
-                        <form method="GET" action="{{ route('user.dashboard.flash-sale.index') }}">
-                            <div class="input-group">
-                                <input type="text" name="keyword" class="form-control"
-                                    placeholder="Search by title or ID" value="{{ request('keyword') }}">
-                                <div class="input-group-append">
-                                    <button class="btn btn-primary" type="submit">
-                                        <i class="fas fa-search"></i>
-                                    </button>
-                                    <a href="{{ route('user.dashboard.flash-sale.index') }}"
-                                        class="btn btn-outline-secondary">
-                                        <i class="fas fa-sync-alt"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
 
             <!-- Flash Sales Grid -->
             <div class="row">
@@ -124,7 +78,8 @@
                                                 <i class="fas fa-edit mr-2 text-primary"></i> Edit
                                             </a>
                                             <a class="dropdown-item"
-                                                href="{{ url('dashboard/flash-sale/clone_flashsale', $sale->id) }}">
+                                                href="{{ url('dashboard/flash-sale/clone_flashsale', $sale->id) }}"
+                                                onclick="if(this.classList.contains('disabled')) return false; this.classList.add('disabled');">
                                                 <i class="fas fa-copy mr-2 text-success"></i> Clone
                                             </a>
                                             <div class="dropdown-divider"></div>
@@ -144,7 +99,7 @@
                             <!-- Sale Image -->
                             <div class="banner-container mb-4 rounded-3 overflow-hidden" style="height: 300px;">
                                 @if ($sale->offer_banner)
-                                    <img src="{{ asset($sale->offer_banner) }}" alt="{{ $sale->title }}"
+                                    <img src="{{ \App\Services\ImageUploadService::resolveUrl($sale->offer_banner) }}" alt="{{ $sale->title }}"
                                         class="h-100 w-100 object-fit-cover"
                                         onerror="this.onerror=null;this.src='{{ asset('images/default-banner.jpg') }}'">
                                 @endif
@@ -168,12 +123,19 @@
                                 <div class="d-flex justify-content-between align-items-start mb-2">
                                     <h3 class="h5 card-title mb-0">{{ $sale->title }}</h3>
                                     <div class="text-end">
+                                        @if($sale->discount_type !== 'no_price')
                                         <span class="text-danger fw-bold">{{ $discount }}% OFF</span>
                                         <h5 class="text-danger fw-bold mb-0">Rs.{{ number_format($offerPrice, 2) }}
                                         </h5>
                                         <div class="text-muted small">
                                             <del>Rs.{{ number_format($actualPrice, 2) }}</del>
                                         </div>
+                                        @else
+                                        <h5 class="text-dark fw-bold mb-0">{{ $firstLevel->name ?? '' }}</h5>
+                                        <div class="text-muted small">
+                                            Internal: Rs.{{ number_format($actualPrice, 2) }}
+                                        </div>
+                                        @endif
                                     </div>
                                 </div>
                                

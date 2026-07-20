@@ -61,11 +61,11 @@
                                 <div class="single-media">
                                     @foreach ($article->media as $media)
                                         @if ((int) $media->media_type === 1)
-                                            <img src="{{ url('storage/' . $media->media_path) }}" 
+                                            <img src="{{ \App\Services\ImageUploadService::resolveUrl($media->media_path) }}" 
                                                  alt="{{ $article->article_title }}" 
                                                  class="img-fluid rounded w-100">
                                         @elseif ((int) $media->media_type === 2)
-                                            <video src="{{ url('storage/' . $media->media_path) }}" 
+                                            <video src="{{ \App\Services\ImageUploadService::resolveUrl($media->media_path) }}" 
                                                    controls 
                                                    class="img-fluid rounded w-100">
                                                 Your browser does not support the video tag.
@@ -78,14 +78,14 @@
                                     @foreach ($article->media as $media)
                                         <div class="col-md-6 mb-3">
                                             @if ((int) $media->media_type === 1)
-                                                <a href="{{ url('storage/' . $media->media_path) }}" 
+                                                <a href="{{ \App\Services\ImageUploadService::resolveUrl($media->media_path) }}" 
                                                    data-lightbox="article-gallery">
-                                                    <img src="{{ url('storage/' . $media->media_path) }}" 
+                                                    <img src="{{ \App\Services\ImageUploadService::resolveUrl($media->media_path) }}" 
                                                          alt="{{ $article->article_title }}" 
                                                          class="img-fluid rounded">
                                                 </a>
                                             @elseif ((int) $media->media_type === 2)
-                                                <video src="{{ url('storage/' . $media->media_path) }}" 
+                                                <video src="{{ \App\Services\ImageUploadService::resolveUrl($media->media_path) }}" 
                                                        controls 
                                                        class="img-fluid rounded">
                                                     Your browser does not support the video tag.
@@ -240,7 +240,7 @@
                                 </h6>
                                 
                                 @if($related->media->first())
-                                    <img src="{{ url('storage/' . $related->media->first()->media_path) }}" 
+                                    <img src="{{ \App\Services\ImageUploadService::resolveUrl($related->media->first()->media_path) }}" 
                                          alt="{{ $related->article_title }}" 
                                          class="img-fluid rounded mt-2" 
                                          style="max-height: 80px; object-fit: cover;">

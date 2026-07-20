@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\ImageUploadService;
 use App\Http\Requests\User\FlashSaleRequest;
 use Illuminate\Http\Request;
 use App\Models\{
@@ -32,15 +33,23 @@ class SupplierController extends Controller
      */
     public function index(Request $request)
     {
-       
+        $user = auth()->user();
+        if (!$user) {
+            return redirect()->route('login');
+        }
+        
+        $company = \App\Models\Company::where('user_id', $user->id)->first();
+        $companyId = $company ? $company->id : $user->id;
+
         $flashSales = FlashSale::when($request->title, function($query) use($request) {
             return $query->where('title', $request->title);
         })
         ->when($request->status, function($query) use($request) {
             return $query->where('status', $request->status);
         })
-        ->when(auth()->guard('web')->check(), function($query) {
-            return $query->where('user_id', auth()->guard('web')->user()->id);
+        ->where(function($query) use ($user, $companyId) {
+            $query->where('user_id', $companyId)
+                  ->orWhere('user_id', $user->id);
         })
         ->when($request->content, function($query) use($request) {
             return $query->where('content', 'like', "%$request->is_live%");
@@ -85,7 +94,19 @@ class SupplierController extends Controller
      */
     public function show($id)
     {
-        $model = FlashSale::where('flash_sale_id', $id)->first();
+        $user = auth()->user();
+        if (!$user) {
+            return redirect()->route('login');
+        }
+        $company = \App\Models\Company::where('user_id', $user->id)->first();
+        $companyId = $company ? $company->id : $user->id;
+
+        $model = FlashSale::where('flash_sale_id', $id)->firstOrFail();
+        
+        if ($model->user_id != $companyId && $model->user_id != $user->id) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $zoneIds = FlashSaleZone::where('flash_sale_id', $model->getKey())->pluck('zone_id')->toArray();
         $targetedLocation = Zone::select(DB::raw("CONCAT(zone_name, ' - ', cities.city_name) AS zone_name"))->join('cities', 'zones.city_id', '=', 'cities.id')->whereIn('zones.id', $zoneIds)->get();
        
@@ -100,8 +121,20 @@ class SupplierController extends Controller
      */
     public function edit($id)
     {       
+        $user = auth()->user();
+        if (!$user) {
+            return redirect()->route('login');
+        }
+        $company = \App\Models\Company::where('user_id', $user->id)->first();
+        $companyId = $company ? $company->id : $user->id;
+
+        $model = FlashSale::where('flash_sale_id', $id)->firstOrFail();
+        
+        if ($model->user_id != $companyId && $model->user_id != $user->id) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $zones = Zone::dropdown();
-        $model = FlashSale::where('flash_sale_id', $id)->first();
         $model->target_location = FlashSaleZone::where('flash_sale_id', $model->getKey())->pluck('zone_id')->toArray();
         
         return view('user.dashboard.flash-sale.form', ['zones' => $zones, 'model' => $model]);
@@ -116,6 +149,18 @@ class SupplierController extends Controller
      */
     public function update(FlashSaleRequest $request, $id)
     {
+        $user = auth()->user();
+        if (!$user) {
+            return redirect()->route('login');
+        }
+        $company = \App\Models\Company::where('user_id', $user->id)->first();
+        $companyId = $company ? $company->id : $user->id;
+
+        $model = FlashSale::where('flash_sale_id', $id)->firstOrFail();
+        
+        if ($model->user_id != $companyId && $model->user_id != $user->id) {
+            abort(403, 'Unauthorized action.');
+        }
        
         $model = $this->save($request, $id);
         return redirect()->route('user.dashboard.flash-sale.index')->with('success', 'Flash sale has been updated');
@@ -129,8 +174,29 @@ class SupplierController extends Controller
      */
     public function destroy($id)
     {
-        FlashSale::where('flash_sale_id', $id)->delete();
-        return redirect()->route('user.dashboard.flash-sale.index')->with('success', 'Flash sale has been deleted');
+        $user = auth()->user();
+        if (!$user) {
+            return redirect()->route('login');
+        }
+        $company = \App\Models\Company::where('user_id', $user->id)->first();
+        $companyId = $company ? $company->id : $user->id;
+
+        $flashsale = FlashSale::where('flash_sale_id', $id)->firstOrFail();
+        
+        if ($flashsale->user_id != $companyId && $flashsale->user_id != $user->id) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        if ($flashsale) {
+            if ($flashsale->offer_banner) {
+                ImageUploadService::delete($flashsale->offer_banner);
+            }
+            if ($flashsale->media_path) {
+                ImageUploadService::delete($flashsale->media_path);
+            }
+            $flashsale->delete();
+        }
+        return redirect()->back()->with('success', 'Flash sale has been deleted');
     }
 
   
@@ -168,11 +234,7 @@ class SupplierController extends Controller
                     $flashSale->coupon_code         = $request->coupon_code[$key];
                 }
                 if($request->file('media') !== NULL) {
-                    $file = $request->file('media');
-                      
-                        $filename = $file->store('flash-sale-media');
-                        $flashSale->media_path = $filename;
-                
+                    $flashSale->media_path = ImageUploadService::upload($request->file('media'), 'flash-sale-media');
                 }   
                 
                 $flashSale->offer_id    = $request->offer_id[$key];
@@ -244,10 +306,7 @@ class SupplierController extends Controller
             $flashSale->additional_order_price = $request->additional_order_price;
             $flashSale->status = 1;
             if($request->media !== NULL) {
-                $file = $request->file('media');
-                $filename = $file->store('flash-sale-media');               
-                $flashSale->media_path = $filename;
-            
+                $flashSale->media_path = ImageUploadService::upload($request->file('media'), 'flash-sale-media', $flashSale->media_path ?? null);
              }    
             $flashSale->save();
             $flashSaleId = $flashSale->getKey();
@@ -280,7 +339,19 @@ class SupplierController extends Controller
 
     public function status(Request $request)
     {
-        $flashSale = FlashSale::where('flash_sale_id', $request->flash_sale_id)->first();
+        $user = auth()->user();
+        if (!$user) {
+            return redirect()->route('login');
+        }
+        $company = \App\Models\Company::where('user_id', $user->id)->first();
+        $companyId = $company ? $company->id : $user->id;
+
+        $flashSale = FlashSale::where('flash_sale_id', $request->flash_sale_id)->firstOrFail();
+        
+        if ($flashSale->user_id != $companyId && $flashSale->user_id != $user->id) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $flashSale->status = $request->status;
         $flashSale->save();
         return redirect()->back()->with('success', 'Flash sale status has been updated');
@@ -288,7 +359,20 @@ class SupplierController extends Controller
 
     public function liveMode(Request $request)
     {       
-        $flashSale = FlashSale::where('flash_sale_id', $request->flash_sale_id)->update(['is_live' =>$request->is_live,'status'=>$request->status]);       
+        $user = auth()->user();
+        if (!$user) {
+            return redirect()->route('login');
+        }
+        $company = \App\Models\Company::where('user_id', $user->id)->first();
+        $companyId = $company ? $company->id : $user->id;
+
+        $flashSale = FlashSale::where('flash_sale_id', $request->flash_sale_id)->firstOrFail();
+        
+        if ($flashSale->user_id != $companyId && $flashSale->user_id != $user->id) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        $flashSale->update(['is_live' => $request->is_live, 'status' => $request->status]);       
         return redirect()->back()->with('success', 'Flash sale live mode has been updated');
     }
     

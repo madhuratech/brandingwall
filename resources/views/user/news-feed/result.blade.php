@@ -59,7 +59,7 @@
                     <div class="post-img">
                         @foreach ($article->media as $key => $media)
                             @if ((int) $media->media_type === 1)
-                                <img src="{{ url('storage/' . $media->media_path) }}" 
+                                <img src="{{ \App\Services\ImageUploadService::resolveUrl($media->media_path) }}" 
                                     alt="{{ $article->article_title }}"
                                     onerror="this.style.display='none'; console.log('Image failed to load: {{ $media->media_path }}')" />
                             @endif
@@ -70,8 +70,8 @@
                         @foreach ($article->media as $key => $media)
                             @if ((int) $media->media_type === 1)
                                 <li>
-                                    <a href="{{ url('storage/' . $media->media_path) }}" target="_blank">
-                                        <img src="{{ url('storage/' . $media->media_path) }}"
+                                    <a href="{{ \App\Services\ImageUploadService::resolveUrl($media->media_path) }}" target="_blank">
+                                        <img src="{{ \App\Services\ImageUploadService::resolveUrl($media->media_path) }}"
                                             alt="{{ $article->article_title }}"
                                             onerror="this.style.display='none'; console.log('Image failed to load: {{ $media->media_path }}')" />
                                     </a>

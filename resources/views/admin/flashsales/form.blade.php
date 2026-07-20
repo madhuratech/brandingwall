@@ -288,8 +288,18 @@
                                                 <label class="form-label">Discount Type *</label>
                                                 <select class="form-select discount-type-select" name="levels[{{ $index }}][discount_type]" required>
                                                     <option value="percentage" {{ ($level['discount_type'] ?? 'percentage') == 'percentage' ? 'selected' : '' }}>Percentage</option>
-                                                    <option value="fixed" {{ ($level['discount_type'] ?? '') == 'fixed' ? 'selected' : '' }}>Fixed</option>
+                                                    <option value="fixed" {{ ($level['discount_type'] ?? '') == 'fixed' ? 'selected' : '' }}>Fixed Amount</option>
+                                                    <option value="combo" {{ ($level['discount_type'] ?? '') == 'combo' ? 'selected' : '' }}>Combo Offer</option>
+                                                    <option value="no_price" {{ ($level['discount_type'] ?? '') == 'no_price' ? 'selected' : '' }}>No Price Offer</option>
                                                 </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 offer-text-field" style="display: none;">
+                                            <div class="mb-3">
+                                                <label class="form-label">Offer Text *</label>
+                                                <input type="text" class="form-control offer-text-input" 
+                                                       name="levels[{{ $index }}][offer_text]" 
+                                                       value="{{ $level['offer_text'] ?? '' }}" placeholder="Enter Offer Text (e.g., Buy 1 Get 1 Free)">
                                             </div>
                                         </div>
                                         <div class="col-md-2">
@@ -349,6 +359,73 @@
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    function toggleLevelFields(levelCard) {
+        const discountTypeSelect = levelCard.querySelector('.discount-type-select') || levelCard.querySelector('select[name*="[discount_type]"]');
+        if (!discountTypeSelect) return;
+        const discountType = discountTypeSelect.value;
+        
+        const actualPriceInput = levelCard.querySelector('.actual-price-input') || levelCard.querySelector('input[name*="[actual_price]"]');
+        const discountInput = levelCard.querySelector('.discount-input') || levelCard.querySelector('input[name*="[discount]"]');
+        const offerPriceInput = levelCard.querySelector('.offer-price-input') || levelCard.querySelector('input[name*="[offer_price]"]');
+        const offerTextInput = levelCard.querySelector('.offer-text-input') || levelCard.querySelector('input[name*="[offer_text]"]');
+        
+        const actualCol = actualPriceInput ? actualPriceInput.closest('.col-md-2') : null;
+        const discountCol = discountInput ? discountInput.closest('.col-md-2') : null;
+        const offerCol = offerPriceInput ? offerPriceInput.closest('.col-md-2') : null;
+        const offerTextCol = offerTextInput ? offerTextInput.closest('.offer-text-field') : null;
+        
+        if (discountType === 'no_price') {
+            if (actualCol) actualCol.style.display = 'none';
+            if (discountCol) discountCol.style.display = 'none';
+            if (offerCol) offerCol.style.display = 'none';
+            if (offerTextCol) offerTextCol.style.display = '';
+            if (actualPriceInput) { actualPriceInput.removeAttribute('required'); actualPriceInput.disabled = true; actualPriceInput.value = '0'; }
+            if (discountInput) { discountInput.removeAttribute('required'); discountInput.disabled = true; discountInput.value = '0'; }
+            if (offerPriceInput) { offerPriceInput.removeAttribute('required'); offerPriceInput.disabled = true; offerPriceInput.value = '0'; }
+            if (offerTextInput) { offerTextInput.disabled = false; offerTextInput.setAttribute('required', 'required'); }
+        } else if (discountType === 'combo') {
+            if (actualCol) actualCol.style.display = '';
+            if (discountCol) discountCol.style.display = 'none';
+            if (offerCol) offerCol.style.display = '';
+            if (offerTextCol) offerTextCol.style.display = '';
+            
+            if (actualPriceInput) { actualPriceInput.setAttribute('required', 'required'); actualPriceInput.disabled = false; }
+            if (discountInput) { discountInput.removeAttribute('required'); discountInput.disabled = true; discountInput.value = '0'; }
+            if (offerPriceInput) {
+                offerPriceInput.setAttribute('required', 'required');
+                offerPriceInput.disabled = false;
+                offerPriceInput.removeAttribute('readonly');
+            }
+            if (offerTextInput) { offerTextInput.disabled = false; offerTextInput.setAttribute('required', 'required'); }
+        } else {
+            if (actualCol) actualCol.style.display = '';
+            if (discountCol) discountCol.style.display = '';
+            if (offerCol) offerCol.style.display = '';
+            if (offerTextCol) offerTextCol.style.display = 'none';
+            
+            if (actualPriceInput) { actualPriceInput.setAttribute('required', 'required'); actualPriceInput.disabled = false; }
+            if (discountInput) { discountInput.setAttribute('required', 'required'); discountInput.disabled = false; }
+            if (offerPriceInput) {
+                offerPriceInput.setAttribute('required', 'required');
+                offerPriceInput.disabled = false;
+                offerPriceInput.setAttribute('readonly', 'readonly');
+            }
+            if (offerTextInput) { offerTextInput.disabled = true; offerTextInput.removeAttribute('required'); }
+            
+            // Recalculate
+            const actualPrice = parseFloat(actualPriceInput.value) || 0;
+            const discount = parseFloat(discountInput.value) || 0;
+            let offerPrice = actualPrice;
+            if (discountType === 'percentage') {
+                offerPrice = actualPrice - (actualPrice * discount / 100);
+            } else if (discountType === 'fixed') {
+                offerPrice = actualPrice - discount;
+            }
+            offerPrice = Math.max(0, offerPrice);
+            offerPriceInput.value = offerPrice.toFixed(2);
+        }
+    }
+
     document.getElementById('add-level-btn').addEventListener('click', function() {
         const container = document.getElementById('levels-container');
         const levelCount = container.querySelectorAll('.level-card').length;
@@ -373,7 +450,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                     <div class="col-md-2">
                         <div class="mb-3">
-                            <label class="form-label">Actual Price *</label>
+                            <label class="form-label actual-price-label">Actual Price *</label>
                             <input type="number" step="0.01" class="form-control actual-price-input" name="levels[${newIndex}][actual_price]" min="0" required>
                         </div>
                     </div>
@@ -382,8 +459,16 @@ document.addEventListener('DOMContentLoaded', function() {
                             <label class="form-label">Discount Type *</label>
                             <select class="form-select discount-type-select" name="levels[${newIndex}][discount_type]" required>
                                 <option value="percentage" selected>Percentage</option>
-                                <option value="fixed">Fixed</option>
+                                <option value="fixed">Fixed Amount</option>
+                                <option value="combo">Combo Offer</option>
+                                <option value="no_price">No Price Offer</option>
                             </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2 offer-text-field" style="display: none;">
+                        <div class="mb-3">
+                            <label class="form-label">Offer Text *</label>
+                            <input type="text" class="form-control offer-text-input" name="levels[${newIndex}][offer_text]" placeholder="Enter Offer Text (e.g., Buy 1 Get 1 Free)">
                         </div>
                     </div>
                     <div class="col-md-2">
@@ -421,10 +506,12 @@ document.addEventListener('DOMContentLoaded', function() {
         `;
         container.appendChild(levelCard);
         setupLevelPriceCalculation(levelCard);
+        toggleLevelFields(levelCard);
     });
 
     document.querySelectorAll('.level-card').forEach(levelCard => {
         setupLevelPriceCalculation(levelCard);
+        toggleLevelFields(levelCard);
     });
 
     document.addEventListener('click', function(e) {
@@ -442,47 +529,52 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
     });
+
+    function setupLevelPriceCalculation(levelCard) {
+        const actualPriceInput = levelCard.querySelector('.actual-price-input');
+        const discountTypeSelect = levelCard.querySelector('.discount-type-select');
+        const discountInput = levelCard.querySelector('.discount-input');
+        const offerPriceInput = levelCard.querySelector('.offer-price-input');
+
+        function calculateOfferPrice() {
+            const actualPrice = parseFloat(actualPriceInput.value) || 0;
+            const discount = parseFloat(discountInput.value) || 0;
+            const type = discountTypeSelect.value;
+
+            if (type === 'no_price' || type === 'combo') return;
+
+            let offerPrice = actualPrice;
+            if (type === 'percentage') {
+                offerPrice = actualPrice - (actualPrice * discount / 100);
+                if (discount > 100) {
+                    discountInput.value = 100;
+                    offerPrice = 0;
+                }
+            } else if (type === 'fixed') {
+                offerPrice = actualPrice - discount;
+                if (discount > actualPrice) {
+                    discountInput.value = actualPrice;
+                    offerPrice = 0;
+                }
+            }
+            offerPrice = Math.max(0, offerPrice);
+            offerPriceInput.value = offerPrice.toFixed(2);
+        }
+
+        [actualPriceInput, discountInput].forEach(element => {
+            if (element) {
+                element.addEventListener('change', calculateOfferPrice);
+                element.addEventListener('input', calculateOfferPrice);
+            }
+        });
+
+        if (discountTypeSelect) {
+            discountTypeSelect.addEventListener('change', function() {
+                toggleLevelFields(levelCard);
+            });
+        }
+    }
 });
-
-function setupLevelPriceCalculation(levelCard) {
-    const actualPriceInput = levelCard.querySelector('.actual-price-input');
-    const discountTypeSelect = levelCard.querySelector('.discount-type-select');
-    const discountInput = levelCard.querySelector('.discount-input');
-    const offerPriceInput = levelCard.querySelector('.offer-price-input');
-
-    function calculateOfferPrice() {
-        const actualPrice = parseFloat(actualPriceInput.value) || 0;
-        const discount = parseFloat(discountInput.value) || 0;
-        const type = discountTypeSelect.value;
-
-        let offerPrice = actualPrice;
-        if (type === 'percentage') {
-            offerPrice = actualPrice - (actualPrice * discount / 100);
-            if (discount > 100) {
-                discountInput.value = 100;
-                offerPrice = 0;
-            }
-        } else if (type === 'fixed') {
-            offerPrice = actualPrice - discount;
-            if (discount > actualPrice) {
-                discountInput.value = actualPrice;
-                offerPrice = 0;
-            }
-        }
-        offerPrice = Math.max(0, offerPrice);
-        offerPriceInput.value = offerPrice.toFixed(2);
-    }
-
-    [actualPriceInput, discountTypeSelect, discountInput].forEach(element => {
-        if (element) {
-            element.addEventListener('change', calculateOfferPrice);
-            element.addEventListener('input', calculateOfferPrice);
-        }
-    });
-    if (actualPriceInput && actualPriceInput.value && discountInput && discountInput.value) {
-        calculateOfferPrice();
-    }
-}
 </script>
 
 <script>

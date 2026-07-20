@@ -38,7 +38,7 @@
                                             <td>
                                                 @if ($item->transaction_file)
                                                     <a style="text-align: center"
-                                                        href="{{ url('storage/' . $item->transaction_file) }}"><i
+                                                        href="{{ \App\Services\ImageUploadService::resolveUrl($item->transaction_file) }}"><i
                                                             class="icofont-download"></i> Download</a>
                                                 @else
                                                     Nill

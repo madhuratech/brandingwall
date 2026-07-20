@@ -38,7 +38,7 @@
     
     <div class="card">
         <div class="card-header">
-            <img src="{{URL::to('/storage/'.$brand_details->comapny_logo)}}" style="width:100px">
+            <img src="{{\App\Services\ImageUploadService::resolveUrl($brand_details->comapny_logo)}}" style="width:100px">
             <h4>Company Name : {{$brand_details->company_name}}</h4>
         </div>
         <div class="card-body">

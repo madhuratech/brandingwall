@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
+use App\Services\ImageUploadService;
 use Auth;
 use App\DataTables\Admin\FlashsaleDataTable;
 use App\Http\Controllers\Controller;
@@ -63,9 +64,7 @@ class FlashsaleController extends Controller
                 $flashSale->otp                     = $otp;                
                 
                 if($request->file('media') !== NULL) {
-                    $file = $request->file('media');
-                    $filename = $file->store('flash-sale-media');
-                    $flashSale->media_path = $filename;
+                    $flashSale->media_path = ImageUploadService::upload($request->file('media'), 'flash-sale-media');
                 
                 }   
                 

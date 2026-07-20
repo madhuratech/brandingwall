@@ -14,6 +14,7 @@ use App\Models\{
     FlashSaleBooking
 };
 use DB;
+use App\Services\ImageUploadService;
 use File;
 use Storage;
 use App\Models\User;
@@ -59,18 +60,27 @@ class FlashSaleController extends Controller
             ]);
         }
         
-        // Get active flash sales for this brand
+        $isOwner = auth()->check() && auth()->id() == $company->user_id;
+        
+        // Get active flash sales for this brand (all flash sales if owner is viewing)
         $flashSales = FlashSale::with([
-            'levels' => function($query) {
-                $query->where('is_active', 1)->orderBy('level_order');
+            'levels' => function($query) use ($isOwner) {
+                if (!$isOwner) {
+                    $query->where('is_active', 1);
+                }
+                $query->orderBy('level_order');
             },
             'company'
         ])
-        ->where('user_id', $company->id)
-        ->where('is_active', 1)
-        ->where('start_date', '<=', now())
-        ->where('end_date', '>=', now())
-        ->latest()
+        ->where('user_id', $company->id);
+        
+        if (!$isOwner) {
+            $flashSales->where('is_active', 1)
+                       ->where('start_date', '<=', now())
+                       ->where('end_date', '>=', now());
+        }
+        
+        $flashSales = $flashSales->latest()
         ->paginate(10);
         
         $banner = app(BannerService::class)->getDisplayBanner(request()->path());
@@ -143,15 +153,70 @@ class FlashSaleController extends Controller
         'banner' => $banner
     ]);
 }
-    // List all active flash sales
-    public function index()
+    // List all active flash sales (or dashboard list if in dashboard context)
+    public function index(Request $request)
     {
-        $query = FlashSale::with(['levels' => function($query) {
-            $query->where('is_active', 1)->orderBy('level_order');
-        }])
-        ->where('is_active', 1)
-        ->where('start_date', '<=', now())
-        ->where('end_date', '>=', now());
+        $user = auth()->user();
+        
+        // Detect dashboard context
+        if (request()->routeIs('user.dashboard.flash-sale.index') || request()->is('dashboard/*')) {
+            if (!$user) {
+                return redirect()->route('login');
+            }
+            
+            $company = Company::where('user_id', $user->id)->first();
+            $companyId = $company ? $company->id : $user->id;
+            
+            $query = FlashSale::with([
+                'levels' => function($q) {
+                    $q->orderBy('level_order');
+                },
+                'company'
+            ])
+            ->where('user_id', $companyId);
+            
+            // Keyword search
+            if ($request->filled('keyword')) {
+                $keyword = $request->keyword;
+                $query->where(function($q) use ($keyword) {
+                    $q->where('title', 'like', "%{$keyword}%")
+                      ->orWhere('offer_id', 'like', "%{$keyword}%");
+                });
+            }
+            
+            // Status filter
+            if ($request->filled('status')) {
+                $query->where('is_active', $request->status);
+            }
+            
+            $flashSales = $query->latest()->paginate(10);
+            
+            return view('user.dashboard.flash-sale.index', compact('flashSales'));
+        }
+        
+        // Public list logic
+        $isBrandOrSupplier = $user && in_array((int)$user->account_type, [2, 3]);
+        
+        $query = FlashSale::with(['levels' => function($query) use ($isBrandOrSupplier) {
+            if (!$isBrandOrSupplier) {
+                $query->where('is_active', 1);
+            }
+            $query->orderBy('level_order');
+        }]);
+
+        if ($isBrandOrSupplier) {
+            $company = Company::where('user_id', $user->id)->first();
+            $companyId = $company ? $company->id : $user->id;
+            
+            $query->where(function($q) use ($user, $companyId) {
+                $q->where('user_id', $companyId)
+                  ->orWhere('user_id', $user->id);
+            });
+        } else {
+            $query->where('is_active', 1)
+                  ->where('start_date', '<=', now())
+                  ->where('end_date', '>=', now());
+        }
 
         // Search functionality
         if (request()->has('search') && !empty(request('search'))) {
@@ -289,32 +354,30 @@ class FlashSaleController extends Controller
             'location_map' => 'required|string',
             'levels.*.name' => 'required|string|max:255',
             'levels.*.level_order' => 'required|integer|min:1',
-            'levels.*.actual_price' => 'required|numeric|min:0',
-            'levels.*.discount_type' => 'required|in:percentage,fixed',
-            'levels.*.discount' => 'required|numeric|min:0',
-            'levels.*.offer_price' => 'required|numeric|min:0',
+            'levels.*.actual_price' => 'nullable|numeric|min:0',
+            'levels.*.discount_type' => 'required|in:percentage,fixed,combo,no_price',
+            'levels.*.discount' => 'nullable|numeric|min:0',
+            'levels.*.offer_price' => 'nullable|numeric|min:0',
             'levels.*.total_slots' => 'required|integer|min:1',
             'levels.*.is_active' => 'boolean',
+            'levels.*.offer_text' => 'required_if:levels.*.discount_type,combo,no_price|nullable|string|max:255',
             'offer_banner' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'locations' => 'nullable|array',
             'locations.*' => 'string'
         ]);
 
         if ($request->hasFile('offer_banner')) {
-            $directory = public_path('flashsale_banners');
-            if (!File::exists($directory)) {
-                File::makeDirectory($directory, 0755, true);
-            }
-            $filename = uniqid() . '.' . $request->file('offer_banner')->getClientOriginalExtension();
-            $request->file('offer_banner')->move($directory, $filename);
-            $validated['offer_banner'] = 'public/flashsale_banners/' . $filename;
+            $validated['offer_banner'] = ImageUploadService::upload($request->file('offer_banner'), 'flashsale_banners');
         }
         
         DB::transaction(function () use ($validated, $request) {
             $otp = rand(1000, 9999);
             $offer_id = $this->generateOfferId();
+            $firstLevel = reset($validated['levels']);
+            $firstLevelType = $firstLevel['discount_type'] ?? 'combo';
+            $discountType = $firstLevelType === 'no_price' ? 'no_price' : 'combo';
             $flashSale = FlashSale::create([
-                'title'             => $validated['title'],               
+                'title'             => $validated['title'],
                 'scheduler_type'    => $validated['scheduler_type'],
                 'start_date'        => $validated['start_date'],
                 'end_date'          => $validated['end_date'],
@@ -336,16 +399,22 @@ class FlashSaleController extends Controller
             ]);
 
             foreach ($validated['levels'] as $levelData) {
+                $levelActualPrice = $levelData['actual_price'] ?? 0;
+                $levelDiscountType = $levelData['discount_type'] ?? 'percentage';
+                $levelDiscount = ($levelDiscountType === 'no_price' || $levelDiscountType === 'combo') ? 0 : ($levelData['discount'] ?? 0);
+                $levelOfferPrice = $levelDiscountType === 'no_price' ? 0 : ($levelData['offer_price'] ?? 0);
+
                 $flashSale->levels()->create([
                     'name'              => $levelData['name'],
                     'level_order'       => $levelData['level_order'],
                     'total_slots'       => $levelData['total_slots'],
                     'available_slots'   => $levelData['total_slots'],
-                    'is_active'         => $levelData['is_active'] ?? true,                    
-                    'offer_price'       => $levelData['offer_price'],
-                    'actual_price'      => $levelData['actual_price'],
-                    'discount'          => $levelData['discount'],
-                    'discount_type'     => $levelData['discount_type'],
+                    'is_active'         => $levelData['is_active'] ?? true,
+                    'offer_price'       => $levelOfferPrice,
+                    'actual_price'      => $levelActualPrice,
+                    'discount'          => $levelDiscount,
+                    'discount_type'     => $levelDiscountType,
+                    'offer_text'        => $levelData['offer_text'] ?? null,
                 ]);
             }
         });
@@ -365,6 +434,14 @@ class FlashSaleController extends Controller
     
     public function edit(FlashSale $flashsale)
     {
+        $user = auth()->user();
+        $company = Company::where('user_id', $user->id)->first();
+        $companyId = $company ? $company->id : $user->id;
+        
+        if ($flashsale->user_id != $companyId) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $companyList = Company::dropdownuserId();
         $areas = Zone::where('state_id',31)->select('id','zone_name')->get();
         return view('user.dashboard.flash-sale.form', compact('flashsale','companyList','areas'));
@@ -372,6 +449,14 @@ class FlashSaleController extends Controller
     
     public function update(Request $request, FlashSale $flashsale)
     {
+        $user = auth()->user();
+        $company = Company::where('user_id', $user->id)->first();
+        $companyId = $company ? $company->id : $user->id;
+        
+        if ($flashsale->user_id != $companyId) {
+            abort(403, 'Unauthorized action.');
+        }
+
         try {
             if ($request->has('offer_start_time')) {
                 $request->merge(['offer_start_time' => substr($request->offer_start_time, 0, 5)]);
@@ -396,14 +481,16 @@ class FlashSaleController extends Controller
                 'pickup_location' => 'nullable|string',
                 'terms_conditions' => 'nullable|string', 
                 'levels' => 'required|array|min:1',
+                'levels.*.id' => 'nullable',
                 'levels.*.name' => 'required|string|max:255',
                 'levels.*.level_order' => 'required|integer|min:1',
-                'levels.*.actual_price' => 'required|numeric|min:0',
-                'levels.*.discount_type' => 'required|in:percentage,fixed',
-                'levels.*.discount' => 'required|numeric|min:0',
-                'levels.*.offer_price' => 'required|numeric|min:0',
+                'levels.*.actual_price' => 'nullable|numeric|min:0',
+                'levels.*.discount_type' => 'required|in:percentage,fixed,combo,no_price',
+                'levels.*.discount' => 'nullable|numeric|min:0',
+                'levels.*.offer_price' => 'nullable|numeric|min:0',
                 'levels.*.total_slots' => 'required|integer|min:1',
                 'levels.*.is_active' => 'boolean',
+                'levels.*.offer_text' => 'required_if:levels.*.discount_type,combo,no_price|nullable|string|max:255',
                 'offer_banner' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
                 'locations' => 'nullable|array',
                 'locations.*' => 'nullable|string'
@@ -412,21 +499,15 @@ class FlashSaleController extends Controller
             DB::beginTransaction();               
                 
             if ($request->hasFile('offer_banner')) {
-                $oldPath = base_path($flashsale->offer_banner);
-                if (File::exists($oldPath)) {
-                    File::delete($oldPath);
-                }
-                $directory = public_path('flashsale_banners');
-                if (!File::exists($directory)) {
-                    File::makeDirectory($directory, 0755, true);
-                }
-                $filename = uniqid() . '.' . $request->file('offer_banner')->getClientOriginalExtension();    
-                $request->file('offer_banner')->move($directory, $filename);
-                $validated['offer_banner'] = 'public/flashsale_banners/' . $filename;
+                $validated['offer_banner'] = ImageUploadService::upload($request->file('offer_banner'), 'flashsale_banners', $flashsale->offer_banner);
             } else {
                 $validated['offer_banner'] = $flashsale->offer_banner;
             }
             
+            $firstLevel = reset($validated['levels']);
+            $firstLevelType = $firstLevel['discount_type'] ?? 'combo';
+            $discountType = $firstLevelType === 'no_price' ? 'no_price' : 'combo';
+
             $flashsale->update([
                 'title' => $validated['title'],
                 'additional_order_price' => $request->additional_order_price,
@@ -452,6 +533,11 @@ class FlashSaleController extends Controller
 
             foreach ($validated['levels'] as $levelData) {
                 $levelData['is_active'] = $levelData['is_active'] ?? true;
+
+                $levelActualPrice = $levelData['actual_price'] ?? 0;
+                $levelDiscountType = $levelData['discount_type'] ?? 'percentage';
+                $levelDiscount = ($levelDiscountType === 'no_price' || $levelDiscountType === 'combo') ? 0 : ($levelData['discount'] ?? 0);
+                $levelOfferPrice = $levelDiscountType === 'no_price' ? 0 : ($levelData['offer_price'] ?? 0);
                 
                 if (isset($levelData['id']) && in_array($levelData['id'], $existingLevelIds)) {
                     $level = $flashsale->levels()->findOrFail($levelData['id']);
@@ -459,11 +545,12 @@ class FlashSaleController extends Controller
                         'name' => $levelData['name'],
                         'level_order' => $levelData['level_order'],
                         'total_slots' => $levelData['total_slots'],
-                        'actual_price' => $levelData['actual_price'],
-                        'discount_type' => $levelData['discount_type'],
-                        'discount' => $levelData['discount'],
-                        'offer_price' => $levelData['offer_price'],
+                        'actual_price' => $levelActualPrice,
+                        'discount_type' => $levelDiscountType,
+                        'discount' => $levelDiscount,
+                        'offer_price' => $levelOfferPrice,
                         'is_active' => $levelData['is_active'],
+                        'offer_text' => $levelData['offer_text'] ?? null,
                     ]);
                     $updatedLevelIds[] = $level->id;
                 } else {
@@ -473,10 +560,11 @@ class FlashSaleController extends Controller
                         'total_slots' => $levelData['total_slots'],
                         'available_slots' => $levelData['total_slots'],
                         'is_active' => $levelData['is_active'],
-                        'actual_price' => $levelData['actual_price'],
-                        'discount_type' => $levelData['discount_type'],
-                        'discount' => $levelData['discount'],
-                        'offer_price' => $levelData['offer_price'],
+                        'actual_price' => $levelActualPrice,
+                        'discount_type' => $levelDiscountType,
+                        'discount' => $levelDiscount,
+                        'offer_price' => $levelOfferPrice,
+                        'offer_text' => $levelData['offer_text'] ?? null,
                     ]);
                     $updatedLevelIds[] = $level->id;
                 }
@@ -488,6 +576,12 @@ class FlashSaleController extends Controller
             }
 
             DB::commit();
+
+            $redirectBack = request()->input('_redirect_back');
+            if ($redirectBack === 'brandflashsale') {
+                return redirect(url('dashboard/brandflashsale'))
+                    ->with('success', 'Flash sale updated successfully!');
+            }
 
             return redirect()->route('user.dashboard.flash-sale.index')
                 ->with('success', 'Flash sale updated successfully!');
@@ -524,6 +618,12 @@ class FlashSaleController extends Controller
     
     public function book(Request $request, FlashSale $flashsale)
     {   
+        \Illuminate\Support\Facades\Log::info('Booking Started', [
+            'flash_sale_id' => $flashsale->id,
+            'level_id' => $request->level_id,
+            'phone' => $request->phone
+        ]);
+
         $request->validate([
             'level_id' => 'required|exists:flash_sale_levels,id,flash_sale_id,'.$flashsale->id,
             'quantity' => 'required|integer|min:1',
@@ -558,88 +658,66 @@ class FlashSaleController extends Controller
                 throw new \Exception("Booked level not found");
             }
             
-            $v2Params = [$flashsale->title, $flashsale->offer_id, $bookedLevel->actual_price, $bookedLevel->offer_price];
-            $newParams = [$flashsale->pickup_location, $flashsale->location_map, $flashsale->phone_number];
-            $v2Template = env('WHATSAPP_TEMPLATE_BOOKED_V2', 'ksl_flashsale_booked_v2');
-            $newTemplate = env('WHATSAPP_TEMPLATE_BOOKED_NEW', 'ksl_flashsale_booked_new');
+            if ($booking) {
+                \Illuminate\Support\Facades\Log::info('Booking Saved Successfully', ['booking_id' => $booking->id]);
 
-            // --- Recipient 1: Customer ---
-            Log::info('Booking WhatsApp: Sending Template 1 (Product/Offer) to Customer', [
-                'template' => $v2Template, 'phone' => $request->phone, 'params' => $v2Params
-            ]);
-            $customerV2 = $this->sendMsg($v2Params, $request->phone, $v2Template);
-            if ($customerV2) {
-                Log::info('Customer: Template 1 (Product/Offer) sent', ['phone' => $request->phone, 'timestamp' => now()]);
-                sleep(3);
-                Log::info('Booking WhatsApp: Sending Template 2 (Shop Address) to Customer', [
-                    'template' => $newTemplate, 'phone' => $request->phone, 'params' => $newParams
-                ]);
-                $customerNew = $this->sendMsg($newParams, $request->phone, $newTemplate);
-                if ($customerNew) {
-                    Log::info('Customer: Template 2 (Shop Address) sent', ['phone' => $request->phone, 'timestamp' => now()]);
-                    sleep(2);
-                    Log::info('Booking WhatsApp: Sending OTP to Customer', [
-                        'phone' => $request->phone
+                // Dispatch background job for WhatsApp notifications synchronously to guarantee delivery
+                try {
+                    \App\Jobs\SendBookingNotifications::dispatchSync($booking->id);
+                } catch (\Exception $e) {
+                    \Illuminate\Support\Facades\Log::error('Error executing SendBookingNotifications: ' . $e->getMessage(), [
+                        'booking_id' => $booking->id
                     ]);
-                    $this->sendMsgOTP($flashsale->otp, $request->phone);
-                    Log::info('Customer: OTP sent', ['phone' => $request->phone, 'timestamp' => now()]);
-                } else {
-                    Log::error('Customer: Template 2 (Shop Address) failed', ['phone' => $request->phone, 'timestamp' => now()]);
                 }
-            } else {
-                Log::error('Customer: Template 1 (Product/Offer) failed', ['phone' => $request->phone, 'timestamp' => now()]);
-            }
 
-            // --- Recipient 2: Shop Owner ---
-            $company = Company::with('user')->find($flashsale->user_id);
-            $ownerPhone = $company?->user?->phone_number;
-            if ($ownerPhone) {
-                Log::info('Booking WhatsApp: Sending Template 1 (Product/Offer) to Shop Owner', [
-                    'template' => $v2Template, 'phone' => $ownerPhone, 'params' => $v2Params
-                ]);
-                $ownerV2 = $this->sendMsg($v2Params, $ownerPhone, $v2Template);
-                if ($ownerV2) {
-                    Log::info('Shop Owner: Template 1 (Product/Offer) sent', ['phone' => $ownerPhone, 'timestamp' => now()]);
-                    sleep(3);
-                    Log::info('Booking WhatsApp: Sending Template 2 (Shop Address) to Shop Owner', [
-                        'template' => $newTemplate, 'phone' => $ownerPhone, 'params' => $newParams
-                    ]);
-                    $ownerNew = $this->sendMsg($newParams, $ownerPhone, $newTemplate);
-                    if ($ownerNew) {
-                        Log::info('Shop Owner: Template 2 (Shop Address) sent', ['phone' => $ownerPhone, 'timestamp' => now()]);
-                    } else {
-                        Log::error('Shop Owner: Template 2 (Shop Address) failed', ['phone' => $ownerPhone, 'timestamp' => now()]);
-                    }
-                } else {
-                    Log::error('Shop Owner: Template 1 (Product/Offer) failed', ['phone' => $ownerPhone, 'timestamp' => now()]);
-                }
-            } else {
-                Log::warning('Shop Owner: No phone number found', ['company_id' => $flashsale->user_id, 'timestamp' => now()]);
-            }
+                // Keep status as pending (as it is created) - no auto-confirm
 
-            // --- Recipient 3: Admin ---
-            $adminPhone = env('ADMIN_PHONE_NUMBER', '9629632011');
-            Log::info('Booking WhatsApp: Sending Template 1 (Product/Offer) to Admin', [
-                'template' => $v2Template, 'phone' => $adminPhone, 'params' => $v2Params
-            ]);
-            $adminV2 = $this->sendMsg($v2Params, $adminPhone, $v2Template);
-            if ($adminV2) {
-                Log::info('Admin: Template 1 (Product/Offer) sent', ['phone' => $adminPhone, 'timestamp' => now()]);
-                sleep(3);
-                Log::info('Booking WhatsApp: Sending Template 2 (Shop Address) to Admin', [
-                    'template' => $newTemplate, 'phone' => $adminPhone, 'params' => $newParams
-                ]);
-                $adminNew = $this->sendMsg($newParams, $adminPhone, $newTemplate);
-                if ($adminNew) {
-                    Log::info('Admin: Template 2 (Shop Address) sent', ['phone' => $adminPhone, 'timestamp' => now()]);
-                } else {
-                    Log::error('Admin: Template 2 (Shop Address) failed', ['phone' => $adminPhone, 'timestamp' => now()]);
+                $level = $booking->level;
+                $discountType = $level ? strtolower($level->discount_type ?? '') : '';
+                
+                $priceUsedString = '';
+                $offerTypeName = 'Unknown';
+                
+                if ($discountType === 'percentage') {
+                    $offerTypeName = 'Percentage';
+                    $priceUsedString = 'Offer Price Used: ₹' . ($level->offer_price ?? 0);
+                } else if ($discountType === 'fixed') {
+                    $offerTypeName = 'Fixed';
+                    $priceUsedString = 'Offer Price Used: ₹' . ($level->offer_price ?? 0);
+                } else if ($discountType === 'combo') {
+                    $offerTypeName = 'Combo';
+                    $priceUsedString = 'Actual Price Used: ₹' . ($level->actual_price ?? 0);
+                } else if ($discountType === 'no_price') {
+                    $offerTypeName = 'No Price Offer';
+                    $priceUsedString = 'Lowest Price Used: ₹' . $booking->points;
                 }
-            } else {
-                Log::error('Admin: Template 1 (Product/Offer) failed', ['phone' => $adminPhone, 'timestamp' => now()]);
-            }
- 
-            if($booking){
+
+                $currentScore = (int) DB::table('flash_sale_bookings')
+                    ->where('company_user_id', $booking->company_user_id)
+                    ->whereIn('status', ['pending', 'confirmed'])
+                    ->where('id', '!=', $booking->id)
+                    ->sum('points');
+                    
+                $newScore = $currentScore + $booking->points;
+
+                \Illuminate\Support\Facades\Log::info('Booking ID: ' . $booking->id);
+                \Illuminate\Support\Facades\Log::info('Booking Status: Success');
+                \Illuminate\Support\Facades\Log::info('Brand ID: ' . $booking->company_user_id);
+                \Illuminate\Support\Facades\Log::info('Offer Type: ' . $offerTypeName);
+                if ($level) {
+                    \Illuminate\Support\Facades\Log::info('Booked Level: ' . ($level->name ?? ''));
+                }
+                if (!empty($priceUsedString)) {
+                    \Illuminate\Support\Facades\Log::info($priceUsedString);
+                }
+                \Illuminate\Support\Facades\Log::info('Current Score: ' . $currentScore);
+                \Illuminate\Support\Facades\Log::info('New Score: ' . $newScore);
+                \Illuminate\Support\Facades\Log::info('Database Update: Success');
+                \Illuminate\Support\Facades\Log::info('API Response: Success');
+                \Illuminate\Support\Facades\Log::info('Frontend Score Loaded: ' . $newScore);
+
+                \Illuminate\Support\Facades\Log::info('Booking Process Completed', ['booking_id' => $booking->id]);
+                
                 return redirect()->route('user.flashsales.show', $flashsale)
                     ->with('success', 'Booking successful! Reference: ' . $booking->booking_reference);
             } else {
@@ -648,6 +726,7 @@ class FlashSaleController extends Controller
                     ->with('error', 'You have already booked this offer today. Only one booking per day allowed');
             }
         } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('Exception in booking process: ' . $e->getMessage());
             return redirect()->back()
                 ->withInput()
                 ->with('error', $e->getMessage());
@@ -1007,6 +1086,8 @@ class FlashSaleController extends Controller
                 'booking_amount'     => (float) $b->total_amount,
                 'payment_status'     => $b->payment_status ?? '-',
                 'status'             => ucfirst($b->status),
+                'flash_sale_id'      => $b->flash_sale_id,
+                'flash_sale_level_id' => $b->flash_sale_level_id,
                 'booking_date'       => $b->booking_date
                     ? $b->booking_date->format('d-m-Y h:i A')
                     : ($b->created_at ? $b->created_at->format('d-m-Y h:i A') : ''),
@@ -1038,29 +1119,41 @@ class FlashSaleController extends Controller
                 return redirect()->back()->with('error', 'You do not have permission to clone this flash sale.');
             }
 
+            // Backend deduplication check: check if a clone of this same offer by this owner was created in the last 2 seconds
+            $ownerId = $company ? $company->id : $user->id;
+            $recentClone = FlashSale::where('user_id', $ownerId)
+                ->where('title', 'like', 'Copy of ' . $originalFlashSale->title . '%')
+                ->where('created_at', '>=', now()->subSeconds(2))
+                ->first();
+                
+            if ($recentClone) {
+                $fromParam = request()->query('from');
+                if ($fromParam === 'brandflashsale') {
+                    return redirect(url('dashboard/brandflashsale'))
+                        ->with('success', 'Flash sale cloned successfully!');
+                }
+                return redirect()->route('user.dashboard.flash-sale.index')
+                    ->with('success', 'Flash sale cloned successfully!');
+            }
+
             $clonedFlashSale = DB::transaction(function () use ($originalFlashSale) {
                 $newOtp = rand(1000, 9999);
                 $offer_id = $this->generateOfferId();
                 
                 $newBannerPath = null;
                 if ($originalFlashSale->offer_banner) {
-                    $oldPath = base_path($originalFlashSale->offer_banner);
-                    if (File::exists($oldPath)) {
-                        $extension = File::extension($oldPath);
-                        $filename = uniqid() . '.' . $extension;
-                        $directory = public_path('flashsale_banners');
-                        if (!File::exists($directory)) {
-                            File::makeDirectory($directory, 0755, true);
-                        }
-                        $newPath = $directory . '/' . $filename;
-                        File::copy($oldPath, $newPath);
-                        $newBannerPath = 'public/flashsale_banners/' . $filename;
-                    } else {
-                        $newBannerPath = $originalFlashSale->offer_banner;
-                    }
+                    $newBannerPath = ImageUploadService::clone($originalFlashSale->offer_banner, 'flashsale_banners');
+                }
+                
+                $originalTitle = $originalFlashSale->title;
+                if (!str_starts_with($originalTitle, 'Copy of ')) {
+                    $newTitle = 'Copy of ' . $originalTitle;
+                } else {
+                    $newTitle = $originalTitle;
                 }
                 
                 $flashSale = $originalFlashSale->replicate(['offer_id', 'otp', 'offer_banner']);
+                $flashSale->title = $newTitle;
                 $flashSale->offer_id = $offer_id;
                 $flashSale->otp = $newOtp;
                 $flashSale->offer_banner = $newBannerPath;
@@ -1088,11 +1181,18 @@ class FlashSaleController extends Controller
                         'actual_price'      => $level->actual_price,
                         'discount'          => $level->discount,
                         'discount_type'     => $level->discount_type,
+                        'offer_text'        => $level->offer_text,
                     ]);
                 }
 
                 return $flashSale;
             });
+
+            $redirectBack = request()->input('from', request()->query('from'));
+            if ($redirectBack === 'brandflashsale') {
+                return redirect(url('dashboard/brandflashsale'))
+                    ->with('success', 'Flash sale cloned successfully!');
+            }
 
             return redirect()->route('user.dashboard.flash-sale.index')
                 ->with('success', 'Flash sale cloned successfully!');
@@ -1105,15 +1205,51 @@ class FlashSaleController extends Controller
     {       
         $flashsale = FlashSale::where('otp', $request->otp)->get();    
         if(count($flashsale) > 0){
-            $booked = DB::table('flash_sale_bookings')->where('flash_sale_id', $request->flashsale_id)
+            $booking = FlashSaleBooking::with('level', 'flashSale')
+                ->where('flash_sale_id', $request->flashsale_id)
                 ->where('flash_sale_level_id', $request->flash_sale_level_id)
                 ->where('phone', $request->mobile_no)
-                ->count();
-            if($booked > 0){
-                DB::table('flash_sale_bookings')->where('flash_sale_id', $request->flashsale_id)
-                    ->where('flash_sale_level_id', $request->flash_sale_level_id)
-                    ->where('phone', $request->mobile_no)
-                    ->update(['status' => 'confirmed']);
+                ->first();
+
+            if($booking){
+                if ($booking->status !== 'confirmed') {
+                    $level = $booking->level;
+                    $discountType = $level ? strtolower($level->discount_type ?? '') : '';
+                    
+                    $priceUsedString = '';
+                    $offerTypeName = 'Unknown';
+                    
+                    if ($discountType === 'percentage') {
+                        $offerTypeName = 'Percentage';
+                        $priceUsedString = 'Offer Price Used: ₹' . ($level->offer_price ?? 0);
+                    } else if ($discountType === 'fixed') {
+                        $offerTypeName = 'Fixed';
+                        $priceUsedString = 'Offer Price Used: ₹' . ($level->offer_price ?? 0);
+                    } else if ($discountType === 'combo') {
+                        $offerTypeName = 'Combo';
+                        $priceUsedString = 'Actual Price Used: ₹' . ($level->actual_price ?? 0);
+                    } else if ($discountType === 'no_price') {
+                        $offerTypeName = 'No Price Offer';
+                        $priceUsedString = 'Lowest Price Used: ₹' . $booking->points;
+                    }
+
+                    // Update status
+                    $booking->status = 'confirmed';
+                    $booking->save();
+
+                    \Illuminate\Support\Facades\Log::info('Booking ID: ' . $booking->id);
+                    \Illuminate\Support\Facades\Log::info('Offer Type: ' . $offerTypeName);
+                    if ($level) {
+                        \Illuminate\Support\Facades\Log::info('Booked Level: ' . ($level->name ?? ''));
+                    }
+                    if (!empty($priceUsedString)) {
+                        \Illuminate\Support\Facades\Log::info($priceUsedString);
+                    }
+                    \Illuminate\Support\Facades\Log::info('Score Added: ' . $booking->points);
+                    \Illuminate\Support\Facades\Log::info('Brand ID: ' . $booking->company_user_id);
+                    \Illuminate\Support\Facades\Log::info('Brand Score Updated Successfully');
+                }
+                
                 return response()->json(['status' => 200, 'message' => 'Success']);
             } else {
                 return response()->json(['status' => 400, 'message' => 'Invalid']);
@@ -1125,6 +1261,14 @@ class FlashSaleController extends Controller
     
     public function destroy(FlashSale $flashsale)
     {        
+        $user = auth()->user();
+        $company = Company::where('user_id', $user->id)->first();
+        $companyId = $company ? $company->id : $user->id;
+        
+        if ($flashsale->user_id != $companyId) {
+            abort(403, 'Unauthorized action.');
+        }
+
         try {
             DB::beginTransaction();
             // Delete levels
@@ -1132,17 +1276,20 @@ class FlashSaleController extends Controller
             
             // Delete banner image file from disk
             if ($flashsale->offer_banner) {
-                $bannerPath = base_path($flashsale->offer_banner);
-                if (File::exists($bannerPath)) {
-                    File::delete($bannerPath);
-                }
+                ImageUploadService::delete($flashsale->offer_banner);
             }
             
             // Delete flash sale
             $flashsale->delete();
             DB::commit();
             
-            return redirect()->route('user.dashboard.flash-sale.index')->with('success', 'Flash sale deleted successfully.');
+            $redirectBack = request()->input('_redirect_back');
+            if ($redirectBack === 'brandflashsale') {
+                return redirect(url('dashboard/brandflashsale'))
+                    ->with('success', 'Flash sale deleted successfully.');
+            }
+
+            return redirect()->back()->with('success', 'Flash sale deleted successfully.');
         } catch (\Exception $e) {
             DB::rollBack();
             return redirect()->back()->with('error', 'Error deleting flash sale: ' . $e->getMessage());

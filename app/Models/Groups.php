@@ -25,4 +25,9 @@ class Groups extends Model
     {
         return $this->hasMany(Company::class);
     }
+
+    public function getLogoUrlAttribute()
+    {
+        return \App\Services\ImageUploadService::resolveUrl($this->group_logo, 'assets/user/media/user-placeholder.png');
+    }
 }

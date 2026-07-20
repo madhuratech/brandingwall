@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
+use App\Services\ImageUploadService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use App\Models\Groups;
@@ -26,13 +27,7 @@ class GroupsController extends Controller
         $validated = $request->validated();
 
         if ($request->hasFile('group_logo')) {
-            $directory = public_path('group_logos');
-            if (!File::exists($directory)) {
-                File::makeDirectory($directory, 0755, true);
-            }
-            $filename = uniqid() . '.' . $request->file('group_logo')->getClientOriginalExtension();
-            $request->file('group_logo')->move($directory, $filename);
-            $validated['group_logo'] = 'group_logos/' . $filename;
+            $validated['group_logo'] = ImageUploadService::upload($request->file('group_logo'), 'group_logos');
         }
 
         Groups::create($validated);
@@ -55,16 +50,7 @@ class GroupsController extends Controller
         $validated = $request->validated();
 
         if ($request->hasFile('group_logo')) {
-            if ($group->group_logo && File::exists(public_path($group->group_logo))) {
-                File::delete(public_path($group->group_logo));
-            }
-            $directory = public_path('group_logos');
-            if (!File::exists($directory)) {
-                File::makeDirectory($directory, 0755, true);
-            }
-            $filename = uniqid() . '.' . $request->file('group_logo')->getClientOriginalExtension();
-            $request->file('group_logo')->move($directory, $filename);
-            $validated['group_logo'] = 'group_logos/' . $filename;
+            $validated['group_logo'] = ImageUploadService::upload($request->file('group_logo'), 'group_logos', $group->group_logo);
         }
 
         $group->update($validated);
@@ -74,9 +60,7 @@ class GroupsController extends Controller
 
     public function destroy(Groups $group)
     {
-        if ($group->group_logo && File::exists(public_path($group->group_logo))) {
-            File::delete(public_path($group->group_logo));
-        }
+        ImageUploadService::delete($group->group_logo);
         $group->delete();
         return redirect()->route('admin.groups.index')
                          ->with('success', 'Group deleted.');

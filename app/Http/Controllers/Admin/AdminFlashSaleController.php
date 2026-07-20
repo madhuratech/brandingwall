@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Services\ImageUploadService;
 use DB;
 use Storage;
 use Carbon\Carbon;
@@ -73,12 +74,13 @@ class AdminFlashSaleController extends Controller
             'levels' => 'required|array|min:1',
             'levels.*.name' => 'required|string|max:255',
             'levels.*.level_order' => 'required|integer|min:1',
-            'levels.*.actual_price' => 'required|numeric|min:0',
-            'levels.*.discount_type' => 'required|in:percentage,fixed',
-            'levels.*.discount' => 'required|numeric|min:0',
-            'levels.*.offer_price' => 'required|numeric|min:0',
+            'levels.*.actual_price' => 'nullable|numeric|min:0',
+            'levels.*.discount_type' => 'required|in:percentage,fixed,combo,no_price',
+            'levels.*.discount' => 'nullable|numeric|min:0',
+            'levels.*.offer_price' => 'nullable|numeric|min:0',
             'levels.*.total_slots' => 'required|integer|min:1',
             'levels.*.is_active' => 'boolean',
+            'levels.*.offer_text' => 'required_if:levels.*.discount_type,combo,no_price|nullable|string|max:255',
             'offer_banner' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'locations' => 'required|array|min:1',
             'locations.*' => 'string'
@@ -91,14 +93,12 @@ class AdminFlashSaleController extends Controller
             
             $bannerPath = null;
             if ($request->hasFile('offer_banner')) {
-                $directory = public_path('flashsale_banners');
-                if (!File::exists($directory)) {
-                    File::makeDirectory($directory, 0755, true);
-                }
-                $filename = uniqid() . '.' . $request->file('offer_banner')->getClientOriginalExtension();
-                $request->file('offer_banner')->move($directory, $filename);
-                $bannerPath = 'public/flashsale_banners/' . $filename;
+                $bannerPath = ImageUploadService::upload($request->file('offer_banner'), 'flashsale_banners');
             }
+
+            $firstLevel = reset($validated['levels']);
+            $firstLevelType = $firstLevel['discount_type'] ?? 'combo';
+            $discountType = $firstLevelType === 'no_price' ? 'no_price' : 'combo';
 
             $flashSale = FlashSale::create([
                 'title' => $validated['title'],
@@ -123,16 +123,22 @@ class AdminFlashSaleController extends Controller
             ]);
 
             foreach ($validated['levels'] as $levelData) {
+                $levelActualPrice = $levelData['actual_price'] ?? 0;
+                $levelDiscountType = $levelData['discount_type'] ?? 'percentage';
+                $levelDiscount = ($levelDiscountType === 'no_price' || $levelDiscountType === 'combo') ? 0 : ($levelData['discount'] ?? 0);
+                $levelOfferPrice = $levelDiscountType === 'no_price' ? 0 : ($levelData['offer_price'] ?? 0);
+
                 $flashSale->levels()->create([
                     'name' => $levelData['name'],
                     'level_order' => $levelData['level_order'],
-                    'actual_price' => $levelData['actual_price'],
-                    'discount_type' => $levelData['discount_type'],
-                    'discount' => $levelData['discount'],
-                    'offer_price' => $levelData['offer_price'],
+                    'actual_price' => $levelActualPrice,
+                    'discount_type' => $levelDiscountType,
+                    'discount' => $levelDiscount,
+                    'offer_price' => $levelOfferPrice,
                     'total_slots' => $levelData['total_slots'],
                     'available_slots' => $levelData['total_slots'],
-                    'is_active' => $levelData['is_active'] ?? true
+                    'is_active' => $levelData['is_active'] ?? true,
+                    'offer_text' => $levelData['offer_text'] ?? null
                 ]);
             }
 
@@ -188,12 +194,13 @@ class AdminFlashSaleController extends Controller
             'levels.*.id' => 'sometimes|exists:flash_sale_levels,id',
             'levels.*.name' => 'required|string|max:255',
             'levels.*.level_order' => 'required|integer|min:1',
-            'levels.*.actual_price' => 'required|numeric|min:0',
-            'levels.*.discount_type' => 'required|in:percentage,fixed',
-            'levels.*.discount' => 'required|numeric|min:0',
-            'levels.*.offer_price' => 'required|numeric|min:0',
+            'levels.*.actual_price' => 'nullable|numeric|min:0',
+            'levels.*.discount_type' => 'required|in:percentage,fixed,combo,no_price',
+            'levels.*.discount' => 'nullable|numeric|min:0',
+            'levels.*.offer_price' => 'nullable|numeric|min:0',
             'levels.*.total_slots' => 'required|integer|min:1',
             'levels.*.is_active' => 'boolean',
+            'levels.*.offer_text' => 'required_if:levels.*.discount_type,combo,no_price|nullable|string|max:255',
             'offer_banner' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'locations' => 'required|array|min:1',
             'locations.*' => 'string'
@@ -204,19 +211,12 @@ class AdminFlashSaleController extends Controller
 
             $bannerPath = $flashsale->offer_banner;
             if ($request->hasFile('offer_banner')) {
-                if ($bannerPath && File::exists(base_path($bannerPath))) {
-                    File::delete(base_path($bannerPath));
-                }
-                
-                $directory = public_path('flashsale_banners');
-                if (!File::exists($directory)) {
-                    File::makeDirectory($directory, 0755, true);
-                }
-                
-                $filename = uniqid() . '.' . $request->file('offer_banner')->getClientOriginalExtension();
-                $request->file('offer_banner')->move($directory, $filename);
-                $bannerPath = 'public/flashsale_banners/' . $filename;
+                $bannerPath = ImageUploadService::upload($request->file('offer_banner'), 'flashsale_banners', $flashsale->offer_banner);
             }
+
+            $firstLevel = reset($validated['levels']);
+            $firstLevelType = $firstLevel['discount_type'] ?? 'combo';
+            $discountType = $firstLevelType === 'no_price' ? 'no_price' : 'combo';
 
             $flashsale->update([
                 'title' => $validated['title'],
@@ -244,30 +244,37 @@ class AdminFlashSaleController extends Controller
             foreach ($validated['levels'] as $levelData) {
                 $levelData['is_active'] = $levelData['is_active'] ?? true;
 
+                $levelActualPrice = $levelData['actual_price'] ?? 0;
+                $levelDiscountType = $levelData['discount_type'] ?? 'percentage';
+                $levelDiscount = ($levelDiscountType === 'no_price' || $levelDiscountType === 'combo') ? 0 : ($levelData['discount'] ?? 0);
+                $levelOfferPrice = $levelDiscountType === 'no_price' ? 0 : ($levelData['offer_price'] ?? 0);
+
                 if (isset($levelData['id']) && in_array($levelData['id'], $existingLevelIds)) {
                     $level = $flashsale->levels()->findOrFail($levelData['id']);
                     $level->update([
                         'name' => $levelData['name'],
                         'level_order' => $levelData['level_order'],
-                        'actual_price' => $levelData['actual_price'],
-                        'discount_type' => $levelData['discount_type'],
-                        'discount' => $levelData['discount'],
-                        'offer_price' => $levelData['offer_price'],
+                        'actual_price' => $levelActualPrice,
+                        'discount_type' => $levelDiscountType,
+                        'discount' => $levelDiscount,
+                        'offer_price' => $levelOfferPrice,
                         'total_slots' => $levelData['total_slots'],
-                        'is_active' => $levelData['is_active']
+                        'is_active' => $levelData['is_active'],
+                        'offer_text' => $levelData['offer_text'] ?? null
                     ]);
                     $updatedLevelIds[] = $level->id;
                 } else {
                     $level = $flashsale->levels()->create([
                         'name' => $levelData['name'],
                         'level_order' => $levelData['level_order'],
-                        'actual_price' => $levelData['actual_price'],
-                        'discount_type' => $levelData['discount_type'],
-                        'discount' => $levelData['discount'],
-                        'offer_price' => $levelData['offer_price'],
+                        'actual_price' => $levelActualPrice,
+                        'discount_type' => $levelDiscountType,
+                        'discount' => $levelDiscount,
+                        'offer_price' => $levelOfferPrice,
                         'total_slots' => $levelData['total_slots'],
                         'available_slots' => $levelData['total_slots'],
-                        'is_active' => $levelData['is_active']
+                        'is_active' => $levelData['is_active'],
+                        'offer_text' => $levelData['offer_text'] ?? null
                     ]);
                     $updatedLevelIds[] = $level->id;
                 }
@@ -304,6 +311,9 @@ class AdminFlashSaleController extends Controller
     public function destroy(FlashSale $flashsale)
     {        
         FlashSaleLevel::where('flash_sale_id', $flashsale->id)->delete();
+        if ($flashsale->offer_banner) {
+            ImageUploadService::delete($flashsale->offer_banner);
+        }
         $flashsale->delete();
         return redirect()->route('admin.flashsales.index')->with('success', 'Flashsale deleted.');
     }

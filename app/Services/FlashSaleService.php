@@ -41,17 +41,33 @@ class FlashSaleService
             $points = 0;
             if($validation){
                 // Calculate total amount
-                $totalAmount = ($level->offer_price * $bookingData['quantity']) + 
-                               ($flashSale->additional_order_price * ($bookingData['additional_quantity'] ?? 0));
+                $unitPrice = $level->discount_type === 'no_price' ? 0 : $level->offer_price;
+                $additionalPrice = $level->discount_type === 'no_price' ? 0 : ($flashSale->additional_order_price ?? 0);
+                $totalAmount = ($unitPrice * $bookingData['quantity']) + 
+                               ($additionalPrice * ($bookingData['additional_quantity'] ?? 0));
                
-                if ($level->discount_type == 'percentage') {
-                    $points = $level->discount;
-                } else {
-                    // Calculate discount amount for fixed type
-                    $discountAmount = $level->actual_price - $level->offer_price;
-                    // Calculate equivalent percentage for display
-                    $points = round(($discountAmount / $level->actual_price) * 100);
+                $points = 0;
+                $discountType = strtolower($level->discount_type ?? '');
+                if ($discountType === 'percentage' || $discountType === 'fixed') {
+                    $points = (int) ($level->offer_price ?? 0);
+                } else if ($discountType === 'combo') {
+                    $points = (int) ($level->actual_price ?? 0);
+                } else if ($discountType === 'no_price') {
+                    $offerText = $level->offer_text ?? '';
+                    $cleaned = str_replace([',', '₹', '$', '£', '€'], '', $offerText);
+                    preg_match_all('/\d+/', $cleaned, $matches);
+                    if (!empty($matches[0])) {
+                        $numbers = array_map('intval', $matches[0]);
+                        $points = min($numbers);
+                    } else {
+                        $points = 0;
+                    }
                 }               
+                // Lookup real brand user_id
+                $ownerId = $flashSale->user_id;
+                $company = Company::find($ownerId);
+                $realUserId = $company ? $company->user_id : $ownerId;
+
                 // Create booking
                 $booking = FlashSaleBooking::create([
                     'flash_sale_id' => $flashSale->id,
@@ -66,7 +82,7 @@ class FlashSaleService
                     'email' => $user->email ?? $bookingData['email'],
                     'phone' => $user->phone ?? $bookingData['phone'],
                     'points' =>$points,
-                    'company_user_id'=>$flashSale->user_id
+                    'company_user_id'=>$realUserId
                 ]);
                
                 // Update available slots

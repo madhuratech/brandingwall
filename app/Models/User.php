@@ -9,6 +9,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use App\Services\ImageUploadService;
 use App\Traits\UuidGenerator;
 use App\Notifications\User\{
     ResetPasswordNotification,
@@ -118,19 +119,11 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function getProfileImgUrlAttribute()
     {
-        if (!$this->profile_img) return asset('assets/user/media/user-placeholder.png');
-        $path = str_starts_with($this->profile_img, 'public/')
-            ? substr($this->profile_img, 7)
-            : $this->profile_img;
-        return asset($path);
+        return ImageUploadService::resolveUrl($this->profile_img, 'assets/user/media/user-placeholder.png');
     }
 
     public function getCoverImgUrlAttribute()
     {
-        if (!$this->cover_img) return asset('assets/user/media/cover-placeholder.png');
-        $path = str_starts_with($this->cover_img, 'public/')
-            ? substr($this->cover_img, 7)
-            : $this->cover_img;
-        return asset($path);
+        return ImageUploadService::resolveUrl($this->cover_img, 'assets/user/media/cover-placeholder.png');
     }
 }

@@ -29,6 +29,7 @@
                         </div>
                     </div>
                     <div class="d-flex flex-column align-items-end">
+    @if($flashsale->discount_type !== 'no_price')
     <span class="badge bg-danger rounded-pill px-3 py-2 mb-2" style="color:#fff">
         <i class="fas fa-bolt me-1"></i>
         @if($currentLevel->discount_type == 'percentage')
@@ -43,18 +44,20 @@
             {{ $discountPercentage }}% OFF
         @endif
     </span>
+    @endif
 </div>
                 </div>
 
                 <!-- Sale Banner - Improved -->
                 <div class="banner-container mb-4 rounded-3 overflow-hidden" style="height: 300px;">
                     @if ($flashsale->offer_banner)
-                        <img src="{{ asset($flashsale->offer_banner) }}" alt="{{ $flashsale->title }}"
+                        <img src="{{ \App\Services\ImageUploadService::resolveUrl($flashsale->offer_banner) }}" alt="{{ $flashsale->title }}"
                             class="h-100 w-100 object-fit-cover"
                             onerror="this.onerror=null;this.src='{{ asset('images/default-banner.jpg') }}'">
                     @endif
                 </div>
 
+                @if($currentLevel && in_array($currentLevel->discount_type, ['percentage', 'fixed']))
                 <!-- Price Display - Improved -->
                 <div class="card border-0 shadow-sm mb-4">
                     <div class="card-body">
@@ -83,6 +86,30 @@
                         </div>
                     </div>
                 </div>
+                @elseif($currentLevel && $currentLevel->discount_type === 'combo')
+                <!-- Combo Offer Display -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <span class="badge bg-warning text-dark mb-2">🎁 COMBO OFFER</span>
+                        <h2 class="text-dark fw-bold mb-2 fs-3">{{ $currentLevel->offer_text ?: $currentLevel->name }}</h2>
+                        <h3 class="text-danger fw-bold mb-0 fs-2">Rs.{{ number_format($currentLevel->actual_price, 2) }}</h3>
+                    </div>
+                </div>
+                @elseif($currentLevel && $currentLevel->discount_type === 'no_price')
+                <!-- No Price / Special Offer Display -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <span class="badge bg-info text-white mb-2">🎁 SPECIAL OFFER</span>
+                        <h2 class="text-dark fw-bold mb-0 fs-3">{{ $currentLevel->offer_text ?: $currentLevel->name }}</h2>
+                    </div>
+                </div>
+                @else
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="text-dark fw-bold mb-0">{{ $currentLevel->name ?? '' }}</h3>
+                    </div>
+                </div>
+                @endif
                 <p>{{ $flashsale->description }}</p> 
                 <!-- Progress Bar - Improved -->
                 @php
@@ -158,8 +185,13 @@
                                         </small>
                                     </div>
                                     <div class="text-end">
+                                        @if($level->discount_type !== 'no_price')
                                         <span
                                             class="badge text-danger rounded-pill px-3 py-2 fs-6">Rs.{{ number_format($level->offer_price, 2) }}</span>
+                                        @else
+                                        <span
+                                            class="badge text-dark rounded-pill px-3 py-2 fs-6">{{ $level->name }}</span>
+                                        @endif
                                     </div>
                                 </div>
 
@@ -181,7 +213,10 @@
                                 <div class="d-flex justify-content-between align-items-center">
                                     @if ($level->available_slots > 0 && $thisLevelAvailable($flashsale, $level))
                                         <button class="btn btn-primary guest-booking-btn flex-grow-1 me-2"
-                                            data-level="{{ $level->id }}" data-max="{{ $level->available_slots }}">
+                                            data-level="{{ $level->id }}" 
+                                            data-max="{{ $level->available_slots }}"
+                                            data-discount-type="{{ $level->discount_type }}"
+                                            data-price="{{ $level->offer_price }}">
                                             <i class="fas fa-calendar-check me-2"></i>Book Now
                                         </button>
                                     @elseif($level->available_slots == 0)
@@ -225,6 +260,7 @@
                                 <span class="text-muted"><i class="fas fa-clock me-2"></i>Remaining Slots</span>
                                 <span class="fw-bold text-success">{{ $totalSlots - $bookedSlots }}</span>
                             </li>
+                            @if($currentLevel && in_array($currentLevel->discount_type, ['percentage', 'fixed']))
                            <li class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
                             <span class="text-muted"><i class="fas fa-percentage me-2"></i>Discount</span>
                             <span class="fw-bold text-danger">
@@ -235,12 +271,13 @@
                                         // Calculate discount amount for fixed type
                                         $discountAmount = $currentLevel->actual_price - $currentLevel->offer_price;
                                         // Calculate equivalent percentage for display
-                                        $discountPercentage = round(($discountAmount / $currentLevel->actual_price) * 100);
+                                        $discountPercentage = $currentLevel->actual_price > 0 ? round(($discountAmount / $currentLevel->actual_price) * 100) : 0;
                                     @endphp
                                     {{ $discountPercentage }}% OFF
                                 @endif
                             </span>
                         </li>
+                        @endif
                         </ul>
 
                     </div>
@@ -280,7 +317,6 @@
         </div>
     </div>
 
-    <!-- Guest Booking Modal - Improved -->
     <!-- Guest Booking Modal - Improved -->
 <div class="modal fade" id="guestBookingModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -329,7 +365,7 @@
                     </div>
                     
                     <!-- Additional Order Checkbox -->
-                    <div class="mb-3 form-check">
+                    <div class="mb-3 form-check" id="additionalOrderCheckContainer">
                         <input type="checkbox" class="form-check-input" id="additionalOrderCheck">
                         <label class="form-check-label fw-bold" for="additionalOrderCheck">Add Additional Order</label>
                     </div>
@@ -342,12 +378,12 @@
                     </div>
                     
                     <!-- Price Summary -->
-                    <div class="card border-0 bg-light mt-3">
+                    <div class="card border-0 bg-light mt-3" id="bookingPriceSummaryCard">
                         <div class="card-body">
                             <h6 class="card-title fw-bold">Order Summary</h6>
                             <div class="d-flex justify-content-between">
                                 <span>Base Price:</span>
-                                <span id="basePriceText">Rs.{{ number_format($currentLevel->offer_price, 2) }}</span>
+                                <span id="basePriceText">Rs.{{ number_format($currentLevel ? $currentLevel->offer_price : 0, 2) }}</span>
                             </div>
                             <div id="additionalPriceRow" style="display: none;">
                                 <div class="d-flex justify-content-between">
@@ -358,14 +394,14 @@
                             <hr class="my-2">
                             <div class="d-flex justify-content-between fw-bold">
                                 <span>Total Price:</span>
-                                <span id="totalPriceText">Rs.{{ number_format($currentLevel->offer_price, 2) }}</span>
+                                <span id="totalPriceText">Rs.{{ number_format($currentLevel ? $currentLevel->offer_price : 0, 2) }}</span>
                             </div>
                         </div>
                     </div>
                 </div>
                 
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <button type="button" class="btn bg-secondary text-white" data-bs-dismiss="modal">
                         <i class="fas fa-times me-1"></i> Cancel
                     </button>
                     <button type="submit" class="btn btn-primary">
@@ -377,7 +413,6 @@
     </div>
 </div>
 @endsection
-
 
 @stack('scripts')
 <script>
@@ -434,6 +469,10 @@
     updateCountdown();
     const timer = setInterval(updateCountdown, 1000);
 
+    let activeLevelPrice = 0;
+    let activeLevelDiscountType = '';
+    const additionalPrice = {{ $flashsale->additional_order_price ?? 0 }};
+
     // Guest Booking Modal
         document.querySelectorAll('.guest-booking-btn').forEach(button => {
         button.addEventListener('click', function() {
@@ -441,6 +480,8 @@
             const form = document.getElementById('guestBookingForm');
             const levelId = this.dataset.level;
             const maxQuantity = parseInt(this.dataset.max);
+            activeLevelDiscountType = this.dataset.discountType;
+            activeLevelPrice = parseFloat(this.dataset.price) || 0;
             
             // Set the level ID
             form.querySelector('input[name="level_id"]').value = levelId;
@@ -456,6 +497,17 @@
             form.querySelector('#quantity').max = maxQuantity;
             form.querySelector('#additional_quantity').max = maxQuantity;
             
+            // Show/hide based on discount type
+            const summaryCard = document.getElementById('bookingPriceSummaryCard');
+            const checkContainer = document.getElementById('additionalOrderCheckContainer');
+            if (activeLevelDiscountType === 'no_price') {
+                if (summaryCard) summaryCard.style.display = 'none';
+                if (checkContainer) checkContainer.style.display = 'none';
+            } else {
+                if (summaryCard) summaryCard.style.display = 'block';
+                if (checkContainer) checkContainer.style.display = 'block';
+            }
+
             // Calculate initial price
             calculateTotalPrice();
             
@@ -496,17 +548,20 @@
             ? parseInt(document.getElementById('additional_quantity').value) || 0 
             : 0;
         
-        const offerPrice = {{ $currentLevel->offer_price }};
-        const additionalPrice = {{ $flashsale->additional_order_price ?? 0 }};
+        const offerPrice = activeLevelDiscountType === 'no_price' ? 0 : activeLevelPrice;
+        const currentAdditionalPrice = activeLevelDiscountType === 'no_price' ? 0 : additionalPrice;
         
         const basePrice = quantity * offerPrice;
-        const additionalTotal = additionalQuantity * additionalPrice;
+        const additionalTotal = additionalQuantity * currentAdditionalPrice;
         const totalPrice = basePrice + additionalTotal;
         
         // Update displayed prices
-        document.getElementById('basePriceText').textContent = `Rs.${basePrice.toFixed(2)}`;
-        document.getElementById('additionalPriceText').textContent = `Rs.${additionalTotal.toFixed(2)}`;
-        document.getElementById('totalPriceText').textContent = `Rs.${totalPrice.toFixed(2)}`;
+        const basePriceEl = document.getElementById('basePriceText');
+        const additionalPriceEl = document.getElementById('additionalPriceText');
+        const totalPriceEl = document.getElementById('totalPriceText');
+        if (basePriceEl) basePriceEl.textContent = `Rs.${basePrice.toFixed(2)}`;
+        if (additionalPriceEl) additionalPriceEl.textContent = `Rs.${additionalTotal.toFixed(2)}`;
+        if (totalPriceEl) totalPriceEl.textContent = `Rs.${totalPrice.toFixed(2)}`;
         
         // Update hidden form fields
         document.querySelector('input[name="quantity"]').value = quantity;

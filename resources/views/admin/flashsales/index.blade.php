@@ -77,6 +77,7 @@
                                 <th>Schedule</th>
                                 <th>Dates</th>
                                 <th>Levels</th> 
+                                <th>Discount Type</th>
                                 <th>Status</th>
                                 <th>Actions</th>
                             </tr>
@@ -102,6 +103,23 @@
                                     <input type="hidden" class="end-date-value" value="{{ $flashSale->end_date->format('Y-m-d') }}">
                                 </td>
                                 <td>{{ $flashSale->levels->count() }}</td>
+                                <td>
+                                    @php
+                                        $firstLevel = $flashSale->levels->first();
+                                        $discountType = $firstLevel ? $firstLevel->discount_type : 'combo';
+                                    @endphp
+                                    @if($discountType === 'percentage')
+                                        <span class="badge bg-primary">Percentage</span>
+                                    @elseif($discountType === 'fixed')
+                                        <span class="badge bg-success">Fixed Amount</span>
+                                    @elseif($discountType === 'combo')
+                                        <span class="badge bg-warning text-dark">Combo Offer</span>
+                                    @elseif($discountType === 'no_price')
+                                        <span class="badge bg-info">No Price Offer</span>
+                                    @else
+                                        <span class="badge bg-secondary">{{ ucfirst($discountType) }}</span>
+                                    @endif
+                                </td>
                                 <td>
                                     <span class="badge {{ $flashSale->is_active ? 'bg-success' : 'bg-secondary' }}">
                                         {{ $flashSale->is_active ? 'Active' : 'Inactive' }}

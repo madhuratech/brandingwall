@@ -454,7 +454,7 @@
 <div class="premium-container">
     @if($banner)
         <div class="banner-container">
-             <a href="{{ $banner->redirect_url }}" target="_blank"> <img src="{{ asset('storage/' . $banner->image) }}" alt="{{ $banner->title }}" class="banner-image"></a>
+             <a href="{{ $banner->redirect_url }}" target="_blank"> <img src="{{ \App\Services\ImageUploadService::resolveUrl($banner->image) }}" alt="{{ $banner->title }}" class="banner-image"></a>
             <div class="banner-overlay">
                 <h2>{{ $banner->title }}</h2>
                 <p>{{ $banner->subtitle }}</p>

@@ -40,7 +40,7 @@
                                     <div class="media">
                                         <div class="user-img">
                                             @if(!empty($value->company->comapny_logo))
-                                            <img src="{{ url('storage/' . $value->company->comapny_logo) }}" style="width: 44px"
+                                            <img src="{{ \App\Services\ImageUploadService::resolveUrl($value->company->comapny_logo) }}" style="width: 44px"
                                                 alt="{{ $value->company->company_name }}">
                                              @endif   
                                         </div>
@@ -94,7 +94,7 @@
                                 <a href="{{URL::to('/view_voucher/'.$value->id)}}"><h6>{{ $value->title }}</h6></a>
                                 <p style="color:red;font-weight:600;font-size:15px" id="count_{{ $value->id }}"></p>
                                 @if(!empty($value->image))
-                                    <img src="{{ url('storage/' . $value->image) }}">
+                                    <img src="{{ \App\Services\ImageUploadService::resolveUrl($value->image) }}">
                                 @endif   
                                 <p>Start Date : {{ $value->start_date }}</p>
                                 <p>End Date : {{ $value->end_date }}</p>

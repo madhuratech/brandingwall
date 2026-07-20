@@ -115,7 +115,19 @@ class ZoneController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $model = Zone::where('zone_id', $id)->first();
+
+        if (!$model) {
+            return response()->json([
+                'message' => 'Zone not found.'
+            ], 404);
+        }
+
+        $model->delete();
+
+        return response()->json([
+            'message' => 'Zone has been deleted successfully.'
+        ], 200);
     }
 
     /**

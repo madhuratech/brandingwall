@@ -13,7 +13,7 @@
                         <div class="post-header">
                             <div class="media">
                                 <div class="user-img">
-                                    <img src="{{ url('storage/' . $model->company->comapny_logo) }}" style="width: 44px"
+                                    <img src="{{ \App\Services\ImageUploadService::resolveUrl($model->company->comapny_logo) }}" style="width: 44px"
                                         alt="{{ $model->company->company_name }}">
                                 </div>
                                 <div class="media-body">
@@ -70,7 +70,7 @@
                                 @if ($model->media->count() === 1)
                                     <div class="post-img">
                                         @foreach ($model->media as $key => $media)
-                                            <img src="{{ url('storage/' . $media->media_path) }}"
+                                            <img src="{{ \App\Services\ImageUploadService::resolveUrl($media->media_path) }}"
                                                 alt="{{ $model->article_title }}">
                                         @endforeach
                                     </div>
@@ -78,9 +78,9 @@
                                     <ul class="post-img-list">
                                         @foreach ($model->media as $key => $media)
                                             <li>
-                                                <a href="{{ url('storage/' . $media->media_path) }}" target="_blank">
+                                                <a href="{{ \App\Services\ImageUploadService::resolveUrl($media->media_path) }}" target="_blank">
                                                     @if ((int) $media->media_type === 1)
-                                                        <img src="{{ url('storage/' . $media->media_path) }}"
+                                                        <img src="{{ \App\Services\ImageUploadService::resolveUrl($media->media_path) }}"
                                                             alt="{{ $model->article_title }}">
                                                     @endif
                                                 </a>

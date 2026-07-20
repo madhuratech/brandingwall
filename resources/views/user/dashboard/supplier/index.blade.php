@@ -56,7 +56,7 @@
                                     <div class="media">
                                         <div class="user-img">
                                             @if(!empty($value->company->comapny_logo))
-                                            <img src="{{ url('storage/' . $value->company->comapny_logo) }}" style="width: 44px"
+                                            <img src="{{ \App\Services\ImageUploadService::resolveUrl($value->company->comapny_logo) }}" style="width: 44px"
                                                 alt="{{ $value->company->company_name }}">
                                              @endif   
                                         </div>
@@ -119,7 +119,7 @@
                                
                                 @if ($value->media_path !==null)
                                     <div class="post-img">
-                                        <img src="{{ url('storage/' . $value->media_path) }}"
+                                        <img src="{{ \App\Services\ImageUploadService::resolveUrl($value->media_path) }}"
                                         alt="{{ $value->title }}" style="width:100%;object-fit:contain">
                                     </div>
                                 

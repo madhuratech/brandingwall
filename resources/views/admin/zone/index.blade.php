@@ -34,7 +34,59 @@
 @endsection
 @push('scripts')
 <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.0.1/css/buttons.dataTables.min.css">
-<!--<script src="https://cdn.datatables.net/buttons/2.0.1/js/dataTables.buttons.min.js"></script>-->
-<!--<script src="{{ asset('vendor/datatables/buttons.server-side.js') }}"></script>-->
 {!! $dataTable->scripts() !!}
+<script>
+$(document).ready(function() {
+    $('#admin-Zonedatatable-table').on('click', '.table_action_delete', function(e) {
+        e.stopPropagation();
+        var route = $(this).data('route');
+        var btn = $(this);
+        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>');
+
+        $.confirm({
+            icon: 'fa fa-trash',
+            theme: 'material',
+            title: 'Delete Zone',
+            content: 'Are you sure you want to delete this zone?<br><br><strong>This action cannot be undone.</strong>',
+            closeIcon: true,
+            animation: 'scale',
+            type: 'red',
+            buttons: {
+                cancel: {
+                    text: 'Cancel',
+                    btnClass: 'btn-secondary',
+                    action: function() {
+                        btn.prop('disabled', false).html('<i class="fas fa-trash"></i>');
+                    }
+                },
+                deleteButton: {
+                    text: 'Delete',
+                    btnClass: 'btn-danger',
+                    action: function() {
+                        var confirmDialog = this;
+                        $.ajax({
+                            type: 'DELETE',
+                            url: route,
+                            success: function(response) {
+                                confirmDialog.close();
+                                toastr.success(response.message, 'Done!');
+                                window.LaravelDataTables['admin-Zonedatatable-table'].ajax.reload();
+                            },
+                            error: function(data) {
+                                btn.prop('disabled', false).html('<i class="fas fa-trash"></i>');
+                                var msg = 'Unable to delete zone.';
+                                if (data.responseJSON && data.responseJSON.message) {
+                                    msg = data.responseJSON.message;
+                                }
+                                toastr.error(msg, 'Error!');
+                            }
+                        });
+                        return false;
+                    }
+                }
+            }
+        });
+    });
+});
+</script>
 @endpush

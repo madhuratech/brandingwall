@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\DataTables\Admin\SupplierDataTable;
 use App\Http\Controllers\Controller;
+use App\Services\ImageUploadService;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 use App\Http\Requests\Admin\SupplierRequest;
@@ -58,22 +59,10 @@ class SupplierController extends Controller
         $model->user_id = $user->id;
         $model = $model->fill($request->all());  
         if ($request->hasFile('company_logo')) {
-            $directory = public_path('company-logo');
-            if (!File::exists($directory)) {
-                File::makeDirectory($directory, 0755, true);
-            }
-            $filename = uniqid() . '.' . $request->file('company_logo')->getClientOriginalExtension();
-            $request->file('company_logo')->move($directory, $filename);
-            $model->company_logo = 'company-logo/' . $filename;
+            $model->company_logo = ImageUploadService::upload($request->file('company_logo'), 'company-logo');
         }
         if ($request->hasFile('cover_img')) {
-            $directory = public_path('profile-cover');
-            if (!File::exists($directory)) {
-                File::makeDirectory($directory, 0755, true);
-            }
-            $filename = uniqid() . '.' . $request->file('cover_img')->getClientOriginalExtension();
-            $request->file('cover_img')->move($directory, $filename);
-            $model->cover_img = 'profile-cover/' . $filename;
+            $model->cover_img = ImageUploadService::upload($request->file('cover_img'), 'profile-cover');
         }
         $model->save();
         return redirect()->route(ADMIN_ROUTE_NAME_PREFIX . '.supplier.index')->with('success', 'Supplier has been created.');

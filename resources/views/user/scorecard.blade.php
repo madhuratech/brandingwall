@@ -105,6 +105,63 @@
       background: linear-gradient(45deg, #ff5722, #e91e63);
     }
 
+    .scorecard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      margin-bottom: 40px;
+    }
+    .search-container {
+      flex: 1;
+    }
+    .title-container {
+      flex: 1;
+      text-align: center;
+    }
+    .empty-spacer {
+      flex: 1;
+    }
+    .scorecard-header h1 {
+      margin-top: 0;
+    }
+    .search-box {
+      padding: 10px 15px;
+      border-radius: 20px;
+      border: none;
+      outline: none;
+      width: 100%;
+      max-width: 250px;
+      font-size: 1rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .location-details {
+      text-align: left;
+      margin-top: 15px;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 10px;
+    }
+    .location-details p {
+      margin: 4px 0 !important;
+      font-size: 0.85rem !important;
+      color: #eee !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 768px) {
+      .scorecard-header {
+        flex-direction: column-reverse;
+        gap: 15px;
+      }
+      .search-box {
+        max-width: 100%;
+      }
+      .empty-spacer {
+        display: none;
+      }
+    }
   </style>
   
 </head>
@@ -112,24 +169,55 @@
   <div class="container py-5">
     @if($banner)
     <div class="banner-container">
-       <a href="{{ $banner->redirect_url }}" target="_blank"> <img src="{{ asset('storage/' . $banner->image) }}" alt="{{ $banner->title }}"></a>
+       <a href="{{ $banner->redirect_url }}" target="_blank"> <img src="{{ \App\Services\ImageUploadService::resolveUrl($banner->image) }}" alt="{{ $banner->title }}"></a>
     </div>
     @endif
-    <h1>Score Card</h1>
-    {{-- <h4><a class="description" href="{{URL::to('points_table')}}">
-      View Points
-    </a></h4> --}}
-    <br><br>
+    <div class="scorecard-header">
+      <div class="search-container">
+        <input type="text" id="scorecardSearch" class="search-box" placeholder="Search Brand, Location, Pincode...">
+      </div>
+      <div class="title-container">
+        <h1>Score Card</h1>
+      </div>
+      <div class="empty-spacer"></div>
+    </div>
     <div class="score-cards">
       @foreach($groups as $group)
-      <div class="score-card">
-        <img src="{{ $group->group_logo ? asset($group->group_logo) : asset('assets/img/card-1.png') }}" alt="{{ $group->name }}" onerror="this.onerror=null;this.src='{{ asset('assets/img/card-1.png') }}'">
+      <div class="score-card" data-brand="{{ strtolower($group->name . ' ' . $group->all_company_names) }}" data-user="{{ strtolower($group->all_user_names) }}" data-location="{{ strtolower($group->area) }}" data-pincode="{{ $group->pincode }}">
+        <img src="{{ \App\Services\ImageUploadService::resolveUrl($group->group_logo, 'assets/img/card-1.png') }}" alt="{{ $group->name }}" onerror="this.onerror=null;this.src='{{ asset('assets/img/card-1.png') }}'">
         <a href="{{ URL::to('points_table/'.$group->id)}}"><h2>{{ $group->name }}</h2></a>
         <div class="score">{{$group->total_points }}</div>
+        
+        <div class="location-details">
+            <p title="{{ $group->area }}">📍 {{ $group->area ?: 'N/A' }}</p>
+            <p title="{{ $group->district_name }}">🏛 {{ $group->district_name ?: 'Coimbatore' }}</p>
+            <p title="{{ $group->pincode }}">📮 {{ $group->pincode ?: 'N/A' }}</p>
+        </div>
       </div>
       @endforeach
     </div>
   </div>
+  </div>
+
+  <script>
+    document.getElementById('scorecardSearch').addEventListener('input', function(e) {
+        let query = e.target.value.toLowerCase().trim();
+        let cards = document.querySelectorAll('.score-card');
+        
+        cards.forEach(card => {
+            let brand = card.getAttribute('data-brand') || '';
+            let user = card.getAttribute('data-user') || '';
+            let location = card.getAttribute('data-location') || '';
+            let pincode = card.getAttribute('data-pincode') || '';
+            
+            if (brand.includes(query) || user.includes(query) || location.includes(query) || pincode.includes(query)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+  </script>
 </body>
 </html>
 @endsection

@@ -219,7 +219,7 @@
                     <!-- Sale Image (placeholder) -->
                    <div class="banner-container mb-4 rounded-3 overflow-hidden" style="height: 300px;">
                     @if ($flashSale->offer_banner)
-                        <img src="{{ asset($flashSale->offer_banner) }}" alt="{{ $flashSale->title }}"
+                        <img src="{{ \App\Services\ImageUploadService::resolveUrl($flashSale->offer_banner) }}" alt="{{ $flashSale->title }}"
                             class="h-100 w-100 object-fit-cover"
                             onerror="this.onerror=null;this.src='{{ asset('images/default-banner.jpg') }}'">
                     @endif

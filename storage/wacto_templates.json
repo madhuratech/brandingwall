@@ -1,0 +1,494 @@
+[
+  {
+    "name": "ksl_20_20",
+    "language": "en",
+    "category": "MARKETING",
+    "Id": 658994603681002,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "TEXT",
+        "text": "KSL 20/20 Sales League"
+      },
+      {
+        "type": "BODY",
+        "text": "Hi  there\r\n\r\nExcited to announce & invite you to KSL 20/20 Sales League.\r\n\r\n- It's Sales Competition between all Area Groups in Coimbatore.\r\n- Only 20 Brands per Area Group & one Brand per Category (except Food Joints)\r\n- Minute-by-minute Excitement thru Live Scoreboard\r\n- Extensive Online/Offline Promotion\r\n\r\nKSL 20/20 video here https://bit.ly/2LNoEA0\r\n\r\nBook your Area Spot & \r\nBlock your Category.\r\n\r\nAct Now!\r\nBe part of the Action!!"
+      }
+    ],
+    "Sno": "4317"
+  },
+  {
+    "name": "ksl_20_20_new",
+    "language": "en",
+    "category": "MARKETING",
+    "Id": 9748626505249736,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "TEXT",
+        "text": "KSL 20/20 Sales League"
+      },
+      {
+        "type": "BODY",
+        "text": "Hi  there\r\n\r\nExcited to announce & invite you to KSL 20/20 Sales League.\r\n\r\n- It's Sales Competition between all Area Groups in Coimbatore.\r\n- Only 20 Brands per Area Group & one Brand per Category (except Food Joints)\r\n- Minute-by-minute Excitement thru Live Scoreboard\r\n- Extensive Online/Offline Promotion\r\n\r\nKSL 20/20 video here https://bit.ly/2LNoEA0\r\n\r\nBook your Area Spot & \r\nBlock your Category.\r\n\r\nAct Now!\r\nBe part of the Action!!"
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "PHONE_NUMBER",
+            "text": "Know More",
+            "phone_number": "+919629632011"
+          }
+        ]
+      }
+    ],
+    "Sno": "4694"
+  },
+  {
+    "name": "kal_saibaba_colony",
+    "language": "en",
+    "category": "MARKETING",
+    "Id": 786681507261224,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "IMAGE",
+        "example": {
+          "header_handle": [
+            "https://scontent.whatsapp.net/v/t61.29466-34/517412617_786681510594557_6742194796376074353_n.jpg?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=2KDndTEe97wQ7kNvwHXSAw9&_nc_oc=AdpaN25KKcIiAD-KszeM_qlw1Ps4_u6w5ndh8HCM2LHhOF6a7CHdcP7isc52R2p0b0c&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=grHU2bU0K8QtMbp5u6VLSg&_nc_tpa=Q5bMBQFNhM7od1XRilieceSjTm-tWBUKXQGFdYrcVYaoCru6D1IhtqJSJQTY9pkN5TZBSUv3VFpXumEz&oh=01_Q5Aa4wFBKGlAkUdXaKFq8kQj-Yc-QH4vJLZJwXKF5N2YiBJNNQ&oe=6A69AD8D"
+          ]
+        }
+      },
+      {
+        "type": "BODY",
+        "text": "Hi there\r\n\r\nGreetings. Emart Eventures, Coimbatore is gladly announcing the upcoming \r\nKSL 20/20 Sales League.\r\n\r\nThis Sales Competition between Areas in Coimbatore is a Hyper Local Sales & Branding Event.\r\n\r\nOnly 20 Shops per Area; Both Online & Offline Promotion\r\n\r\nBenefits: Instant & Everyday Sales Results for 1 Month\r\n\r\nKSL 20/20 video here: bit.ly/3GM3WCR\r\n\r\nAct Now! Be part of the Action!!"
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "URL",
+            "text": "Visit Now",
+            "url": "http://brandingwall.com/ksl_registration"
+          }
+        ]
+      }
+    ],
+    "Sno": "6133"
+  },
+  {
+    "name": "ksl_gandhipuram",
+    "language": "en",
+    "category": "MARKETING",
+    "Id": 1260995449074403,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "IMAGE",
+        "example": {
+          "header_handle": [
+            "https://scontent.whatsapp.net/v/t61.29466-34/510275926_1260995452407736_8486542153115732548_n.jpg?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=jUg09HUk4r4Q7kNvwEM4fmE&_nc_oc=Adq2iTd8Vd4WmiTA1bF2hhNQaae8WY_b_plNGoji9QrNEAysvDzWjy_rl2zODBCmFbg&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=grHU2bU0K8QtMbp5u6VLSg&_nc_tpa=Q5bMBQH33mNzQlCmrCYi_lUvtS96dqU8qH9fuy3t2mO67p6mMPxkXieugAbrdiQ-TRE9HsklHzzsVE0D&oh=01_Q5Aa4wFihnGBqQwv9Ue-SDHQsbVIVXG_t9II1JfNT0LfS9xNmA&oe=6A69D185"
+          ]
+        }
+      },
+      {
+        "type": "BODY",
+        "text": "Hi there\r\n\r\nGreetings. Emart Eventures, Coimbatore is gladly announcing the upcoming \r\nKSL 20/20 Sales League.\r\n\r\nThis Sales Competition between Areas in Coimbatore is a Hyper Local Sales & Branding Event.\r\n\r\nOnly 20 Shops per Area; Both Online & Offline Promotion\r\n\r\nBenefits: Instant & Everyday Sales Results for 1 Month\r\n\r\nKSL 20/20 video here: bit.ly/3GM3WCR\r\n\r\nAct Now! Be part of the Action!!"
+      }
+    ],
+    "Sno": "6134"
+  },
+  {
+    "name": "ksl_peelamedu",
+    "language": "en",
+    "category": "MARKETING",
+    "Id": 1132757918667974,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "IMAGE",
+        "example": {
+          "header_handle": [
+            "https://scontent.whatsapp.net/v/t61.29466-34/511345292_1132757922001307_6663171449539551716_n.jpg?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=6anRT0eRDHMQ7kNvwFYOPkn&_nc_oc=Adrq8-2_qzgNoHwchP-m4k2Ba1YH6tFzZpMQlQCbYnEcdr5Tizs4HG8Et3KP7-D72Yw&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=grHU2bU0K8QtMbp5u6VLSg&_nc_tpa=Q5bMBQEIi0G-GDov-NSjUGt31rc8INaO3PxjdmU1firyxqfUtIypUQAORlSzBir3Q543_PYIOS0Cumpx&oh=01_Q5Aa4wGNvBno19l0m2zav47TCvZmj7tSdT9vleiW4B703VaNDA&oe=6A69A98B"
+          ]
+        }
+      },
+      {
+        "type": "BODY",
+        "text": "Hi there Greetings. Emart Eventures, Coimbatore is gladly announcing the upcoming KSL 20/20 Sales League. This Sales Competition between Areas in Coimbatore is a Hyper Local Sales & Branding Event. Only 20 Shops per Area; Both Online & Offline Promotion Benefits: Instant & Everyday Sales Results for 1 Month KSL 20/20 video here: bit.ly/3GM3WCR Act Now! Be part of the Action!!"
+      }
+    ],
+    "Sno": "6136"
+  },
+  {
+    "name": "ksl_ganapathy",
+    "language": "en",
+    "category": "MARKETING",
+    "Id": 619540004517900,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "IMAGE",
+        "example": {
+          "header_handle": [
+            "https://scontent.whatsapp.net/v/t61.29466-34/510413186_620172841121283_7962830485019123056_n.jpg?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=eO9gFYmUbEUQ7kNvwFIMPxY&_nc_oc=AdrIT68EClqkM4y5p4E6eunoUyVlkmiIL0CYLo-AGdvtvDdv5a40xXDxkQxqkPAzftk&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=grHU2bU0K8QtMbp5u6VLSg&_nc_tpa=Q5bMBQE54Gk5CfVtBQ0c2tRMprHGYp529fspnzpK5X15y808h5MCeffv_kHSksP_hU7wACgA9uUsl0S6&oh=01_Q5Aa4wF38CjVqyOHMZLqgtQMbrAzbiR8NXiIS9aH-DniW3wU2A&oe=6A699C10"
+          ]
+        }
+      },
+      {
+        "type": "BODY",
+        "text": "Hi there\r\n\r\nGreetings. Emart Eventures, Coimbatore is gladly announcing the upcoming \r\nKSL 20/20 Sales League.\r\n\r\nThis Sales Competition between Areas in Coimbatore is a Hyper Local Sales & Branding Event.\r\n\r\nOnly 20 Shops per Area; Both Online & Offline Promotion\r\n\r\nBenefits: Instant & Everyday Sales Results for 1 Month\r\n\r\nKSL 20/20 video here: bit.ly/3GM3WCR\r\n\r\nAct Now! Be part of the Action!!"
+      }
+    ],
+    "Sno": "6303"
+  },
+  {
+    "name": "ksl_gn_mills",
+    "language": "en",
+    "category": "MARKETING",
+    "Id": 1773869186670609,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "IMAGE",
+        "example": {
+          "header_handle": [
+            "https://scontent.whatsapp.net/v/t61.29466-34/510620786_1773869190003942_8472116235008415032_n.jpg?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=FKiLp_z7-scQ7kNvwE2Qnvl&_nc_oc=AdoPwg1QFYa_3ifGALJiTnIO13O67uHdUIzgiD7KoEuF4vFyabKU38nymdR5JvogJgY&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=grHU2bU0K8QtMbp5u6VLSg&_nc_tpa=Q5bMBQEyJ1SDod3WG97wTtYEFbrQxVsGxwxkIlqJUzbbBwO_obHUMDqgJj7hN8ypUUxFGtS3K1FWR0-1&oh=01_Q5Aa4wFqHc0NK9kbbPJVRZ7IxKaC8wecVqxdT317rRFV_7HaNg&oe=6A69AD4C"
+          ]
+        }
+      },
+      {
+        "type": "BODY",
+        "text": "Hi there\r\n\r\nGreetings. Emart Eventures, Coimbatore is gladly announcing the upcoming \r\nKSL 20/20 Sales League.\r\n\r\nThis Sales Competition between Areas in Coimbatore is a Hyper Local Sales & Branding Event.\r\n\r\nOnly 20 Shops per Area; Both Online & Offline Promotion\r\n\r\nBenefits: Instant & Everyday Sales Results for 1 Month\r\n\r\nKSL 20/20 video here: bit.ly/3GM3WCR\r\n\r\nAct Now! Be part of the Action!!"
+      }
+    ],
+    "Sno": "6304"
+  },
+  {
+    "name": "ksl_sundarapuram",
+    "language": "en",
+    "category": "MARKETING",
+    "Id": 1233959978036690,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "IMAGE",
+        "example": {
+          "header_handle": [
+            "https://scontent.whatsapp.net/v/t61.29466-34/510620786_1233959981370023_2382423782441766206_n.jpg?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=00p6KFn5recQ7kNvwGZF8eV&_nc_oc=Adp07-XZDJEfNCWNrwsFp_7do1Jekq3wwHl6UbVIeUqkYHC9wrKPSkrnPyUjC_wJ_14&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=grHU2bU0K8QtMbp5u6VLSg&_nc_tpa=Q5bMBQGzIIpXhP69FcLfOHzwevqCPlFnaAdMyQOPHNI56gNBF_6lEX7HKejhrPkMW3CGWDXwhvqrPHi9&oh=01_Q5Aa4wEHOrpkbUyoDss4U3zZNh_sTLF7-BM3jR0IJGRDZmHI9Q&oe=6A69C2F7"
+          ]
+        }
+      },
+      {
+        "type": "BODY",
+        "text": "Hi there\r\n\r\nGreetings. Emart Eventures, Coimbatore is gladly announcing the upcoming \r\nKSL 20/20 Sales League.\r\n\r\nThis Sales Competition between Areas in Coimbatore is a Hyper Local Sales & Branding Event.\r\n\r\nOnly 20 Shops per Area; Both Online & Offline Promotion\r\n\r\nBenefits: Instant & Everyday Sales Results for 1 Month\r\n\r\nKSL 20/20 video here: bit.ly/3GM3WCR\r\n\r\nAct Now! Be part of the Action!!"
+      }
+    ],
+    "Sno": "6305"
+  },
+  {
+    "name": "lanskill",
+    "language": "en",
+    "category": "MARKETING",
+    "Id": 1546981616268020,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "IMAGE",
+        "example": {
+          "header_handle": [
+            "https://scontent.whatsapp.net/v/t61.29466-34/534335168_1547000869599428_3918361199493568599_n.png?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=Vsi1Wck1q5IQ7kNvwFEe0Mt&_nc_oc=AdrpRicEjs-K-wwozlMAe9QeHnKYpE6geY4Qd9PUk9EGlwcgPAQfLxK7GDIs8tbcj00&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=grHU2bU0K8QtMbp5u6VLSg&_nc_tpa=Q5bMBQHaI_NYieOLwfYF7entiG37QTTtn64XgK_X4e8VRPdX5mWvrRLlsejWhyHiH5hUCHLePMp7uODk&oh=01_Q5Aa4wGWG522vQI6ips-ZRQH50uUMXG5YBKRG9CDSyLHWQN7wQ&oe=6A69B239"
+          ]
+        }
+      },
+      {
+        "type": "BODY",
+        "text": "EMART FLASH SALE!\r\nMega Independence Day Offer from LanSkill Academy\r\nNear Avila Convent, Venkittapuram, Coimbatore\r\nLimited Time Offer!\r\nRush Before Someone Runs Before!"
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "PHONE_NUMBER",
+            "text": "Call Now",
+            "phone_number": "+919042012022"
+          }
+        ]
+      }
+    ],
+    "Sno": "6925"
+  },
+  {
+    "name": "ksl2500",
+    "language": "en",
+    "category": "MARKETING",
+    "Id": 1450351392954854,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "IMAGE",
+        "example": {
+          "header_handle": [
+            "https://scontent.whatsapp.net/v/t61.29466-34/513717954_1450351396288187_960761243673030847_n.png?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=sCqgMBMaPHEQ7kNvwGNZNLT&_nc_oc=AdrYFnt2mTL5lJPzbNV146I5fa11ip52alYbcATqHlsm2dru1Lz3rK-3grBEs7kV5ZA&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=grHU2bU0K8QtMbp5u6VLSg&_nc_tpa=Q5bMBQEUlOMs388czuqyWaoP677HgC64nxtvtkSLtgC1OX7CHL7pyumgrou95FJKzXpQpNUjLGE__c5l&oh=01_Q5Aa4wHP2IcFOJEMd3IjROUyfwlE2ZcmkYPveL1_uwBbQWNAOw&oe=6A69C209"
+          ]
+        }
+      },
+      {
+        "type": "BODY",
+        "text": "Hi there\r\n\r\nGreetings. Emart Eventures, Coimbatore is gladly announcing the upcoming KSL 20/20 Sales League.\r\n\r\nOnly 20 Shops per Area can join in this Inter-area Sales Competition.\r\n\r\nMonth-long Promotion thru both Online & Offline in this Sales & Branding Event.\r\n\r\nBenefits: Instant & Everyday Sales Results\r\n\r\nAct Now! Be part of the Action!!"
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "PHONE_NUMBER",
+            "text": "Call Now!",
+            "phone_number": "+919042012011"
+          }
+        ]
+      }
+    ],
+    "Sno": "6970"
+  },
+  {
+    "name": "flashsale_otp",
+    "language": "en",
+    "category": "AUTHENTICATION",
+    "Id": 800779185809233,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "*{{1}}* is your verification code.",
+        "example": {
+          "body_text": [
+            [
+              "123456"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "URL",
+            "text": "Copy code",
+            "url": "https://www.whatsapp.com/otp/code/?otp_type=COPY_CODE&code=otp{{1}}",
+            "example": [
+              "https://www.whatsapp.com/otp/code/?otp_type=COPY_CODE&code=otp123456"
+            ]
+          }
+        ]
+      }
+    ],
+    "Sno": "7361"
+  },
+  {
+    "name": "lanskill_academy_flashsale_sept25",
+    "language": "en",
+    "category": "MARKETING",
+    "Id": 1142057050604409,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "IMAGE",
+        "example": {
+          "header_handle": [
+            "https://scontent.whatsapp.net/v/t61.29466-34/521422893_1142057053937742_4225282352869958980_n.png?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=UfoVsfryymcQ7kNvwF7IwG5&_nc_oc=AdoptS7aHvrgAy-5_njPbdaMFGaV5lM4CHLieOxEcbvPRM1JLg0uuTvoCJQ9vVMEi5c&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=grHU2bU0K8QtMbp5u6VLSg&_nc_tpa=Q5bMBQExfQev4H3qTrguqu-4BcUcn5teUMLc_V4l2ZUzhlB0QrOX1Z8ZqzyfzSEwYD4o1Ul8hfUQxmXT&oh=01_Q5Aa4wEtzPQHSKnhJn78G7Dzmo4d1-IZquc7GVNSu1e6mnvvjw&oe=6A69A2C3"
+          ]
+        }
+      },
+      {
+        "type": "BODY",
+        "text": "GET 50% OFF ON LANGUAGE COURSES @ LANSKILL ACADEMY OPPOSITE AVILA CONVENT."
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "PHONE_NUMBER",
+            "text": "Call Now!",
+            "phone_number": "+919042012022"
+          }
+        ]
+      }
+    ],
+    "Sno": "7766"
+  },
+  {
+    "name": "ksl_flashsale_booking_admin",
+    "language": "en",
+    "category": "UTILITY",
+    "Id": 1797994788241119,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "🎉 The Flash Sale Offer has been booked successfully!  🏪 Shop Name {{1}} ; 📍 Shop Location {{2}}; 🛍️ Product Name {{3}};  📌Booking Location {{4}} Thank For Booking;",
+        "example": {
+          "body_text": [
+            [
+              "City Cars",
+              "https://maps.app.goo.gl/XyZaBcDeFg12345",
+              "Chicken Family",
+              "RS Puram Coimbatore"
+            ]
+          ]
+        }
+      }
+    ],
+    "Sno": "16537"
+  },
+  {
+    "name": "ksl_flashsale_booking_brandowner",
+    "language": "en",
+    "category": "UTILITY",
+    "Id": 1008657001978564,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "🎉 The Flash Sale Offer has been booked successfully! Book Location {{1}}; customer Name {{2}} ; Product Name {{3}}; Offer ID {{4}} ; Thank you For Booking",
+        "example": {
+          "body_text": [
+            [
+              "https://maps.app.goo.gl/7XkL9QwA2BcD5EfG8",
+              "Ramesh",
+              "Chicken Family",
+              "OFFER-DA847OD6"
+            ]
+          ]
+        }
+      }
+    ],
+    "Sno": "16541"
+  },
+  {
+    "name": "ksl_flashsale_booking_common",
+    "language": "en",
+    "category": "UTILITY",
+    "Id": 1738572397238890,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "🏪 Shop Name: {{1}}\r\n📍 Shop Address: {{2}}\r\n🗺️ View Shop Location:{{3}}\r\n📞 Shop Mobile Number: {{4}}\r\nThank you for booking!",
+        "example": {
+          "body_text": [
+            [
+              "City Wash",
+              "Saibaba Colony Coimbatore",
+              "https://maps.app.goo.gl/7XkL9QwA2BcD5EfG8",
+              "9876543210"
+            ]
+          ]
+        }
+      }
+    ],
+    "Sno": "16543"
+  },
+  {
+    "name": "ksl_flashsale_booking_product1",
+    "language": "en",
+    "category": "UTILITY",
+    "Id": 1116272291579580,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "🎉 The Flash Sale Offer has been booked successfully!\r\n🛍️ Product/Offer Name: {{1}};\r\n🆔 Offer ID: {{2}};\r\n💰 Actual Price: Rs. {{3}};\r\n🏷️ Offer Price: Rs. {{4}};",
+        "example": {
+          "body_text": [
+            [
+              "City Cars Car Wash",
+              "OFFER-DA847OD6",
+              "Rs. 900",
+              "Rs. 650"
+            ]
+          ]
+        }
+      }
+    ],
+    "Sno": "16544"
+  },
+  {
+    "name": "ksl_flashsale_booking_product2",
+    "language": "en",
+    "category": "MARKETING",
+    "Id": 27425985233697229,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "🎉 The Flash Sale Combo Offer has been booked successfully!\r\n🛍️ Product Name: {{1}};\r\n🆔 Offer ID: {{2}};\r\n🏷️ Level: {{3}};\r\n💰 Actual Price: Rs. {{4}};\r\n🎁 Offer: {{5}};",
+        "example": {
+          "body_text": [
+            [
+              "Car Service",
+              "OFFER-DA847OD6",
+              "Level 1",
+              "Rs. 900",
+              "Buy 1 Get 1 Free"
+            ]
+          ]
+        }
+      }
+    ],
+    "Sno": "16546"
+  },
+  {
+    "name": "ksl_flashsale_booking_product3",
+    "language": "en",
+    "category": "MARKETING",
+    "Id": 958780113856880,
+    "allow_category_change": false,
+    "Status": "APPROVED",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "🎉 The Flash Sale Special Offer has been booked successfully!\r\n\r\n🛍️ Product Name: {{1}};\r\n\r\n🆔 Offer ID: {{2}};\r\n\r\n🏷️ Level: {{3}};\r\n\r\n🎁 Offer: {{4}};",
+        "example": {
+          "body_text": [
+            [
+              "Shirts",
+              "OFFER-0OLG22HH",
+              "Level 3",
+              "10000 Range Start"
+            ]
+          ]
+        }
+      }
+    ],
+    "Sno": "16547"
+  }
+]

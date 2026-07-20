@@ -26,7 +26,23 @@
         Advertisement
         @if ($banner)
             <div class="banner-container">
-                <img src="{{ asset('storage/' . $banner->image) }}" alt="{{ $banner->title }}">
+                <img src="{{ \App\Services\ImageUploadService::resolveUrl($banner->image) }}" alt="{{ $banner->title }}">
+            </div>
+        @endif
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
+                <i class="fas fa-check-circle mr-2"></i> {{ session('success') }}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        @endif
+        @if(session('error'))
+            <div class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
+                <i class="fas fa-exclamation-circle mr-2"></i> {{ session('error') }}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
         @endif
         </br>
@@ -88,17 +104,20 @@
                 // Get the first active level (or default values if none exist)
 
                 $firstLevel = $flashSale->levels->first();
-                if ($firstLevel->discount_type == 'percentage') {
-                    $discount = $firstLevel ? $firstLevel->discount : 0;
-                } else {
-                    // Calculate discount amount for fixed type
-                    $discountAmount = $firstLevel->actual_price - $firstLevel->offer_price;
-                    // Calculate equivalent percentage for display
-                    $discountPercentage = round(($discountAmount / $firstLevel->actual_price) * 100);
-                    $discount = $discountPercentage;
+                $discount = 0;
+                $offerPrice = 0;
+                $actualPrice = 0;
+                
+                if ($firstLevel) {
+                    $offerPrice = $firstLevel->offer_price;
+                    $actualPrice = $firstLevel->actual_price;
+                    if ($firstLevel->discount_type == 'percentage') {
+                        $discount = $firstLevel->discount;
+                    } elseif ($firstLevel->discount_type == 'fixed' && $actualPrice > 0) {
+                        $discountAmount = $actualPrice - $offerPrice;
+                        $discount = round(($discountAmount / $actualPrice) * 100);
+                    }
                 }
-                $offerPrice = $firstLevel ? $firstLevel->offer_price : 0;
-                $actualPrice = $firstLevel ? $firstLevel->actual_price : 0;
 
                 // Calculate slots information
                 $totalSlots = $flashSale->levels->sum('total_slots');
@@ -124,11 +143,12 @@
                         </button>
                         <div class="dropdown-menu dropdown-menu-left"
                             aria-labelledby="dropdownMenuButton-{{ $flashSale->id }}" style="min-width: 120px;">
-                            <a class="dropdown-item py-2" href="{{ route('user.dashboard.flash-sale.edit', $flashSale->id) }}">
+                            <a class="dropdown-item py-2" href="{{ route('user.dashboard.flash-sale.edit', $flashSale->id) . '?from=brandflashsale' }}">
                                 <i class="fas fa-edit mr-2 text-primary"></i> Edit
                             </a>
                             <a class="dropdown-item py-2"
-                                href="{{ url('dashboard/flash-sale/clone_flashsale', $flashSale->id) }}">
+                                href="{{ url('dashboard/flash-sale/clone_flashsale', $flashSale->id) . '?from=brandflashsale' }}"
+                                onclick="if(this.classList.contains('disabled')) return false; this.classList.add('disabled');">
                                 <i class="fas fa-copy mr-2 text-success"></i> Clone
                             </a>
                             <div class="dropdown-divider"></div>
@@ -136,6 +156,7 @@
                                 method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this offer?');">
                                 @csrf
                                 @method('DELETE')
+                                <input type="hidden" name="_redirect_back" value="brandflashsale">
                                 <button type="submit" class="dropdown-item text-danger py-2 w-100 text-left border-0 bg-transparent">
                                     <i class="fas fa-trash-alt mr-2"></i> Delete
                                 </button>
@@ -154,7 +175,7 @@
                     <!-- Sale Image (placeholder) -->
                     <div class="banner-container mb-4 rounded-3 overflow-hidden" style="height: 300px;">
                         @if ($flashSale->offer_banner)
-                            <img src="{{ asset($flashSale->offer_banner) }}" alt="{{ $flashSale->title }}"
+                            <img src="{{ \App\Services\ImageUploadService::resolveUrl($flashSale->offer_banner) }}" alt="{{ $flashSale->title }}"
                                 class="h-100 w-100 object-fit-cover"
                                 onerror="this.onerror=null;this.src='{{ asset('images/default-banner.jpg') }}'">
                         @endif
@@ -164,11 +185,22 @@
                         <div class="d-flex justify-content-between align-items-start mb-2">
                             <h3 class="h5 card-title mb-0">{{ $flashSale->title }}</h3>
                             <div class="text-end">
+                                @if($firstLevel && in_array($firstLevel->discount_type, ['percentage', 'fixed']))
                                 <span class="text-danger fw-bold">{{ $discount }}% OFF</span>
                                 <h5 class="text-danger fw-bold mb-0">Rs.{{ number_format($offerPrice, 2) }}</h5>
                                 <div class="text-muted small">
                                     <del>Rs.{{ number_format($actualPrice, 2) }}</del>
                                 </div>
+                                @elseif($firstLevel && $firstLevel->discount_type === 'combo')
+                                <span class="badge bg-warning text-dark mb-1">🎁 COMBO OFFER</span>
+                                <h5 class="text-dark fw-bold mb-1" style="font-size: 17px; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">{{ $firstLevel->offer_text ?: $firstLevel->name }}</h5>
+                                <h5 class="text-danger fw-bold mb-0" style="font-size: 18px;">Rs.{{ number_format($actualPrice, 2) }}</h5>
+                                @elseif($firstLevel && $firstLevel->discount_type === 'no_price')
+                                <span class="badge bg-info text-white mb-1">🎁 SPECIAL OFFER</span>
+                                <h5 class="text-dark fw-bold mb-0" style="font-size: 17px; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">{{ $firstLevel->offer_text ?: $firstLevel->name }}</h5>
+                                @else
+                                <h5 class="text-dark fw-bold mb-0">{{ $firstLevel->name ?? '' }}</h5>
+                                @endif
                             </div>
                         </div>
 
@@ -419,6 +451,7 @@
                                         <th>Payment Status</th>
                                         <th>Booking Status</th>
                                         <th>Booking Date &amp; Time</th>
+                                        <th>Action</th>
                                     </tr>
                                 </thead>
                                 <tbody id="brandBookingsTableBody"></tbody>
@@ -651,6 +684,19 @@ $(document).ready(function() {
 
             var paymentBadge = b.payment_status === 'Paid' ? 'success' : (b.payment_status === 'Unpaid' ? 'danger' : 'secondary');
 
+            var verifyBtn = '';
+            if (b.status === 'Pending' || b.status === 'pending') {
+                verifyBtn = '<button type="button" class="btn btn-sm btn-warning brand-verify-otp-btn" ' +
+                    'data-booking-id="' + b.id + '" ' +
+                    'data-flashsale-id="' + b.flash_sale_id + '" ' +
+                    'data-level-id="' + b.flash_sale_level_id + '" ' +
+                    'data-mobile="' + $('<span>').text(b.phone).html() + '" ' +
+                    'data-row-id="' + b.id + '">' +
+                    '<i class="fas fa-key mr-1"></i> Verify OTP</button>';
+            } else {
+                verifyBtn = '<span class="badge badge-' + statusBadge + '"><i class="fas fa-lock mr-1"></i>' + b.status + '</span>';
+            }
+
             tbody.append(
                 '<tr>' +
                     '<td>' + (i + 1) + '</td>' +
@@ -666,6 +712,7 @@ $(document).ready(function() {
                     '<td><span class="badge badge-' + paymentBadge + '">' + $('<span>').text(b.payment_status).html() + '</span></td>' +
                     '<td><span class="badge badge-' + statusBadge + '">' + b.status + '</span></td>' +
                     '<td>' + $('<span>').text(b.booking_date).html() + '</td>' +
+                    '<td>' + verifyBtn + '</td>' +
                 '</tr>'
             );
         });
@@ -714,7 +761,143 @@ $(document).ready(function() {
 
         renderBrandBookingsTable(filtered);
     }
+
+    // OTP Verify Button handler
+    $(document).on('click', '.brand-verify-otp-btn', function() {
+        var $btn = $(this);
+        var flashsaleId  = $btn.data('flashsale-id');
+        var levelId      = $btn.data('level-id');
+        var mobile       = $btn.data('mobile');
+        var rowId        = $btn.data('row-id');
+
+        // Populate the popup
+        $('#brandOtpModal').find('#brandOtpFlashsaleId').val(flashsaleId);
+        $('#brandOtpModal').find('#brandOtpLevelId').val(levelId);
+        $('#brandOtpModal').find('#brandOtpMobile').val(mobile);
+        $('#brandOtpModal').find('#brandOtpRowId').val(rowId);
+        $('#brandOtpModal').find('#brandOtpInput').val('');
+        $('#brandOtpModal').find('.brand-otp-error').addClass('d-none').text('');
+        $('#brandOtpModal').find('.brand-otp-customer-phone').text(mobile);
+        $('#brandOtpModal').modal('show');
+    });
+
+    // Handle the Verify button inside the OTP popup
+    $('#brandOtpVerifyBtn').on('click', function() {
+        var otp = $('#brandOtpInput').val().trim();
+        if (!otp) {
+            $('#brandOtpModal').find('.brand-otp-error').removeClass('d-none').text('Please enter the OTP.');
+            return;
+        }
+
+        var flashsaleId = $('#brandOtpFlashsaleId').val();
+        var levelId     = $('#brandOtpLevelId').val();
+        var mobile      = $('#brandOtpMobile').val();
+
+        var $btn = $(this);
+        $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-1"></i> Verifying...');
+        $('#brandOtpModal').find('.brand-otp-error').addClass('d-none');
+
+        $.ajax({
+            type: 'POST',
+            url: '{{ route(USER_ROUTE_NAME_PREFIX . ".dashboard.flash-sale.verify_booking") }}',
+            data: {
+                _token: $('meta[name="csrf-token"]').attr('content'),
+                flashsale_id: flashsaleId,
+                flash_sale_level_id: levelId,
+                mobile_no: mobile,
+                otp: otp,
+                received_amount: 0
+            },
+            success: function(result) {
+                $btn.prop('disabled', false).html('<i class="fas fa-check-circle mr-1"></i> Verify');
+                if (result.status === 200) {
+                    $('#brandOtpModal').modal('hide');
+                    toastr.success(result.message || 'Booking verified successfully!', 'Success!');
+                    // Reload bookings data
+                    $('#brandBookingsModal').trigger('show.bs.modal');
+                } else {
+                    $('#brandOtpModal').find('.brand-otp-error').removeClass('d-none').text(result.message || 'Verification failed.');
+                }
+            },
+            error: function(xhr) {
+                $btn.prop('disabled', false).html('<i class="fas fa-check-circle mr-1"></i> Verify');
+                var msg = 'Something went wrong. Please try again.';
+                if (xhr.responseJSON && xhr.responseJSON.message) { msg = xhr.responseJSON.message; }
+                $('#brandOtpModal').find('.brand-otp-error').removeClass('d-none').text(msg);
+            }
+        });
+    });
 });
 </script>
+
+<!-- OTP Verification Popup Modal -->
+<div class="modal fade" id="brandOtpModal" tabindex="-1" role="dialog" aria-labelledby="brandOtpModalLabel" aria-hidden="true" style="z-index: 1060;">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 420px;">
+        <div class="modal-content" style="border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); border: none;">
+            <!-- Header -->
+            <div class="modal-header" style="background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%); border-radius: 16px 16px 0 0; border: none; padding: 1.25rem 1.5rem;">
+                <div class="d-flex align-items-center">
+                    <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                        <i class="fas fa-shield-alt text-white"></i>
+                    </div>
+                    <div>
+                        <h5 class="modal-title mb-0 text-white" id="brandOtpModalLabel" style="font-weight: 600;">Verify OTP</h5>
+                        <small class="text-white" style="opacity: 0.8;">Enter the customer's OTP to confirm booking</small>
+                    </div>
+                </div>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close" style="opacity: 1; font-size: 1.5rem;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body" style="padding: 1.75rem 1.5rem;">
+                <!-- Hidden fields -->
+                <input type="hidden" id="brandOtpFlashsaleId">
+                <input type="hidden" id="brandOtpLevelId">
+                <input type="hidden" id="brandOtpMobile">
+                <input type="hidden" id="brandOtpRowId">
+
+                <div class="text-center mb-4">
+                    <div style="width: 70px; height: 70px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+                        <i class="fas fa-key" style="font-size: 1.75rem; color: #2563eb;"></i>
+                    </div>
+                    <p class="text-muted mb-0" style="font-size: 0.9rem;">OTP was sent to customer's WhatsApp:</p>
+                    <strong class="brand-otp-customer-phone" style="color: #1e40af;"></strong>
+                </div>
+
+                <!-- OTP Input -->
+                <div class="mb-3">
+                    <label for="brandOtpInput" class="form-label" style="font-weight: 600; color: #374151;">Enter OTP</label>
+                    <input type="text"
+                        id="brandOtpInput"
+                        class="form-control text-center"
+                        placeholder="Enter OTP here"
+                        maxlength="10"
+                        autocomplete="off"
+                        style="font-size: 1.4rem; letter-spacing: 6px; font-weight: 700; border: 2px solid #d1d5db; border-radius: 10px; padding: 12px; transition: border-color 0.2s;"
+                        onfocus="this.style.borderColor='#2563eb'"
+                        onblur="this.style.borderColor='#d1d5db'">
+                </div>
+
+                <!-- Error message -->
+                <div class="alert alert-danger brand-otp-error d-none" style="border-radius: 8px; font-size: 0.875rem; padding: 10px 14px;">
+                    <i class="fas fa-exclamation-circle mr-1"></i>
+                    <span></span>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer" style="border: none; padding: 0 1.5rem 1.5rem; gap: 10px;">
+                <button type="button" class="btn btn-outline-secondary" data-dismiss="modal" style="border-radius: 8px; font-weight: 500; flex: 1; padding: 10px;">
+                    <i class="fas fa-times mr-1"></i> Cancel
+                </button>
+                <button type="button" id="brandOtpVerifyBtn" class="btn btn-primary" style="border-radius: 8px; font-weight: 600; flex: 2; padding: 10px; background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%); border: none;">
+                    <i class="fas fa-check-circle mr-1"></i> Verify
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 @endpush
 @endsection

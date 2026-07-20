@@ -180,7 +180,7 @@ padding-right: 0px !important;
                         <div class="post-header">
                             <div class="media">
                                 <div class="user-img">
-                                    <img src="{{ url('storage/' . $value->company->comapny_logo) }}" style="width: 44px"
+                                    <img src="{{ \App\Services\ImageUploadService::resolveUrl($value->company->comapny_logo) }}" style="width: 44px"
                                         alt="{{ $value->company->company_name }}">
                                 </div>
                                

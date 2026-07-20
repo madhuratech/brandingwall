@@ -49,4 +49,9 @@ class Transaction extends Model
             get: fn ($value) => $value ? date(DISPLAY_DATETIME_FORMAT, strtotime($value)) : null,
         );
     }
+
+    public function getTransactionFileUrlAttribute()
+    {
+        return \App\Services\ImageUploadService::resolveUrl($this->transaction_file, 'assets/user/media/user-placeholder.png');
+    }
 }

@@ -41,7 +41,7 @@ class ZoneDataTable extends DataTable
             return $model->dealer_name ? $model->dealer_name : '';
         })
             ->addColumn('action', function ($model) {
-            return view('admin.datatables.action', ['hideDelete' => true, 'id' => $model->zone_id, 'route' => 'zone']);
+            return view('admin.datatables.action', ['id' => $model->zone_id, 'route' => 'zone']);
         });
     }
 

@@ -34,7 +34,7 @@
             @if($b->exists && $b->image)
                 <div class="mb-3">
                     <p class="small text-muted mb-2">Current Image:</p>
-                    <img src="{{ asset('storage/' . $b->image) }}" alt="Banner Image" height="100" class="rounded-2 border p-1 bg-white">
+                    <img src="{{ \App\Services\ImageUploadService::resolveUrl($b->image) }}" alt="Banner Image" height="100" class="rounded-2 border p-1 bg-white">
                 </div>
             @endif
             <input type="file" name="image" class="form-control rounded-3" accept="image/*" @if(!$b->exists) required @endif>

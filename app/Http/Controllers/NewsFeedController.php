@@ -19,15 +19,23 @@ class NewsFeedController extends Controller
             'groups.id',
             'groups.name',
             'groups.group_logo',
-            DB::raw('COALESCE(SUM(flash_sale_bookings.points), 0) as total_points')
+            'groups.area',
+            'groups.pincode',
+            DB::raw('COALESCE(SUM(flash_sale_bookings.points), 0) as total_points'),
+            DB::raw('MAX(cities.city_name) as district_name'),
+            DB::raw('GROUP_CONCAT(DISTINCT companies.company_name) as all_company_names'),
+            DB::raw('GROUP_CONCAT(DISTINCT users.name) as all_user_names')
         )
         ->leftJoin('members', 'members.group_id', '=', 'groups.id')
         ->leftJoin('companies', 'companies.id', '=', 'members.company_id')
+        ->leftJoin('cities', 'cities.id', '=', 'companies.city_id')
+        ->leftJoin('users', 'users.id', '=', 'companies.user_id')
         ->leftJoin('flash_sale_bookings', function($join) {
             $join->on('flash_sale_bookings.company_user_id', '=', 'companies.user_id')
-                ->whereNotNull('flash_sale_bookings.company_user_id');
+                ->whereNotNull('flash_sale_bookings.company_user_id')
+                ->whereIn('flash_sale_bookings.status', ['pending', 'confirmed']);
         })
-        ->groupBy('groups.id', 'groups.name', 'groups.group_logo')
+        ->groupBy('groups.id', 'groups.name', 'groups.group_logo', 'groups.area', 'groups.pincode')
         ->orderBy('total_points', 'desc')
         ->orderBy('groups.name')
         ->get();

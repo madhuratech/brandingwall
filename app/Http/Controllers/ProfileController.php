@@ -17,6 +17,7 @@ City,
 State,
 User,FlashSale,Company
 };
+use App\Services\ImageUploadService;
 use DB;
 use Illuminate\Support\Facades\File;
 class ProfileController extends Controller
@@ -117,25 +118,15 @@ class ProfileController extends Controller
         $coverPath = null;
 
         if ($request->hasFile('profile_img')) {
-            $directory = public_path('profile');
-            if (!File::exists($directory)) {
-                File::makeDirectory($directory, 0755, true);
-            }
-            $filename = uniqid() . '.' . $request->file('profile_img')->getClientOriginalExtension();
-            $request->file('profile_img')->move($directory, $filename);
-            $model->profile_img = 'profile/' . $filename;
-            $profilePath = $model->profile_img;
+            $path = ImageUploadService::upload($request->file('profile_img'), 'profile', $model->profile_img);
+            $model->profile_img = $path;
+            $profilePath = $path;
         }
 
         if ($request->hasFile('cover_img')) {
-            $directory = public_path('profile-cover');
-            if (!File::exists($directory)) {
-                File::makeDirectory($directory, 0755, true);
-            }
-            $filename = uniqid() . '.' . $request->file('cover_img')->getClientOriginalExtension();
-            $request->file('cover_img')->move($directory, $filename);
-            $model->cover_img = 'profile-cover/' . $filename;
-            $coverPath = $model->cover_img;
+            $path = ImageUploadService::upload($request->file('cover_img'), 'profile-cover', $model->cover_img);
+            $model->cover_img = $path;
+            $coverPath = $path;
         }
         $model->save();
 

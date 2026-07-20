@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\ImageUploadService;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\{
@@ -46,7 +47,7 @@ class PackageController extends Controller
         $model->validity_days = $package->validity_days;
         $model->post_count = $package->post_count;
         if ($request->hasFile('transaction_file')) {
-            $model->transaction_file = $request->transaction_file->store('public/transaction-files');
+            $model->transaction_file = ImageUploadService::upload($request->file('transaction_file'), 'transaction-files');
         }        
         $model->post_count = $package->post_count;
         $model->save();

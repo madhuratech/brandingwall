@@ -43,6 +43,18 @@ class Handler extends ExceptionHandler
      */
     public function register()
     {
+        $this->reportable(function (\Illuminate\Session\TokenMismatchException $e) {
+            \Illuminate\Support\Facades\Log::warning('CSRF Token Mismatch detected:', [
+                'url' => request()->fullUrl(),
+                'method' => request()->method(),
+                'request_ip' => request()->ip(),
+                'request_token' => request()->input('_token') ?: request()->header('X-CSRF-TOKEN'),
+                'session_token' => request()->session() ? request()->session()->token() : null,
+                'session_id' => request()->session() ? request()->session()->getId() : null,
+                'user_agent' => request()->userAgent()
+            ]);
+        });
+
         $this->reportable(function (Throwable $e) {
             //
         });

@@ -38,7 +38,7 @@
         <tr>
             <th scope="row">Transaction File</th>
             <td>
-                <a style="text-align: center" href="{{ url('storage/' . $model->transaction_file) }}">
+                <a style="text-align: center" href="{{ \App\Services\ImageUploadService::resolveUrl($model->transaction_file) }}">
                     <i class="icofont-download"></i> Download
                 </a>
             </td>

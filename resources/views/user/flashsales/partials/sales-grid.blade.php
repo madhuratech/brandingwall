@@ -1,23 +1,20 @@
 @forelse($flashSales as $flashSale)
     @php
-        // Get the first active level (or default values if none exist)
         $firstLevel = $flashSale->levels->first();
-        if($firstLevel && $firstLevel->discount_type == 'percentage'){
-            $discount = $firstLevel ? $firstLevel->discount : 0;
-        } else if($firstLevel) {
-            // Calculate discount amount for fixed type
-            $discountAmount = $firstLevel->actual_price - $firstLevel->offer_price;
-            // Calculate equivalent percentage for display
-            $discountPercentage = round(($discountAmount / $firstLevel->actual_price) * 100);
-            $discount = $discountPercentage;
-        } else {
-            $discount = 0;
-            $offerPrice = 0;
-            $actualPrice = 0;
-        }
+        $discount = 0;
+        $offerPrice = 0;
+        $actualPrice = 0;
         
-        $offerPrice = $firstLevel ? $firstLevel->offer_price : 0;
-        $actualPrice = $firstLevel ? $firstLevel->actual_price : 0;
+        if ($firstLevel) {
+            $offerPrice = $firstLevel->offer_price;
+            $actualPrice = $firstLevel->actual_price;
+            if ($firstLevel->discount_type == 'percentage') {
+                $discount = $firstLevel->discount;
+            } elseif ($firstLevel->discount_type == 'fixed' && $actualPrice > 0) {
+                $discountAmount = $actualPrice - $offerPrice;
+                $discount = round(($discountAmount / $actualPrice) * 100);
+            }
+        }
 
         // Calculate slots information
         $totalSlots = $flashSale->levels->sum('total_slots');
@@ -39,7 +36,7 @@
             <!-- Sale Image -->
             <div class="banner-container mb-4 rounded-3 overflow-hidden" style="height: 200px;">
                 @if ($flashSale->offer_banner)
-                    <img src="{{ asset($flashSale->offer_banner) }}" alt="{{ $flashSale->title }}"
+                    <img src="{{ \App\Services\ImageUploadService::resolveUrl($flashSale->offer_banner) }}" alt="{{ $flashSale->title }}"
                         class="h-100 w-100 object-fit-cover"
                         onerror="this.onerror=null;this.src='{{ asset('images/default-banner.jpg') }}'">
                 @else
@@ -53,17 +50,78 @@
                 <div class="d-flex justify-content-between align-items-start mb-2">
                     <h3 class="h5 card-title mb-0">{{ $flashSale->title }}</h3>
                     <div class="text-end">
-                        <span class="text-danger fw-bold">{{ $discount }}% OFF</span>
-                        <h5 class="text-danger fw-bold mb-0">Rs.{{ number_format($offerPrice, 2) }}</h5>
-                        <div class="text-muted small">
-                            <del>Rs.{{ number_format($actualPrice, 2) }}</del>
-                        </div>
+                        @if($firstLevel && in_array($firstLevel->discount_type, ['percentage', 'fixed']))
+                            <span class="text-danger fw-bold">{{ $discount }}% OFF</span>
+                            <h5 class="text-danger fw-bold mb-0">Rs.{{ number_format($offerPrice, 2) }}</h5>
+                            <div class="text-muted small">
+                                <del>Rs.{{ number_format($actualPrice, 2) }}</del>
+                            </div>
+                        @elseif($firstLevel && $firstLevel->discount_type === 'combo')
+                            <span class="badge bg-warning text-dark mb-1">🎁 COMBO OFFER</span>
+                            <h5 class="text-dark fw-bold mb-1" style="font-size: 17px; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">{{ $firstLevel->offer_text ?: $firstLevel->name }}</h5>
+                            <h5 class="text-danger fw-bold mb-0" style="font-size: 18px;">Rs.{{ number_format($actualPrice, 2) }}</h5>
+                        @elseif($firstLevel && $firstLevel->discount_type === 'no_price')
+                            <span class="badge bg-info text-white mb-1">🎁 SPECIAL OFFER</span>
+                            <h5 class="text-dark fw-bold mb-0" style="font-size: 17px; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">{{ $firstLevel->offer_text ?: $firstLevel->name }}</h5>
+                        @else
+                            <h5 class="text-dark fw-bold mb-0">{{ $firstLevel->name ?? '' }}</h5>
+                        @endif
                     </div>
                 </div>
 
                 <p class="card-text text-muted small mb-3">
                     <i class="fas fa-map-marker-alt text-primary me-1"></i> {{ $flashSale->description }}
                 </p>
+
+                <!-- Shop Info: Location, Phone, Map -->
+                <div class="mb-3">
+                    @if(!empty($flashSale->pickup_location))
+                        <div class="d-flex align-items-start mb-1">
+                            <i class="fas fa-store text-success me-2 mt-1" style="min-width:14px;"></i>
+                            <span class="small text-dark">{{ $flashSale->pickup_location }}</span>
+                        </div>
+                    @endif
+                    @if(!empty($flashSale->phone_number))
+                        <div class="d-flex align-items-center mb-1">
+                            <i class="fas fa-phone-alt text-info me-2" style="min-width:14px;"></i>
+                            <a href="tel:{{ $flashSale->phone_number }}" class="small text-dark text-decoration-none">{{ $flashSale->phone_number }}</a>
+                        </div>
+                    @endif
+                    @if(!empty($flashSale->location_map))
+                        <div class="d-flex align-items-center mb-1">
+                            <i class="fas fa-map-marked-alt text-danger me-2" style="min-width:14px;"></i>
+                            <a href="{{ $flashSale->location_map }}" target="_blank" class="small text-primary text-decoration-none">
+                                View on Google Maps <i class="fas fa-external-link-alt ms-1" style="font-size:10px;"></i>
+                            </a>
+                        </div>
+                    @endif
+                </div>
+
+                <!-- Terms & Instructions (collapsible) -->
+                @if(!empty($flashSale->terms_conditions) || !empty($flashSale->instructions))
+                    <div class="mb-3">
+                        <a class="small text-muted text-decoration-none d-flex align-items-center" href="#"
+                           data-toggle="collapse" data-target="#terms-{{ $flashSale->id }}" style="gap:4px;">
+                            <i class="fas fa-info-circle" style="font-size:11px;"></i>
+                            <span>Terms &amp; Instructions</span>
+                            <i class="fas fa-chevron-down" style="font-size:9px; margin-left:auto;"></i>
+                        </a>
+                        <div class="collapse mt-2" id="terms-{{ $flashSale->id }}">
+                            @if(!empty($flashSale->terms_conditions))
+                                <div class="card card-body p-2 border-0 bg-light" style="font-size:0.78rem; border-radius:8px;">
+                                    <strong class="text-dark d-block mb-1"><i class="fas fa-file-alt me-1"></i>Terms &amp; Conditions:</strong>
+                                    <span class="text-muted">{{ Str::limit($flashSale->terms_conditions, 200) }}</span>
+                                </div>
+                            @endif
+                            @if(!empty($flashSale->instructions))
+                                <div class="card card-body p-2 border-0 bg-light mt-1" style="font-size:0.78rem; border-radius:8px;">
+                                    <strong class="text-dark d-block mb-1"><i class="fas fa-list-ul me-1"></i>Instructions:</strong>
+                                    <span class="text-muted">{{ Str::limit($flashSale->instructions, 200) }}</span>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                @endif
 
                 <!-- Progress Bar -->
                 <div class="progress mb-2" style="height: 8px;">

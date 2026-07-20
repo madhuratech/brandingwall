@@ -14,6 +14,7 @@ use App\Models\{
     City,
     State
 };
+use App\Services\ImageUploadService;
 use App\Http\Requests\User\{
     CompanyGeneralRequest,
     CompanyAddressRequest,
@@ -60,25 +61,16 @@ class CompanyController extends Controller
         $model = $model->fill($request->except(['comapny_logo', 'registration_certificate', 'cover_img']));
         
         if ($request->hasFile('comapny_logo')) {
-            $directory = public_path('company-logo');
-            if (!File::exists($directory)) {
-                File::makeDirectory($directory, 0755, true);
-            }
-            $filename = uniqid() . '.' . $request->file('comapny_logo')->getClientOriginalExtension();
-            $request->file('comapny_logo')->move($directory, $filename);
-            $model->comapny_logo = 'company-logo/' . $filename;
+            $path = ImageUploadService::upload($request->file('comapny_logo'), 'company-logo', $model->comapny_logo);
+            $model->comapny_logo = $path;
         }
         if ($request->hasFile('registration_certificate')) {
-            $model->registration_certificate = $request->registration_certificate->store('public/registration-certificate');
+            $path = ImageUploadService::upload($request->file('registration_certificate'), 'registration-certificate', $model->registration_certificate);
+            $model->registration_certificate = $path;
         }
         if ($request->hasFile('cover_img')) {
-            $directory = public_path('profile-cover');
-            if (!File::exists($directory)) {
-                File::makeDirectory($directory, 0755, true);
-            }
-            $filename = uniqid() . '.' . $request->file('cover_img')->getClientOriginalExtension();
-            $request->file('cover_img')->move($directory, $filename);
-            $model->cover_img = 'profile-cover/' . $filename;
+            $path = ImageUploadService::upload($request->file('cover_img'), 'profile-cover', $model->cover_img);
+            $model->cover_img = $path;
         }
         if($model->steps_completed != 3) {
             $model->steps_completed = 1;

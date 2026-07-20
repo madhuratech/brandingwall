@@ -36,4 +36,9 @@ class Supplier extends Model
             return $query->where('user_id', $countryId);
         })->orderBy('company_name')->pluck('company_name','user_id as id');
     }
+
+    public function getLogoUrlAttribute()
+    {
+        return \App\Services\ImageUploadService::resolveUrl($this->comapny_logo, 'assets/user/media/user-placeholder.png');
+    }
 }

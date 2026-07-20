@@ -50,7 +50,8 @@ class LoginController extends Controller
     public function login(LoginRequest $request)
     {
  
-        if (Auth::guard('web')->attempt(['email' => $request->email, 'password' => $request->password])) {
+        $remember = $request->has('remember') || $request->filled('remember');
+        if (Auth::guard('web')->attempt(['email' => $request->email, 'password' => $request->password], $remember)) {
             $user = Auth::guard('web')->user();
            
             if ((int)$user->status === ITEM_STATUS_INACTIVE) {

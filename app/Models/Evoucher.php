@@ -68,4 +68,9 @@ class Evoucher extends Model
             'zone_id'        // Local key on FlashSaleZone table...
         );
     }
+
+    public function getImageUrlAttribute()
+    {
+        return \App\Services\ImageUploadService::resolveUrl($this->image, 'assets/user/media/user-placeholder.png');
+    }
 }

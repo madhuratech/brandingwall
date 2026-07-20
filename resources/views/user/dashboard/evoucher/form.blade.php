@@ -54,7 +54,7 @@ $route = $model->exists ? [USER_ROUTE_NAME_PREFIX . '.dashboard.evoucher.update'
                                         {{ Form::label('media', 'EVoucher Image') }}
                                         {{ Form::file('media', ['class' => 'form-control',  'accept' => 'image/png, image/jpeg']) }}
                                         @if(!empty($model->image))
-                                            <img src = "{{url('storage/' . $model->image)}}" width="100px">
+                                            <img src = "{{\App\Services\ImageUploadService::resolveUrl($model->image)}}" width="100px">
                                         @endif
                                     </div> 
                                             

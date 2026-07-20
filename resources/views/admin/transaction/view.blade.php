@@ -53,8 +53,8 @@
             <th scope="row"></th>
             <td>Reference File</td>
             <td>
-                <a href="{{ url('storage/' . $model->transaction_file) }}" target="_blank" download>
-                    <img src="{{ url('storage/' . $model->transaction_file) }}" />
+                <a href="{{ \App\Services\ImageUploadService::resolveUrl($model->transaction_file) }}" target="_blank" download>
+                    <img src="{{ \App\Services\ImageUploadService::resolveUrl($model->transaction_file) }}" />
                 </a>
             </td>
         </tr>

@@ -22,7 +22,7 @@
                     @endif
                     <div class="row"> 
                         <div class="col-6">
-                            <img src = "{{ url('storage/' . $data->image) }}" width="700px" height="470px"> 
+                            <img src = "{{ \App\Services\ImageUploadService::resolveUrl($data->image) }}" width="700px" height="470px"> 
                             <h4 style="color:white">{{ $data->title }}</h5>
                             <p style="color:white">Start Date : {{ $data->start_date }}</p>
                             <p style="color:white">End Date : {{ $data->end_date }}</p>

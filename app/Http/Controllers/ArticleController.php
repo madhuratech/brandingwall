@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\ImageUploadService;
 use Illuminate\Http\Request;
 use App\Http\Requests\User\ArticleRequest;
 use Illuminate\Support\Facades\Auth;
@@ -113,7 +114,16 @@ class ArticleController extends Controller
      */
     public function destroy($id)
     {
-        Article::where('article_id', $id)->delete();
+        $article = Article::where('article_id', $id)->first();
+        if ($article) {
+            foreach ($article->media as $media) {
+                if ($media->media_path) {
+                    ImageUploadService::delete($media->media_path);
+                }
+                $media->delete();
+            }
+            $article->delete();
+        }
         return redirect()->route('user.dashboard.article.index')->with('success', 'Article has been deleted');
     }
 
@@ -160,7 +170,7 @@ class ArticleController extends Controller
                 } else {
                     $filetype = 4;
                 }  
-                $filename = $file->store('article-media');
+                $filename = ImageUploadService::upload($file, 'article-media');
                 
               
                 $aMedia = new ArticleMedia();
@@ -177,7 +187,6 @@ class ArticleController extends Controller
         if((int)$request->article_format === 3) {
             ArticleMedia::where('article_id', $articleId)->delete();
             foreach ($request->media_link as $key => $media) {                
-                $filename = $file->store('article-media');
                 $aMedia = new ArticleMedia();
                 $aMedia = $aMedia->fill([
                     'article_id' => $articleId,

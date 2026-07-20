@@ -12,8 +12,9 @@ use App\Models\{
     Banner,
     FlashSaleBooking
 };
+use App\Services\ImageUploadService;
 use DB;
-use Storage;
+use Illuminate\Support\Facades\File;
 use App\Models\User;
 use Illuminate\Validation\{
     Rules,
@@ -111,10 +112,7 @@ class FlashSaleController extends Controller
         ]);
 
         if ($request->hasFile('offer_banner')) {
-            $directory = public_path('flashsale_banners');
-            $filename = uniqid() . '.' . $request->file('offer_banner')->getClientOriginalExtension();
-             $request->file('offer_banner')->move($directory, $filename);
-             $validated['offer_banner'] = 'public/flashsale_banners/' . $filename;
+             $validated['offer_banner'] = ImageUploadService::upload($request->file('offer_banner'), 'flashsale_banners');
         }
         DB::transaction(function () use ($validated) {
             $otp = rand(1000, 9999); // Generates a 4-digit number
@@ -195,19 +193,9 @@ class FlashSaleController extends Controller
                    
             DB::beginTransaction();               
                             
-                // Handle new banner upload
                 if ($request->hasFile('offer_banner')) {
-                   $oldPath = public_path($flashsale->offer_banner);
-                    if (File::exists($oldPath)) {
-                        File::delete($oldPath);
-                    }
-                    $directory = public_path('flashsale_banners');
-                    $filename = uniqid() . '.' . $request->file('offer_banner')->getClientOriginalExtension();    
-                    // Move file to public directory
-                    $request->file('offer_banner')->move($directory, $filename);
-                    $validated['offer_banner'] ='public/flashsale_banners/' . $filename;
-                }
-                else {
+                    $validated['offer_banner'] = ImageUploadService::upload($request->file('offer_banner'), 'flashsale_banners', $flashsale->offer_banner);
+                } else {
                     $validated['offer_banner'] = $flashsale->offer_banner;
                 }
             // Update flash sale
@@ -492,45 +480,9 @@ class FlashSaleController extends Controller
                 $newOtp = rand(1000, 9999);
                 
                 // Clone the banner file if it exists
-                $newBannerPath = null;
-                if ($originalFlashSale->offer_banner) {
-               
-                // Handle different possible path formats
-                $originalBannerPath = $originalFlashSale->offer_banner;
-                
-                // If path starts with 'public/', remove it to get the actual file path
-                if (strpos($originalBannerPath, 'public/') === 0) {
-                    $originalBannerPath = str_replace('public/', '', $originalBannerPath);
-                }
-                
-                // Construct full path to original file
-                $fullOriginalPath = public_path($originalBannerPath);
-                
-                
-                if (file_exists($fullOriginalPath)) {
-                    // Ensure directory exists
-                    $directory = public_path('flashsale_banners');
-                    if (!is_dir($directory)) {
-                        mkdir($directory, 0755, true);
-                    }
-                    
-                    // Generate new filename
-                    $extension = pathinfo($fullOriginalPath, PATHINFO_EXTENSION);
-                    $newFilename = 'clone_' . uniqid() . '.' . $extension;
-                    $newBannerFullPath = $directory . '/' . $newFilename;
-                   
-                    // Copy the file
-                    if (copy($fullOriginalPath, $newBannerFullPath)) {
-                        // Store relative path for database (without 'public/' prefix)
-                        $newBannerPath = 'flashsale_banners/' . $newFilename;
-                        \Log::info('Banner copied successfully. New path: ' . $newBannerPath);
-                    } else {
-                        \Log::error('Failed to copy banner file');
-                    }
-                } else {
-                    \Log::warning('Original banner file does not exist: ' . $fullOriginalPath);
-                }
-            }
+                $newBannerPath = $originalFlashSale->offer_banner
+                    ? ImageUploadService::clone($originalFlashSale->offer_banner, 'flashsale_banners')
+                    : null;
                 
                 // Create the cloned flash sale
                 $clonedFlashSale = FlashSale::create([

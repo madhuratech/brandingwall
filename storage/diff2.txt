@@ -1,0 +1,444 @@
+diff --git a/app/Http/Controllers/FlashSaleController.php b/app/Http/Controllers/FlashSaleController.php
+index a8d8f1e..f04f864 100644
+--- a/app/Http/Controllers/FlashSaleController.php
++++ b/app/Http/Controllers/FlashSaleController.php
+@@ -14,6 +14,7 @@
+     FlashSaleBooking
+ };
+ use DB;
++use App\Services\ImageUploadService;
+ use File;
+ use Storage;
+ use App\Models\User;
+@@ -289,32 +290,30 @@ public function store(Request $request)
+             'location_map' => 'required|string',
+             'levels.*.name' => 'required|string|max:255',
+             'levels.*.level_order' => 'required|integer|min:1',
+-            'levels.*.actual_price' => 'required|numeric|min:0',
+-            'levels.*.discount_type' => 'required|in:percentage,fixed',
+-            'levels.*.discount' => 'required|numeric|min:0',
+-            'levels.*.offer_price' => 'required|numeric|min:0',
++            'levels.*.actual_price' => 'nullable|numeric|min:0',
++            'levels.*.discount_type' => 'required|in:percentage,fixed,combo,no_price',
++            'levels.*.discount' => 'nullable|numeric|min:0',
++            'levels.*.offer_price' => 'nullable|numeric|min:0',
+             'levels.*.total_slots' => 'required|integer|min:1',
+             'levels.*.is_active' => 'boolean',
++            'levels.*.offer_text' => 'required_if:levels.*.discount_type,combo,no_price|nullable|string|max:255',
+             'offer_banner' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+             'locations' => 'nullable|array',
+             'locations.*' => 'string'
+         ]);
+ 
+         if ($request->hasFile('offer_banner')) {
+-            $directory = public_path('flashsale_banners');
+-            if (!File::exists($directory)) {
+-                File::makeDirectory($directory, 0755, true);
+-            }
+-            $filename = uniqid() . '.' . $request->file('offer_banner')->getClientOriginalExtension();
+-            $request->file('offer_banner')->move($directory, $filename);
+-            $validated['offer_banner'] = 'public/flashsale_banners/' . $filename;
++            $validated['offer_banner'] = ImageUploadService::upload($request->file('offer_banner'), 'flashsale_banners');
+         }
+         
+         DB::transaction(function () use ($validated, $request) {
+             $otp = rand(1000, 9999);
+             $offer_id = $this->generateOfferId();
++            $firstLevel = reset($validated['levels']);
++            $firstLevelType = $firstLevel['discount_type'] ?? 'combo';
++            $discountType = $firstLevelType === 'no_price' ? 'no_price' : 'combo';
+             $flashSale = FlashSale::create([
+-                'title'             => $validated['title'],               
++                'title'             => $validated['title'],
+                 'scheduler_type'    => $validated['scheduler_type'],
+                 'start_date'        => $validated['start_date'],
+                 'end_date'          => $validated['end_date'],
+@@ -336,16 +335,22 @@ public function store(Request $request)
+             ]);
+ 
+             foreach ($validated['levels'] as $levelData) {
++                $levelActualPrice = $levelData['actual_price'] ?? 0;
++                $levelDiscountType = $levelData['discount_type'] ?? 'percentage';
++                $levelDiscount = ($levelDiscountType === 'no_price' || $levelDiscountType === 'combo') ? 0 : ($levelData['discount'] ?? 0);
++                $levelOfferPrice = $levelDiscountType === 'no_price' ? 0 : ($levelData['offer_price'] ?? 0);
++
+                 $flashSale->levels()->create([
+                     'name'              => $levelData['name'],
+                     'level_order'       => $levelData['level_order'],
+                     'total_slots'       => $levelData['total_slots'],
+                     'available_slots'   => $levelData['total_slots'],
+-                    'is_active'         => $levelData['is_active'] ?? true,                    
+-                    'offer_price'       => $levelData['offer_price'],
+-                    'actual_price'      => $levelData['actual_price'],
+-                    'discount'          => $levelData['discount'],
+-                    'discount_type'     => $levelData['discount_type'],
++                    'is_active'         => $levelData['is_active'] ?? true,
++                    'offer_price'       => $levelOfferPrice,
++                    'actual_price'      => $levelActualPrice,
++                    'discount'          => $levelDiscount,
++                    'discount_type'     => $levelDiscountType,
++                    'offer_text'        => $levelData['offer_text'] ?? null,
+                 ]);
+             }
+         });
+@@ -396,14 +401,16 @@ public function update(Request $request, FlashSale $flashsale)
+                 'pickup_location' => 'nullable|string',
+                 'terms_conditions' => 'nullable|string', 
+                 'levels' => 'required|array|min:1',
++                'levels.*.id' => 'nullable',
+                 'levels.*.name' => 'required|string|max:255',
+                 'levels.*.level_order' => 'required|integer|min:1',
+-                'levels.*.actual_price' => 'required|numeric|min:0',
+-                'levels.*.discount_type' => 'required|in:percentage,fixed',
+-                'levels.*.discount' => 'required|numeric|min:0',
+-                'levels.*.offer_price' => 'required|numeric|min:0',
++                'levels.*.actual_price' => 'nullable|numeric|min:0',
++                'levels.*.discount_type' => 'required|in:percentage,fixed,combo,no_price',
++                'levels.*.discount' => 'nullable|numeric|min:0',
++                'levels.*.offer_price' => 'nullable|numeric|min:0',
+                 'levels.*.total_slots' => 'required|integer|min:1',
+                 'levels.*.is_active' => 'boolean',
++                'levels.*.offer_text' => 'required_if:levels.*.discount_type,combo,no_price|nullable|string|max:255',
+                 'offer_banner' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+                 'locations' => 'nullable|array',
+                 'locations.*' => 'nullable|string'
+@@ -412,21 +419,15 @@ public function update(Request $request, FlashSale $flashsale)
+             DB::beginTransaction();               
+                 
+             if ($request->hasFile('offer_banner')) {
+-                $oldPath = base_path($flashsale->offer_banner);
+-                if (File::exists($oldPath)) {
+-                    File::delete($oldPath);
+-                }
+-                $directory = public_path('flashsale_banners');
+-                if (!File::exists($directory)) {
+-                    File::makeDirectory($directory, 0755, true);
+-                }
+-                $filename = uniqid() . '.' . $request->file('offer_banner')->getClientOriginalExtension();    
+-                $request->file('offer_banner')->move($directory, $filename);
+-                $validated['offer_banner'] = 'public/flashsale_banners/' . $filename;
++                $validated['offer_banner'] = ImageUploadService::upload($request->file('offer_banner'), 'flashsale_banners', $flashsale->offer_banner);
+             } else {
+                 $validated['offer_banner'] = $flashsale->offer_banner;
+             }
+             
++            $firstLevel = reset($validated['levels']);
++            $firstLevelType = $firstLevel['discount_type'] ?? 'combo';
++            $discountType = $firstLevelType === 'no_price' ? 'no_price' : 'combo';
++
+             $flashsale->update([
+                 'title' => $validated['title'],
+                 'additional_order_price' => $request->additional_order_price,
+@@ -452,6 +453,11 @@ public function update(Request $request, FlashSale $flashsale)
+ 
+             foreach ($validated['levels'] as $levelData) {
+                 $levelData['is_active'] = $levelData['is_active'] ?? true;
++
++                $levelActualPrice = $levelData['actual_price'] ?? 0;
++                $levelDiscountType = $levelData['discount_type'] ?? 'percentage';
++                $levelDiscount = ($levelDiscountType === 'no_price' || $levelDiscountType === 'combo') ? 0 : ($levelData['discount'] ?? 0);
++                $levelOfferPrice = $levelDiscountType === 'no_price' ? 0 : ($levelData['offer_price'] ?? 0);
+                 
+                 if (isset($levelData['id']) && in_array($levelData['id'], $existingLevelIds)) {
+                     $level = $flashsale->levels()->findOrFail($levelData['id']);
+@@ -459,11 +465,12 @@ public function update(Request $request, FlashSale $flashsale)
+                         'name' => $levelData['name'],
+                         'level_order' => $levelData['level_order'],
+                         'total_slots' => $levelData['total_slots'],
+-                        'actual_price' => $levelData['actual_price'],
+-                        'discount_type' => $levelData['discount_type'],
+-                        'discount' => $levelData['discount'],
+-                        'offer_price' => $levelData['offer_price'],
++                        'actual_price' => $levelActualPrice,
++                        'discount_type' => $levelDiscountType,
++                        'discount' => $levelDiscount,
++                        'offer_price' => $levelOfferPrice,
+                         'is_active' => $levelData['is_active'],
++                        'offer_text' => $levelData['offer_text'] ?? null,
+                     ]);
+                     $updatedLevelIds[] = $level->id;
+                 } else {
+@@ -473,10 +480,11 @@ public function update(Request $request, FlashSale $flashsale)
+                         'total_slots' => $levelData['total_slots'],
+                         'available_slots' => $levelData['total_slots'],
+                         'is_active' => $levelData['is_active'],
+-                        'actual_price' => $levelData['actual_price'],
+-                        'discount_type' => $levelData['discount_type'],
+-                        'discount' => $levelData['discount'],
+-                        'offer_price' => $levelData['offer_price'],
++                        'actual_price' => $levelActualPrice,
++                        'discount_type' => $levelDiscountType,
++                        'discount' => $levelDiscount,
++                        'offer_price' => $levelOfferPrice,
++                        'offer_text' => $levelData['offer_text'] ?? null,
+                     ]);
+                     $updatedLevelIds[] = $level->id;
+                 }
+@@ -558,88 +566,151 @@ public function book(Request $request, FlashSale $flashsale)
+                 throw new \Exception("Booked level not found");
+             }
+             
+-            $v2Params = [$flashsale->title, $flashsale->offer_id, $bookedLevel->actual_price, $bookedLevel->offer_price];
+-            $newParams = [$flashsale->pickup_location, $flashsale->location_map, $flashsale->phone_number];
+-            $v2Template = env('WHATSAPP_TEMPLATE_BOOKED_V2', 'ksl_flashsale_booked_v2');
+-            $newTemplate = env('WHATSAPP_TEMPLATE_BOOKED_NEW', 'ksl_flashsale_booked_new');
+-
+-            // --- Recipient 1: Customer ---
+-            Log::info('Booking WhatsApp: Sending Template 1 (Product/Offer) to Customer', [
+-                'template' => $v2Template, 'phone' => $request->phone, 'params' => $v2Params
+-            ]);
+-            $customerV2 = $this->sendMsg($v2Params, $request->phone, $v2Template);
+-            if ($customerV2) {
+-                Log::info('Customer: Template 1 (Product/Offer) sent', ['phone' => $request->phone, 'timestamp' => now()]);
+-                sleep(3);
+-                Log::info('Booking WhatsApp: Sending Template 2 (Shop Address) to Customer', [
+-                    'template' => $newTemplate, 'phone' => $request->phone, 'params' => $newParams
+-                ]);
+-                $customerNew = $this->sendMsg($newParams, $request->phone, $newTemplate);
+-                if ($customerNew) {
+-                    Log::info('Customer: Template 2 (Shop Address) sent', ['phone' => $request->phone, 'timestamp' => now()]);
++            if ($booking) {
++                $company = Company::with('user')->find($flashsale->user_id);
++                $customerPhone = preg_replace('/[^0-9]/', '', $request->phone);
++                
++                // --- 1. Customer: OTP Template ---
++                $otpSent = false;
++                try {
++                    Log::info('Booking WhatsApp: Sending OTP to Customer', ['phone' => $customerPhone]);
++                    $otpResponse = $this->sendMsgOTP($flashsale->otp, $customerPhone);
++                    if ($otpResponse) {
++                        $otpSent = true;
++                        Log::info('Customer: OTP sent successfully', ['phone' => $customerPhone, 'timestamp' => now()]);
++                    } else {
++                        Log::error('Customer: OTP template failed to send', ['phone' => $customerPhone]);
++                    }
++                } catch (\Exception $e) {
++                    Log::error('Exception sending Customer OTP: ' . $e->getMessage(), ['phone' => $customerPhone]);
++                }
++                
++                if ($otpSent) {
+                     sleep(2);
+-                    Log::info('Booking WhatsApp: Sending OTP to Customer', [
+-                        'phone' => $request->phone
+-                    ]);
+-                    $this->sendMsgOTP($flashsale->otp, $request->phone);
+-                    Log::info('Customer: OTP sent', ['phone' => $request->phone, 'timestamp' => now()]);
+-                } else {
+-                    Log::error('Customer: Template 2 (Shop Address) failed', ['phone' => $request->phone, 'timestamp' => now()]);
++                    
++                    // --- 2. Customer: Product Template ---
++                    $productSent = false;
++                    try {
++                        // Determine Product Template and parameters based on Discount Type
++                        $productTemplate = 'ksl_flashsale_booking_product1';
++                        $productParams = [];
++                        
++                        if ($bookedLevel->discount_type === 'percentage' || $bookedLevel->discount_type === 'fixed') {
++                            $productTemplate = 'ksl_flashsale_booking_product1';
++                            $productParams = [$flashsale->title, $flashsale->offer_id, $bookedLevel->name, $bookedLevel->actual_price, $bookedLevel->offer_price];
++                        } elseif ($bookedLevel->discount_type === 'combo') {
++                            $productTemplate = 'ksl_flashsale_booking_product2';
++                            $productParams = [$flashsale->title, $flashsale->offer_id, $bookedLevel->name, $bookedLevel->actual_price, $bookedLevel->offer_text];
++                        } elseif ($bookedLevel->discount_type === 'no_price') {
++                            $productTemplate = 'ksl_flashsale_booking_product3';
++                            $productParams = [$flashsale->title, $flashsale->offer_id, $bookedLevel->name, $bookedLevel->offer_text];
++                        }
++                        
++                        Log::info('Booking WhatsApp: Sending Product Template to Customer', [
++                            'template' => $productTemplate, 'phone' => $customerPhone, 'params' => $productParams
++                        ]);
++                        
++                        $productSent = $this->sendMsg($productParams, $customerPhone, $productTemplate);
++                        if ($productSent) {
++                            Log::info('Customer: Product Template sent successfully', ['phone' => $customerPhone, 'timestamp' => now()]);
++                        } else {
++                            Log::error('Customer: Product Template failed to send', ['phone' => $customerPhone]);
++                        }
++                    } catch (\Exception $e) {
++                        Log::error('Exception sending Customer Product Template: ' . $e->getMessage(), ['phone' => $customerPhone]);
++                    }
++                    
++                    if ($productSent) {
++                        sleep(2);
++                        
++                        // --- 3. Customer: Common Shop Template ---
++                        try {
++                            $commonParams = [
++                                $company?->company_name ?? '',
++                                $flashsale->pickup_location ?? '',
++                                $flashsale->location_map ?? '',
++                                $flashsale->phone_number ?? ''
++                            ];
++                            
++                            Log::info('Booking WhatsApp: Sending Common Shop Template to Customer', [
++                                'template' => 'ksl_flashsale_booking_common', 'phone' => $customerPhone, 'params' => $commonParams
++                            ]);
++                            
++                            $commonSent = $this->sendMsg($commonParams, $customerPhone, 'ksl_flashsale_booking_common');
++                            if ($commonSent) {
++                                Log::info('Customer: Common Shop Template sent successfully', ['phone' => $customerPhone, 'timestamp' => now()]);
++                            } else {
++                                Log::error('Customer: Common Shop Template failed to send', ['phone' => $customerPhone]);
++                            }
++                        } catch (\Exception $e) {
++                            Log::error('Exception sending Customer Common Shop Template: ' . $e->getMessage(), ['phone' => $customerPhone]);
++                        }
++                    }
+                 }
+-            } else {
+-                Log::error('Customer: Template 1 (Product/Offer) failed', ['phone' => $request->phone, 'timestamp' => now()]);
+-            }
+ 
+-            // --- Recipient 2: Shop Owner ---
+-            $company = Company::with('user')->find($flashsale->user_id);
+-            $ownerPhone = $company?->user?->phone_number;
+-            if ($ownerPhone) {
+-                Log::info('Booking WhatsApp: Sending Template 1 (Product/Offer) to Shop Owner', [
+-                    'template' => $v2Template, 'phone' => $ownerPhone, 'params' => $v2Params
+-                ]);
+-                $ownerV2 = $this->sendMsg($v2Params, $ownerPhone, $v2Template);
+-                if ($ownerV2) {
+-                    Log::info('Shop Owner: Template 1 (Product/Offer) sent', ['phone' => $ownerPhone, 'timestamp' => now()]);
+-                    sleep(3);
+-                    Log::info('Booking WhatsApp: Sending Template 2 (Shop Address) to Shop Owner', [
+-                        'template' => $newTemplate, 'phone' => $ownerPhone, 'params' => $newParams
+-                    ]);
+-                    $ownerNew = $this->sendMsg($newParams, $ownerPhone, $newTemplate);
+-                    if ($ownerNew) {
+-                        Log::info('Shop Owner: Template 2 (Shop Address) sent', ['phone' => $ownerPhone, 'timestamp' => now()]);
++                // Sleep before Brand Owner notification
++                sleep(2);
++
++                // --- 4. Brand Owner: Notification Template ---
++                try {
++                    $ownerRawPhone = $company?->user?->phone_number ?? $company?->phone_number;
++                    if ($ownerRawPhone) {
++                        $ownerPhone = preg_replace('/[^0-9]/', '', $ownerRawPhone);
++                        $brandOwnerParams = [
++                            $flashsale->location_map ?? '',
++                            $bookingData['name'],
++                            $bookingData['phone'],
++                            $flashsale->title,
++                            $bookedLevel->name,
++                            $company?->company_name ?? ''
++                        ];
++                        
++                        Log::info('Booking WhatsApp: Sending Brand Owner Template to Brand Owner', [
++                            'template' => 'ksl_flashsale_booking_brandowner', 'phone' => $ownerPhone, 'params' => $brandOwnerParams
++                        ]);
++                        
++                        $ownerSent = $this->sendMsg($brandOwnerParams, $ownerPhone, 'ksl_flashsale_booking_brandowner');
++                        if ($ownerSent) {
++                            Log::info('Brand Owner: Notification sent successfully', ['phone' => $ownerPhone, 'timestamp' => now()]);
++                        } else {
++                            Log::error('Brand Owner: Notification failed to send', ['phone' => $ownerPhone]);
++                        }
+                     } else {
+-                        Log::error('Shop Owner: Template 2 (Shop Address) failed', ['phone' => $ownerPhone, 'timestamp' => now()]);
++                        Log::warning('Brand Owner: No phone number found', ['company_id' => $flashsale->user_id, 'timestamp' => now()]);
+                     }
+-                } else {
+-                    Log::error('Shop Owner: Template 1 (Product/Offer) failed', ['phone' => $ownerPhone, 'timestamp' => now()]);
++                } catch (\Exception $e) {
++                    Log::error('Exception sending Brand Owner Notification: ' . $e->getMessage());
+                 }
+-            } else {
+-                Log::warning('Shop Owner: No phone number found', ['company_id' => $flashsale->user_id, 'timestamp' => now()]);
+-            }
+ 
+-            // --- Recipient 3: Admin ---
+-            $adminPhone = env('ADMIN_PHONE_NUMBER', '9629632011');
+-            Log::info('Booking WhatsApp: Sending Template 1 (Product/Offer) to Admin', [
+-                'template' => $v2Template, 'phone' => $adminPhone, 'params' => $v2Params
+-            ]);
+-            $adminV2 = $this->sendMsg($v2Params, $adminPhone, $v2Template);
+-            if ($adminV2) {
+-                Log::info('Admin: Template 1 (Product/Offer) sent', ['phone' => $adminPhone, 'timestamp' => now()]);
+-                sleep(3);
+-                Log::info('Booking WhatsApp: Sending Template 2 (Shop Address) to Admin', [
+-                    'template' => $newTemplate, 'phone' => $adminPhone, 'params' => $newParams
+-                ]);
+-                $adminNew = $this->sendMsg($newParams, $adminPhone, $newTemplate);
+-                if ($adminNew) {
+-                    Log::info('Admin: Template 2 (Shop Address) sent', ['phone' => $adminPhone, 'timestamp' => now()]);
+-                } else {
+-                    Log::error('Admin: Template 2 (Shop Address) failed', ['phone' => $adminPhone, 'timestamp' => now()]);
++                // Sleep before Admin notification
++                sleep(2);
++
++                // --- 5. Admin: Notification Template ---
++                try {
++                    $adminRawPhone = env('ADMIN_PHONE_NUMBER', '9629632011');
++                    $adminPhone = preg_replace('/[^0-9]/', '', $adminRawPhone);
++                    $adminParams = [
++                        $bookingData['name'],
++                        $bookingData['phone'],
++                        $flashsale->title,
++                        $bookedLevel->name,
++                        $company?->company_name ?? ''
++                    ];
++                    
++                    Log::info('Booking WhatsApp: Sending Admin Template to Admin', [
++                        'template' => 'ksl_flashsale_booking_admin', 'phone' => $adminPhone, 'params' => $adminParams
++                    ]);
++                    
++                    $adminSent = $this->sendMsg($adminParams, $adminPhone, 'ksl_flashsale_booking_admin');
++                    if ($adminSent) {
++                        Log::info('Admin: Notification sent successfully', ['phone' => $adminPhone, 'timestamp' => now()]);
++                    } else {
++                        Log::error('Admin: Notification failed to send', ['phone' => $adminPhone]);
++                    }
++                } catch (\Exception $e) {
++                    Log::error('Exception sending Admin Notification: ' . $e->getMessage());
+                 }
+-            } else {
+-                Log::error('Admin: Template 1 (Product/Offer) failed', ['phone' => $adminPhone, 'timestamp' => now()]);
+-            }
+- 
+-            if($booking){
++                
+                 return redirect()->route('user.flashsales.show', $flashsale)
+                     ->with('success', 'Booking successful! Reference: ' . $booking->booking_reference);
+             } else {
+@@ -1044,20 +1115,7 @@ public function cloneFlashSale($id)
+                 
+                 $newBannerPath = null;
+                 if ($originalFlashSale->offer_banner) {
+-                    $oldPath = base_path($originalFlashSale->offer_banner);
+-                    if (File::exists($oldPath)) {
+-                        $extension = File::extension($oldPath);
+-                        $filename = uniqid() . '.' . $extension;
+-                        $directory = public_path('flashsale_banners');
+-                        if (!File::exists($directory)) {
+-                            File::makeDirectory($directory, 0755, true);
+-                        }
+-                        $newPath = $directory . '/' . $filename;
+-                        File::copy($oldPath, $newPath);
+-                        $newBannerPath = 'public/flashsale_banners/' . $filename;
+-                    } else {
+-                        $newBannerPath = $originalFlashSale->offer_banner;
+-                    }
++                    $newBannerPath = ImageUploadService::clone($originalFlashSale->offer_banner, 'flashsale_banners');
+                 }
+                 
+                 $flashSale = $originalFlashSale->replicate(['offer_id', 'otp', 'offer_banner']);
+@@ -1088,6 +1146,7 @@ public function cloneFlashSale($id)
+                         'actual_price'      => $level->actual_price,
+                         'discount'          => $level->discount,
+                         'discount_type'     => $level->discount_type,
++                        'offer_text'        => $level->offer_text,
+                     ]);
+                 }
+ 
+@@ -1132,10 +1191,7 @@ public function destroy(FlashSale $flashsale)
+             
+             // Delete banner image file from disk
+             if ($flashsale->offer_banner) {
+-                $bannerPath = base_path($flashsale->offer_banner);
+-                if (File::exists($bannerPath)) {
+-                    File::delete($bannerPath);
+-                }
++                ImageUploadService::delete($flashsale->offer_banner);
+             }
+             
+             // Delete flash sale

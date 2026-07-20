@@ -39,9 +39,9 @@
                             </div>
                             <div class="form-group mb-4">
                                 <div class="form-check">
-                                    <input type="checkbox" class="form-check-input" id="validationFormCheck2">
+                                    <input type="checkbox" name="remember" class="form-check-input" id="validationFormCheck2">
                                     <label class="form-check-label" for="validationFormCheck2">Keep me as signed
-                                        in</a></label>
+                                        in</label>
                                 </div>
                             </div>
                             <div class="form-group">

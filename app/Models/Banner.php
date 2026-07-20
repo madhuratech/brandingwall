@@ -17,5 +17,9 @@ class Banner extends Model
         $this->increment('display_count');
         return $this;
     }
-    
+
+    public function getImageUrlAttribute()
+    {
+        return \App\Services\ImageUploadService::resolveUrl($this->image, 'assets/user/media/user-placeholder.png');
+    }
 }

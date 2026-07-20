@@ -42,4 +42,9 @@ class ArticleMedia extends Model
             get: fn ($value) => $value ? date(DISPLAY_DATETIME_FORMAT, strtotime($value)) : null,
         );
     }
+
+    public function getMediaUrlAttribute()
+    {
+        return \App\Services\ImageUploadService::resolveUrl($this->media_path, 'assets/user/media/user-placeholder.png');
+    }
 }

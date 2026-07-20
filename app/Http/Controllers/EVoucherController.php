@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\ImageUploadService;
 use App\Http\Requests\User\FlashSaleRequest;
 use Illuminate\Http\Request;
 use App\Models\{
@@ -120,7 +121,13 @@ class EVoucherController extends Controller
      */
     public function destroy($id)
     {
-        Evoucher::where('flash_sale_id', $id)->delete();
+        $evoucher = Evoucher::where('flash_sale_id', $id)->first();
+        if ($evoucher) {
+            if ($evoucher->image) {
+                ImageUploadService::delete($evoucher->image);
+            }
+            $evoucher->delete();
+        }
         return redirect()->route('user.dashboard.evoucher.index')->with('success', 'Evougher has been deleted');
     }
 
@@ -146,9 +153,7 @@ class EVoucherController extends Controller
                 $flashSale->otp                     = $otp;
                
                 if($request->file('media') !== NULL) {
-                    $file = $request->file('media');                      
-                        $filename = $file->store('evoucher-media');
-                        $flashSale->image = $filename;                
+                    $flashSale->image = ImageUploadService::upload($request->file('media'), 'evoucher-media');
                 }     
                       
                 $flashSale->company_id  = Auth::guard('web')->user()->company->id;
@@ -194,10 +199,7 @@ class EVoucherController extends Controller
                 $flashSale->pickup_location         = $request->pickup_location;
                 $flashSale->status = 1;
             if($request->media !== NULL) {
-                $file = $request->file('media');
-                $filename = $file->store('evoucher-media');               
-                $flashSale->image = $filename;
-            
+                $flashSale->image = ImageUploadService::upload($request->file('media'), 'evoucher-media', $flashSale->image ?? null);
              }    
             $flashSale->save();
            

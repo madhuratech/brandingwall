@@ -39,7 +39,7 @@
                                     <div class="d-flex align-items-center">
                                         @if ($banner->image)
                                             <div class="position-relative" style="width: 80px; height: 45px;">
-                                                <img src="{{ asset('storage/' . $banner->image) }}" 
+                                                <img src="{{ \App\Services\ImageUploadService::resolveUrl($banner->image) }}" 
                                                      alt="{{ $banner->title }}" 
                                                      class="img-fluid rounded border"
                                                      style="width: 100%; height: 100%; object-fit: cover;">
