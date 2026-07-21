@@ -37,14 +37,6 @@ class FlashSaleController extends Controller
     
     public function brandflashsale(Request $request, $brand_id)
     {
-        // Track brand view count
-        $existingCount = DB::table('brand_views')->where('brand_id', $brand_id)->first();
-        if($existingCount){
-            DB::table('brand_views')->where('brand_id', $brand_id)->update(['profile_views_count' => $existingCount->profile_views_count + 1]);
-        } else {
-            DB::table('brand_views')->insert(['profile_views_count' => 1 ,'brand_id' => $brand_id]);
-        }
-        
         // Get company - try both ways to find it
         $company = Company::where('user_id', $brand_id)->first();
         if (!$company) {
@@ -61,6 +53,16 @@ class FlashSaleController extends Controller
         }
         
         $isOwner = auth()->check() && auth()->id() == $company->user_id;
+
+        if (!$isOwner) {
+            // Track brand view count
+            $existingCount = DB::table('brand_views')->where('brand_id', $company->user_id)->first();
+            if($existingCount){
+                DB::table('brand_views')->where('brand_id', $company->user_id)->update(['profile_views_count' => $existingCount->profile_views_count + 1]);
+            } else {
+                DB::table('brand_views')->insert(['profile_views_count' => 1 ,'brand_id' => $company->user_id]);
+            }
+        }
         
         // Get active flash sales for this brand (all flash sales if owner is viewing)
         $flashSales = FlashSale::with([

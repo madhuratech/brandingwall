@@ -34,52 +34,39 @@ class ProfileController extends Controller
         $company = DB::table('companies')->where('user_id', $model->id)->first();
         $companyId = $company ? $company->id : null;
 
-        $totalProfileViews  = DB::table('brand_views')->where('brand_id', '=', $model->id)->pluck('profile_views_count');
-        $brandBannerviews  = DB::table('banners')->where('user_id', '=', $model->id)->pluck('display_count');
+        $totalProfileViews  = DB::table('brand_views')->where('brand_id', '=', $model->id)->value('profile_views_count') ?? 0;
+        $bannerViews        = DB::table('banners')->where('user_id', '=', $model->id)->sum('display_count') ?? 0;
         $totalFlashsales    = $companyId ? DB::table('flash_sales')->where('user_id', $companyId)->count() : 0;
-        $totalBooked        = $companyId ? DB::table('flash_sale_bookings')->where('company_user_id', $companyId)->count() : 0;
+        $activeOffers       = $companyId ? DB::table('flash_sales')->where('user_id', $companyId)->where('is_active', 1)->where('start_date', '<=', now())->where('end_date', '>=', now())->count() : 0;
+        $totalBookings      = DB::table('flash_sale_bookings')->where('company_user_id', $model->id)->count();
+        $totalBooked        = DB::table('flash_sale_bookings')->where('company_user_id', $model->id)->whereIn('status', ['pending', 'confirmed'])->count();
+        $totalCustomers     = DB::table('flash_sale_bookings')->where('company_user_id', $model->id)->distinct('email')->count('email');
         $totalFsViews       = $companyId ? DB::table('flashsale_views')->where('brand_id', $companyId)->sum('views_count') : 0;
-        // dd($model->id,$brand_id);
+
         $commission         = DB::table('companies as c')->where('c.user_id', '=', $model->id)
                                 ->leftjoin('users','users.id','=','c.user_id')
                                 ->leftjoin('lead_costs as l','l.client_id','=','c.id')
                                 ->select('l.commission_amt','l.client_id')
                                 ->first();
                    
-        if(!empty($commission->commission_amt)) {
-            $payment_details = DB::table('payment_master')->where('client_id',$commission->client_id)->first();
-            $payment_history = DB::table('payment_history')->where('client_id',$commission->client_id)->get();
-            return view('user.dashboard.profile.view', [
-                'model'             => $model, 
-                'countryList'       => $countryList,
-                'stateList'         => $stateList,
-                'cityList'          => $cityList,
-                'payments'          => $payment_details,
-                'payment_history'   => $payment_history,
-                'profileViews'      => count($totalProfileViews) > 0 ? $totalProfileViews[0]:0,
-                'flashsaleCount'    => $totalFlashsales,
-                'totalBooked'       => $totalBooked,
-                'flashViews'        => $totalFsViews > 0 ? $totalFsViews:0,
-                'bannerViews'       => $brandBannerviews->sum() ?? 0
-            ]);
-        }else {
-            $payment_details =[]; 
-            $payment_history = [];
-            
-            return view('user.dashboard.profile.view', [
-                'model'             => $model,
-                'countryList'       => $countryList,
-                'stateList'         => $stateList,
-                'cityList'          => $cityList,
-                'payments'          => $payment_details,
-                'payment_history'   => $payment_history,
-                'profileViews'      => count($totalProfileViews) > 0 ? $totalProfileViews[0] :0,
-                'flashsaleCount'    => $totalFlashsales,
-                'totalBooked'       => $totalBooked,
-                'flashViews'        => $totalFsViews > 0 ? $totalFsViews:0,
-                'bannerViews'       => $brandBannerviews->sum() ?? 0
-        ]);
-        }
+        $viewData = [
+            'model'             => $model, 
+            'countryList'       => $countryList,
+            'stateList'         => $stateList,
+            'cityList'          => $cityList,
+            'payments'          => !empty($commission->commission_amt) ? DB::table('payment_master')->where('client_id',$commission->client_id)->first() : [],
+            'payment_history'   => !empty($commission->commission_amt) ? DB::table('payment_history')->where('client_id',$commission->client_id)->get() : [],
+            'profileViews'      => $totalProfileViews,
+            'flashsaleCount'    => $totalFlashsales,
+            'activeOffers'      => $activeOffers,
+            'bookingCount'      => $totalBookings,
+            'totalBooked'       => $totalBooked,
+            'customerCount'     => $totalCustomers,
+            'flashViews'        => $totalFsViews > 0 ? $totalFsViews : 0,
+            'bannerViews'       => $bannerViews
+        ];
+
+        return view('user.dashboard.profile.view', $viewData);
 
        
     }

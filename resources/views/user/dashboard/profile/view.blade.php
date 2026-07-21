@@ -52,7 +52,13 @@
                                 <label><b>Total FlashSales : {{ $flashsaleCount }}</b></label>
                             </li>
                             <li class="social-share">
-                                <label><b>Total FlashSales Booked :  {{ $totalBooked }}</b></label>                               
+                                <label><b>Active Offers : {{ $activeOffers }}</b></label>
+                            </li>
+                            <li class="social-share">
+                                <label><b>Total Booking Count : {{ $bookingCount }}</b></label>
+                            </li>
+                            <li class="social-share">
+                                <label><b>Customer Count : {{ $customerCount }}</b></label>
                             </li>
                             <li class="social-share">
                                 <label><b>Total FlashSales Views :  {{ $flashViews }}</b></label>                               

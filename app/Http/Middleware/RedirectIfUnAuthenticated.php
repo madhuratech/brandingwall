@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Providers\RouteServiceProvider;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -32,9 +31,9 @@ class RedirectIfUnAuthenticated
                     case 'admin':
                         return redirect()->route(ADMIN_ROUTE_NAME_PREFIX.".login");
                     case 'web':
-                        return redirect()->route("user.login");
+                        return redirect()->route(USER_ROUTE_NAME_PREFIX.".login");
                     default:
-                        return redirect(RouteServiceProvider::HOME);
+                        return redirect()->route(USER_ROUTE_NAME_PREFIX.".login");
                 }
             }
         }

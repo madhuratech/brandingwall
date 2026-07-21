@@ -144,37 +144,49 @@ class NewsFeedController extends Controller
 
     public function brandProfile(Request $request)
     {       
-       
-        //Update View Count
-        $existingCount = DB::table('brand_views')->where('brand_id',$request->company_id)->first();
-        if($existingCount){
-            DB::table('brand_views')->where('brand_id',$request->company_id)->update(['profile_views_count' => $existingCount->profile_views_count + 1]);
-        }else{
-           
-            DB::table('brand_views')->insert(['profile_views_count' => 1 ,'brand_id' =>$request->company_id]);
+        // Resolve company by user_id or id
+        $company = Company::where('user_id', $request->company_id)->first();
+        if (!$company) {
+            $company = Company::find($request->company_id);
         }
-        $company = Company::where('user_id',$request->company_id)->first();
-        
+
+        if (!$company) {
+            return redirect('/')->with('error', 'Brand not found.');
+        }
+
+        $brandUserId = $company->user_id;
+        $companyId = $company->id;
+
+        // Update View Count
+        $isOwner = auth()->check() && auth()->id() == $brandUserId;
+        if (!$isOwner) {
+            $existingCount = DB::table('brand_views')->where('brand_id', $brandUserId)->first();
+            if ($existingCount) {
+                DB::table('brand_views')->where('brand_id', $brandUserId)->update(['profile_views_count' => $existingCount->profile_views_count + 1]);
+            } else {
+                DB::table('brand_views')->insert(['profile_views_count' => 1, 'brand_id' => $brandUserId]);
+            }
+        }
+
         $banner = app(BannerService::class)->getDisplayBanner(request()->path());
-         $flashSales = FlashSale::with([
-        'levels' => function($query) {
-            $query->where('is_active', 1)->orderBy('level_order');
-        },
-            'company' // Add this line to load the company relationship
+        $flashSales = FlashSale::with([
+            'levels' => function($query) {
+                $query->where('is_active', 1)->orderBy('level_order');
+            },
+            'company'
         ])->when($request->keyword, function ($query) use ($request) {
             return $query->where(function ($subQuery) use ($request) {
                 $subQuery->where('title', 'like', "%{$request->keyword}%")
                          ->orWhere('offer_id', 'like', "%{$request->keyword}%");
             });
         })
-        ->where('user_id',$request->company_id)
+        ->where('user_id', $companyId)
         ->where('start_date', '<=', now())
         ->where('end_date', '>=', now())
         ->latest()
         ->paginate(10);
          
-        return view('user.brand.profile', ['model' => $company,'flashSales' => $flashSales,'banner'=>$banner]);
-
+        return view('user.brand.profile', ['model' => $company, 'flashSales' => $flashSales, 'banner' => $banner]);
     }
 
     public function keyword(Request $request)

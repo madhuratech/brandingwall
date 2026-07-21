@@ -49,8 +49,18 @@ class LoginController extends Controller
 
     public function login(LoginRequest $request)
     {
- 
         $remember = $request->has('remember') || $request->filled('remember');
+
+        // Diagnostic logging — helps trace login failures for existing users
+        $userRecord = \App\Models\User::where('email', $request->email)->first();
+        \Illuminate\Support\Facades\Log::info('LOGIN_ATTEMPT', [
+            'email'           => $request->email,
+            'user_found'      => $userRecord ? true : false,
+            'status'          => $userRecord ? $userRecord->status : null,
+            'email_verified'  => $userRecord ? ($userRecord->email_verified_at !== null) : null,
+            'account_type'    => $userRecord ? $userRecord->account_type : null,
+        ]);
+
         if (Auth::guard('web')->attempt(['email' => $request->email, 'password' => $request->password], $remember)) {
             $user = Auth::guard('web')->user();
            
@@ -60,6 +70,10 @@ class LoginController extends Controller
             }
             return redirect()->route(USER_ROUTE_NAME_PREFIX . ".dashboard");
         } else {
+            \Illuminate\Support\Facades\Log::warning('LOGIN_FAILED', [
+                'email' => $request->email,
+                'hash_algo' => $userRecord ? (str_starts_with($userRecord->password ?? '', '$2y$') ? 'bcrypt' : 'unknown') : 'no_record',
+            ]);
             return redirect()->route(USER_ROUTE_NAME_PREFIX . '.login')->withInput($request->only('email', 'remember'))->withErrors(['Email-Address And Password Are Wrong.']);
         }
     }

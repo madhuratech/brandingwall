@@ -20,20 +20,21 @@
             <div class="row">
                 @forelse ($flashSales as $sale)
                  @php
-                // Get the first active level (or default values if none exist)
-
                 $firstLevel = $sale->levels->first();
-                if ($firstLevel->discount_type == 'percentage') {
-                    $discount = $firstLevel ? $firstLevel->discount : 0;
-                } else {
-                    // Calculate discount amount for fixed type
-                    $discountAmount = $firstLevel->actual_price - $firstLevel->offer_price;
-                    // Calculate equivalent percentage for display
-                    $discountPercentage = round(($discountAmount / $firstLevel->actual_price) * 100);
-                    $discount = $discountPercentage;
+                $discount = 0;
+                $offerPrice = 0;
+                $actualPrice = 0;
+
+                if ($firstLevel) {
+                    $offerPrice = $firstLevel->offer_price ?? 0;
+                    $actualPrice = $firstLevel->actual_price ?? 0;
+                    if ($firstLevel->discount_type == 'percentage') {
+                        $discount = $firstLevel->discount ?? 0;
+                    } elseif ($actualPrice > 0) {
+                        $discountAmount = $actualPrice - $offerPrice;
+                        $discount = round(($discountAmount / $actualPrice) * 100);
+                    }
                 }
-                $offerPrice = $firstLevel ? $firstLevel->offer_price : 0;
-                $actualPrice = $firstLevel ? $firstLevel->actual_price : 0;
 
                 // Calculate slots information
                 $totalSlots = $sale->levels->sum('total_slots');

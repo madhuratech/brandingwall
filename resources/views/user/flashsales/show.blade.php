@@ -32,14 +32,15 @@
     @if($flashsale->discount_type !== 'no_price')
     <span class="badge bg-danger rounded-pill px-3 py-2 mb-2" style="color:#fff">
         <i class="fas fa-bolt me-1"></i>
-        @if($currentLevel->discount_type == 'percentage')
+        @if($currentLevel && $currentLevel->discount_type == 'percentage')
             {{ $currentLevel->discount }}% OFF
         @else
             @php
-                // Calculate discount amount for fixed type
-                $discountAmount = $currentLevel->actual_price - $currentLevel->offer_price;
-                // Calculate equivalent percentage for display
-                $discountPercentage = round(($discountAmount / $currentLevel->actual_price) * 100);
+                $discountPercentage = 0;
+                if ($currentLevel && $currentLevel->actual_price > 0) {
+                    $discountAmount = $currentLevel->actual_price - $currentLevel->offer_price;
+                    $discountPercentage = round(($discountAmount / $currentLevel->actual_price) * 100);
+                }
             @endphp
             {{ $discountPercentage }}% OFF
         @endif

@@ -14,6 +14,9 @@ class Banner extends Model
     /* Helpers for full URL if stored path is relative */
     public function recordDisplay()
     {
+        if (auth()->check() && auth()->id() == $this->user_id) {
+            return $this;
+        }
         $this->increment('display_count');
         return $this;
     }

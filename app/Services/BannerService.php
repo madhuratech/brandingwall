@@ -16,16 +16,16 @@ class BannerService
         // Only get active banners
         $banners = Banner::where('status', 1)->get();
 
-        $isFlashSalePage = $this->isFlashSalePage($currentUrl);
-        $isBrandPage     = $this->isBrandsFlashsalePage($currentUrl);
+        $isFlashSalePage = request()->is('emart_flash_sale') || request()->is('flashsales*');
+        $isBrandPage     = request()->is('brandflashsale/*') || request()->is('brand-profile*') || request()->has('company_id');
 
-        $eligibleBanners = $banners->filter(function($banner) use ($currentUrl, $userLocation, $isFlashSalePage, $isBrandPage) {
+        $eligibleBanners = $banners->filter(function($banner) use ($userLocation, $isFlashSalePage, $isBrandPage) {
             if ($banner->type === 'locationwise') {
                 // Show locationwise banners on brand pages OR flash sale page when location is selected
                 return ($isBrandPage || $isFlashSalePage) && $this->isInLocation($banner, $userLocation);
             }
-            // Pagewise banners show on specific pages; on flash sale page only show if no locationwise banner matched
-            return $this->isPagewiseUrl($currentUrl);
+            // Pagewise banners show on specific pages
+            return request()->is('emart_flash_sale') || request()->is('scorecard') || request()->is('points_table');
         });
 
         // On flash sale page: prefer locationwise banners when location is selected
