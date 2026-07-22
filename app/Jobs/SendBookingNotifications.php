@@ -80,16 +80,20 @@ class SendBookingNotifications implements ShouldQueue
         $brandOwnerId = $flashsale->user_id;
         $adminId = 'Admin';
 
-        // 2. Validate and Format Phone Numbers
+        // 2. Format and Validate Phone Numbers
         $customerPhone = $this->formatAndValidatePhone($customerPhoneRaw, 'Customer', $booking->id);
         $ownerPhone = $this->formatAndValidatePhone($brandOwnerPhoneRaw, 'Brand Owner', $booking->id);
         $adminPhone = $this->formatAndValidatePhone($adminPhoneRaw, 'Admin', $booking->id);
 
-        Log::info('Booking Completed');
+        Log::info('Booking Completed. Dispatching sequential notifications with delays.');
+
+        $seqTiming = [];
+        $seqTiming['start'] = microtime(true);
 
         // --- 1. Customer: OTP Template ---
         $otpSent = false;
         if ($customerPhone) {
+            $seqTiming['otp_before'] = microtime(true);
             Log::info('→ Sending OTP Template...');
             try {
                 $response = $this->sendMsgOTP($flashsale->otp, $customerPhone, $booking->id, $customerId, $brandOwnerId, $adminId, 'Customer');
@@ -100,26 +104,32 @@ class SendBookingNotifications implements ShouldQueue
                     $reason = $response['reason'] ?? 'Unknown error';
                     Log::error('→ OTP Response: Failed - ' . $reason);
                 }
-            } catch (\Exception $e) {
+                } catch (\Exception $e) {
                 Log::error('→ OTP Response: Failed - ' . $e->getMessage());
             }
+            $seqTiming['otp_after'] = microtime(true);
+            Log::info('SEQUENCE_TIMING: OTP template completed', [
+                'booking_id' => $booking->id,
+                'duration_ms' => round(($seqTiming['otp_after'] - $seqTiming['otp_before']) * 1000, 1),
+                'elapsed_from_start_ms' => round(($seqTiming['otp_after'] - $seqTiming['start']) * 1000, 1)
+            ]);
         } else {
             Log::error('WhatsApp Skip: Customer phone number is invalid or missing', ['booking_id' => $booking->id]);
         }
 
-        // Wait 3 seconds to guarantee that OTP is processed and delivered on phone before next templates
-        sleep(3);
+        // Wait 5 seconds to guarantee that OTP is processed and delivered on phone before next templates
+        sleep(5);
 
         // --- 2. Customer: Product Template ---
         $productSent = false;
-        if ($customerPhone && $otpSent) {
+        if ($customerPhone) {
             $discountType = strtolower($bookedLevel->discount_type ?? '');
             $isCombo = ($discountType === 'combo');
+            Log::info("PRODUCT_TEMPLATE_CHECK: discount_type_raw='{$bookedLevel->discount_type}' normalized='{$discountType}' isCombo=" . ($isCombo ? 'true' : 'false') . " booking_id={$booking->id}");
             $templateLogName = $isCombo ? 'Combo Product Template' : 'Product Template';
-            
-            Log::info("→ Sending {$templateLogName}...");
+            $templateName = $isCombo ? 'ksl_booking_offer2' : ($discountType === 'percentage' || $discountType === 'fixed' ? 'ksl_booking_offer1' : ($discountType === 'no_price' ? 'ksl_booking_offer_3' : 'ksl_booking_offer1'));
+            Log::info("→ Sending {$templateLogName} (template: {$templateName})...");
             try {
-
                 if ($discountType === 'percentage' || $discountType === 'fixed') {
                     $productTemplate = 'ksl_booking_offer1';
                     $productParams = [
@@ -138,12 +148,13 @@ class SendBookingNotifications implements ShouldQueue
                         (string)($bookedLevel->offer_text ?? '')
                     ];
                 } elseif ($discountType === 'no_price') {
-                    $productTemplate = 'ksl_booking_offer3';
+                    $productTemplate = 'ksl_booking_offer_3';
+                    $offerText = !empty($bookedLevel->offer_text) ? $bookedLevel->offer_text : 'Special Offer';
                     $productParams = [
                         (string)($flashsale->title ?? ''),
                         (string)($flashsale->offer_id ?? ''),
                         (string)($bookedLevel->level_order ?? ''),
-                        (string)($bookedLevel->offer_text ?? '')
+                        (string)$offerText
                     ];
                 } else {
                     $productTemplate = 'ksl_booking_offer1';
@@ -168,63 +179,116 @@ class SendBookingNotifications implements ShouldQueue
                     }
                 }
 
+                $seqTiming['product_before'] = microtime(true);
                 $productSent = $this->sendMsg($productParams, $customerPhone, $productTemplate, $booking->id, $customerId, $brandOwnerId, $adminId, 'Customer', 'Customer Product Response');
+                $seqTiming['product_after'] = microtime(true);
+                Log::info('SEQUENCE_TIMING: Product template completed', [
+                    'booking_id' => $booking->id,
+                    'template' => $productTemplate,
+                    'isCombo' => $isCombo,
+                    'duration_ms' => round(($seqTiming['product_after'] - $seqTiming['product_before']) * 1000, 1),
+                    'elapsed_from_start_ms' => round(($seqTiming['product_after'] - $seqTiming['start']) * 1000, 1)
+                ]);
+
                 if ($productSent) {
                     Log::info("{$templateLogName} Sent Successfully");
                 } else {
                     Log::error('→ Product Response: Failed');
+                    if ($isCombo) {
+                        Log::warning("Combo Product Template failed, retrying after 3s delay...");
+                        sleep(3);
+                        $seqTiming['product_retry_before'] = microtime(true);
+                        $productSent = $this->sendMsg($productParams, $customerPhone, $productTemplate, $booking->id, $customerId, $brandOwnerId, $adminId, 'Customer', 'Customer Product Response (Retry)');
+                        $seqTiming['product_retry_after'] = microtime(true);
+                        Log::info('SEQUENCE_TIMING: Product template retry completed', [
+                            'booking_id' => $booking->id,
+                            'template' => $productTemplate,
+                            'duration_ms' => round(($seqTiming['product_retry_after'] - $seqTiming['product_retry_before']) * 1000, 1),
+                            'elapsed_from_start_ms' => round(($seqTiming['product_retry_after'] - $seqTiming['start']) * 1000, 1)
+                        ]);
+                        if ($productSent) {
+                            Log::info("{$templateLogName} Sent Successfully on retry");
+                        } else {
+                            Log::error("→ {$templateLogName} also failed on retry");
+                        }
+                    }
                 }
             } catch (\Exception $e) {
                 Log::error('→ Product Response: Failed - ' . $e->getMessage());
+                $productSent = false;
             }
         } else {
             Log::error('PRODUCT_TEMPLATE Skip: Customer phone number is invalid or missing', ['booking_id' => $booking->id]);
         }
 
-        // Wait 3 seconds to guarantee that Product template is processed and delivered on phone before shop template
-        sleep(3);
-
-        // --- 3. Customer: Common Shop Template ---
-        if ($customerPhone && $productSent) {
-            Log::info('→ Sending Shop Details Template...');
-            try {
-                $mapUrl = $flashsale->location_map;
-                if (!empty($mapUrl)) {
-                    if (str_starts_with(strtolower(trim($mapUrl)), 'http')) {
-                        $mapUrl = trim($mapUrl);
-                    } elseif (preg_match('/^-?[0-9.]+,-?[0-9.]+$/', trim($mapUrl))) {
-                        $mapUrl = 'https://maps.google.com/?q=' . trim($mapUrl);
-                    } else {
-                        $mapUrl = 'https://www.google.com/maps/search/?api=1&query=' . urlencode(trim($mapUrl));
-                    }
-                } else {
-                    $searchQuery = ($company->company_name ?? '') . ' ' . ($company->address_line_1 ?? '') . ' ' . ($company->pincode ?? '');
-                    $mapUrl = 'https://www.google.com/maps/search/?api=1&query=' . urlencode(trim($searchQuery));
-                }
-
-                $commonParams = [
-                    $company->company_name ?? '',
-                    $flashsale->pickup_location ?? '',
-                    $mapUrl,
-                    $flashsale->phone_number ?? ''
-                ];
-
-                $shopSent = $this->sendMsg($commonParams, $customerPhone, 'ksl_flashsale_booking_common', $booking->id, $customerId, $brandOwnerId, $adminId, 'Customer', 'Customer Common Response');
-                if ($shopSent) {
-                    Log::info('Shop Details Template Sent Successfully');
-                } else {
-                    Log::error('→ Shop Details Response: Failed');
-                }
-            } catch (\Exception $e) {
-                Log::error('→ Shop Details Response: Failed - ' . $e->getMessage());
+        // Wait before sending Shop Details to respect Meta/WhatsApp delivery order
+        if ($customerPhone) {
+            if ($isCombo) {
+                // Combo Offer (ksl_booking_offer2) may experience delivery delay by Meta, so we wait longer
+                sleep(20);
+            } else {
+                sleep(10);
             }
         }
 
-        Log::info('Booking Flow Completed');
+        // --- 3. Customer: Common Shop Template (only if Product Template was sent successfully) ---
+        $shopSent = false;
+        if ($customerPhone) {
+            if (!$productSent) {
+                Log::warning('SEQUENCE_GUARD: Skipping Shop Details Template because Product Template was not sent successfully', [
+                    'booking_id' => $booking->id,
+                    'isCombo' => $isCombo ?? false
+                ]);
+            } else {
+                $seqTiming['shop_before'] = microtime(true);
+                Log::info('→ Sending Shop Details Template...');
+                try {
+                    $mapUrl = $flashsale->location_map;
+                    if (!empty($mapUrl)) {
+                        if (str_starts_with(strtolower(trim($mapUrl)), 'http')) {
+                            $mapUrl = trim($mapUrl);
+                        } elseif (preg_match('/^-?[0-9.]+,-?[0-9.]+$/', trim($mapUrl))) {
+                            $mapUrl = 'https://maps.google.com/?q=' . trim($mapUrl);
+                        } else {
+                            $mapUrl = 'https://www.google.com/maps/search/?api=1&query=' . urlencode(trim($mapUrl));
+                        }
+                    } else {
+                        $searchQuery = ($company->company_name ?? '') . ' ' . ($company->address_line_1 ?? '') . ' ' . ($company->pincode ?? '');
+                        $mapUrl = 'https://www.google.com/maps/search/?api=1&query=' . urlencode(trim($searchQuery));
+                    }
+
+                    $commonParams = [
+                        $company->company_name ?? '',
+                        $flashsale->pickup_location ?? '',
+                        $mapUrl,
+                        $flashsale->phone_number ?? ''
+                    ];
+
+                    $shopSent = $this->sendMsg($commonParams, $customerPhone, 'ksl_flashsale_booking_common', $booking->id, $customerId, $brandOwnerId, $adminId, 'Customer', 'Customer Common Response');
+                    $seqTiming['shop_after'] = microtime(true);
+                    Log::info('SEQUENCE_TIMING: Shop Details template completed', [
+                        'booking_id' => $booking->id,
+                        'duration_ms' => round(($seqTiming['shop_after'] - $seqTiming['shop_before']) * 1000, 1),
+                        'elapsed_from_start_ms' => round(($seqTiming['shop_after'] - $seqTiming['start']) * 1000, 1)
+                    ]);
+                    if ($shopSent) {
+                        Log::info('Shop Details Template Sent Successfully');
+                    } else {
+                        Log::error('→ Shop Details Response: Failed');
+                    }
+                } catch (\Exception $e) {
+                    Log::error('→ Shop Details Response: Failed - ' . $e->getMessage());
+                }
+            }
+        }
+
+        Log::info('Customer Flow Completed');
+
+        // Wait 2 seconds before sending the Brand Owner Template
+        sleep(2);
 
         // --- 4. Brand Owner: Notification Template ---
         Log::info('STEP 4 - Sending Brand Owner Template');
-        sleep(2);
         if ($ownerPhone) {
             try {
                 $brandOwnerParams = [
@@ -246,9 +310,11 @@ class SendBookingNotifications implements ShouldQueue
             Log::error('WhatsApp Skip: Brand Owner phone number is invalid or missing', ['booking_id' => $booking->id]);
         }
 
+        // Wait 2 seconds before sending the Admin Template
+        sleep(2);
+
         // --- 5. Admin: Notification Template ---
         Log::info('STEP 5 - Sending Admin Template');
-        sleep(2);
         if ($adminPhone) {
             try {
                 $adminParams = [

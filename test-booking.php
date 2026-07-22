@@ -9,20 +9,19 @@ use App\Models\FlashSaleBooking;
 use App\Models\FlashSale;
 use App\Jobs\SendBookingNotifications;
 
-// Get a valid flash sale for testing (one from company 175 - Madhura Tech)
-$flashSale = FlashSale::with('levels')
-    ->where('user_id', 175)
-    ->where('is_active', true)
-    ->whereHas('levels')
-    ->latest()
-    ->first();
+// Target flash sale 377 (Percentage Offer)
+$flashSale = FlashSale::with('levels')->find(377);
 
 if (!$flashSale) {
-    echo 'ERROR: No active flash sale found for company 175' . PHP_EOL;
+    echo 'ERROR: Flash sale 377 not found' . PHP_EOL;
     exit(1);
 }
 
-$level = $flashSale->levels->first();
+$level = $flashSale->levels->firstWhere('id', 3465);
+if (!$level) {
+    echo 'ERROR: Level 3465 not found' . PHP_EOL;
+    exit(1);
+}
 
 echo '=== TEST BOOKING ===' . PHP_EOL;
 echo 'Flash Sale : ' . $flashSale->title . ' (ID: ' . $flashSale->id . ')' . PHP_EOL;
@@ -53,7 +52,7 @@ $booking = FlashSaleBooking::create([
 echo 'Created Booking ID: ' . $booking->id . PHP_EOL;
 echo 'Dispatching SendBookingNotifications job...' . PHP_EOL;
 
-SendBookingNotifications::dispatch($booking->id);
+SendBookingNotifications::dispatchSync($booking->id);
 
-echo 'Job dispatched successfully! Watch the queue listener for results.' . PHP_EOL;
+echo 'Job execution completed successfully!' . PHP_EOL;
 echo 'Check logs at: storage/logs/laravel.log' . PHP_EOL;

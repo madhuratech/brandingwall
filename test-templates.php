@@ -44,10 +44,9 @@ function testTemplate($name, $params) {
     echo "---------------------------------\n";
 }
 
-// Let's test different candidate templates
-testTemplate('ksl_flashsale_booked', ['Param1', 'Param2', 'Param3']);
-testTemplate('ksl_flashsale_booked_new', ['Param1', 'Param2', 'Param3']);
-testTemplate('ksl_flashsale_booked_v2', ['Param1', 'Param2', 'Param3', 'Param4', 'Param5']);
-testTemplate('ksl_flashsale_booking_product1', ['Param1', 'Param2', 'Param3', 'Param4']);
-testTemplate('ksl_flashsale_booking_product2', ['Param1', 'Param2', 'Param3', 'Param4', 'Param5']);
-testTemplate('ksl_flashsale_booking_product3', ['Param1', 'Param2', 'Param3', 'Param4']);
+testTemplate('ksl_booking_offer1', ['Param1', 'Param2', '100', '80']);
+testTemplate('ksl_booking_offer2', ['Param1', 'Param2', '1', '100', 'Combo Info']);
+testTemplate('ksl_booking_offer_3', ['Param1', 'Param2', '1', 'Offer Info']);
+testTemplate('ksl_flashsale_booking_brandowner', ['http://bit.ly/3KRkGdu', 'Test Customer', 'Get BBQ Pizza @ 40% OFF*', 'OFFER-5LO00PQC']);
+testTemplate('ksl_flashsale_booking_v3', ['nebulacaff', 'Nebula Caff Address', 'Get BBQ Pizza @ 40% OFF*', 'http://bit.ly/3KRkGdu']);
+testTemplate('ksl_flashsale_booking_common', ['nebulacaff', 'Nebula Caff Address', 'http://bit.ly/3KRkGdu', '6369980868']);

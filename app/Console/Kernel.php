@@ -14,6 +14,9 @@ class Kernel extends ConsoleKernel
         //$schedule->command('flashsale:reset-slots')->everyMinute();
         $schedule->command('flashsale:reset-slots')->dailyAt('00:00');
 
+        // Process queued WhatsApp notifications every minute
+        $schedule->command('queue:work --stop-when-empty --max-time=55')->everyMinute()->withoutOverlapping();
+
     }
 
     protected function commands()
