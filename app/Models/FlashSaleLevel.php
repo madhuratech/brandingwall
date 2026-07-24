@@ -11,7 +11,7 @@ class FlashSaleLevel extends Model
     protected $fillable = [
         'flash_sale_id', 'name', 'level_order', 
         'actual_price','offer_price','discount','discount_type', 'total_slots', 'available_slots', 'is_active',
-        'offer_text'
+        'offer_text', 'price_range'
     ];
 
     public function flashSale()

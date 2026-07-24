@@ -363,6 +363,7 @@ class FlashSaleController extends Controller
             'levels.*.total_slots' => 'required|integer|min:1',
             'levels.*.is_active' => 'boolean',
             'levels.*.offer_text' => 'required_if:levels.*.discount_type,combo,no_price|nullable|string|max:255',
+            'levels.*.price_range' => 'required_if:levels.*.discount_type,no_price|nullable|string|max:255',
             'offer_banner' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'locations' => 'nullable|array',
             'locations.*' => 'string'
@@ -417,6 +418,7 @@ class FlashSaleController extends Controller
                     'discount'          => $levelDiscount,
                     'discount_type'     => $levelDiscountType,
                     'offer_text'        => $levelData['offer_text'] ?? null,
+                    'price_range'       => $levelData['price_range'] ?? null,
                 ]);
             }
         });
@@ -493,6 +495,7 @@ class FlashSaleController extends Controller
                 'levels.*.total_slots' => 'required|integer|min:1',
                 'levels.*.is_active' => 'boolean',
                 'levels.*.offer_text' => 'required_if:levels.*.discount_type,combo,no_price|nullable|string|max:255',
+                'levels.*.price_range' => 'required_if:levels.*.discount_type,no_price|nullable|string|max:255',
                 'offer_banner' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
                 'locations' => 'nullable|array',
                 'locations.*' => 'nullable|string'
@@ -567,6 +570,7 @@ class FlashSaleController extends Controller
                         'discount' => $levelDiscount,
                         'offer_price' => $levelOfferPrice,
                         'offer_text' => $levelData['offer_text'] ?? null,
+                        'price_range' => $levelData['price_range'] ?? null,
                     ]);
                     $updatedLevelIds[] = $level->id;
                 }
@@ -1184,6 +1188,7 @@ class FlashSaleController extends Controller
                         'discount'          => $level->discount,
                         'discount_type'     => $level->discount_type,
                         'offer_text'        => $level->offer_text,
+                        'price_range'       => $level->price_range,
                     ]);
                 }
 

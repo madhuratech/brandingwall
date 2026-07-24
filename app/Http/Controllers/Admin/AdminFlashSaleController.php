@@ -81,6 +81,7 @@ class AdminFlashSaleController extends Controller
             'levels.*.total_slots' => 'required|integer|min:1',
             'levels.*.is_active' => 'boolean',
             'levels.*.offer_text' => 'required_if:levels.*.discount_type,combo,no_price|nullable|string|max:255',
+            'levels.*.price_range' => 'required_if:levels.*.discount_type,no_price|nullable|string|max:255',
             'offer_banner' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'locations' => 'required|array|min:1',
             'locations.*' => 'string'
@@ -138,7 +139,8 @@ class AdminFlashSaleController extends Controller
                     'total_slots' => $levelData['total_slots'],
                     'available_slots' => $levelData['total_slots'],
                     'is_active' => $levelData['is_active'] ?? true,
-                    'offer_text' => $levelData['offer_text'] ?? null
+                    'offer_text' => $levelData['offer_text'] ?? null,
+                    'price_range' => $levelData['price_range'] ?? null
                 ]);
             }
 
@@ -201,6 +203,7 @@ class AdminFlashSaleController extends Controller
             'levels.*.total_slots' => 'required|integer|min:1',
             'levels.*.is_active' => 'boolean',
             'levels.*.offer_text' => 'required_if:levels.*.discount_type,combo,no_price|nullable|string|max:255',
+            'levels.*.price_range' => 'required_if:levels.*.discount_type,no_price|nullable|string|max:255',
             'offer_banner' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'locations' => 'required|array|min:1',
             'locations.*' => 'string'
@@ -260,7 +263,8 @@ class AdminFlashSaleController extends Controller
                         'offer_price' => $levelOfferPrice,
                         'total_slots' => $levelData['total_slots'],
                         'is_active' => $levelData['is_active'],
-                        'offer_text' => $levelData['offer_text'] ?? null
+                        'offer_text' => $levelData['offer_text'] ?? null,
+                        'price_range' => $levelData['price_range'] ?? null
                     ]);
                     $updatedLevelIds[] = $level->id;
                 } else {
@@ -274,7 +278,8 @@ class AdminFlashSaleController extends Controller
                         'total_slots' => $levelData['total_slots'],
                         'available_slots' => $levelData['total_slots'],
                         'is_active' => $levelData['is_active'],
-                        'offer_text' => $levelData['offer_text'] ?? null
+                        'offer_text' => $levelData['offer_text'] ?? null,
+                        'price_range' => $levelData['price_range'] ?? null
                     ]);
                     $updatedLevelIds[] = $level->id;
                 }

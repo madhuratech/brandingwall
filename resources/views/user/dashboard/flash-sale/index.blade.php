@@ -132,7 +132,9 @@
                                             <del>Rs.{{ number_format($actualPrice, 2) }}</del>
                                         </div>
                                         @else
-                                        <h5 class="text-dark fw-bold mb-0">{{ $firstLevel->name ?? '' }}</h5>
+                                        <h5 class="text-dark fw-bold mb-0">
+                                            {{ $firstLevel->price_range ? $firstLevel->price_range . ' | ' : '' }}{{ $firstLevel->offer_text ?: ($firstLevel->name ?? '') }}
+                                        </h5>
                                         <div class="text-muted small">
                                             Internal: Rs.{{ number_format($actualPrice, 2) }}
                                         </div>

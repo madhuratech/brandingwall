@@ -296,10 +296,18 @@
                                         </div>
                                         <div class="col-md-2 offer-text-field" style="display: none;">
                                             <div class="mb-3">
-                                                <label class="form-label">Offer Text *</label>
+                                                <label class="form-label">Offer Title *</label>
                                                 <input type="text" class="form-control offer-text-input" 
                                                        name="levels[{{ $index }}][offer_text]" 
-                                                       value="{{ $level['offer_text'] ?? '' }}" placeholder="Enter Offer Text (e.g., Buy 1 Get 1 Free)">
+                                                       value="{{ $level['offer_text'] ?? '' }}" placeholder="Enter Offer Title (e.g. Free Hair Spa)">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 price-range-field" style="display: none;">
+                                            <div class="mb-3">
+                                                <label class="form-label">Price Range *</label>
+                                                <input type="text" class="form-control price-range-input" 
+                                                       name="levels[{{ $index }}][price_range]" 
+                                                       value="{{ $level['price_range'] ?? '' }}" placeholder="Enter Price Range (e.g. ₹500 - ₹1,000)">
                                             </div>
                                         </div>
                                         <div class="col-md-2">
@@ -368,26 +376,31 @@ document.addEventListener('DOMContentLoaded', function() {
         const discountInput = levelCard.querySelector('.discount-input') || levelCard.querySelector('input[name*="[discount]"]');
         const offerPriceInput = levelCard.querySelector('.offer-price-input') || levelCard.querySelector('input[name*="[offer_price]"]');
         const offerTextInput = levelCard.querySelector('.offer-text-input') || levelCard.querySelector('input[name*="[offer_text]"]');
+        const priceRangeInput = levelCard.querySelector('.price-range-input') || levelCard.querySelector('input[name*="[price_range]"]');
         
         const actualCol = actualPriceInput ? actualPriceInput.closest('.col-md-2') : null;
         const discountCol = discountInput ? discountInput.closest('.col-md-2') : null;
         const offerCol = offerPriceInput ? offerPriceInput.closest('.col-md-2') : null;
         const offerTextCol = offerTextInput ? offerTextInput.closest('.offer-text-field') : null;
+        const priceRangeCol = priceRangeInput ? priceRangeInput.closest('.price-range-field') : null;
         
         if (discountType === 'no_price') {
             if (actualCol) actualCol.style.display = 'none';
             if (discountCol) discountCol.style.display = 'none';
             if (offerCol) offerCol.style.display = 'none';
             if (offerTextCol) offerTextCol.style.display = '';
+            if (priceRangeCol) priceRangeCol.style.display = '';
             if (actualPriceInput) { actualPriceInput.removeAttribute('required'); actualPriceInput.disabled = true; actualPriceInput.value = '0'; }
             if (discountInput) { discountInput.removeAttribute('required'); discountInput.disabled = true; discountInput.value = '0'; }
             if (offerPriceInput) { offerPriceInput.removeAttribute('required'); offerPriceInput.disabled = true; offerPriceInput.value = '0'; }
             if (offerTextInput) { offerTextInput.disabled = false; offerTextInput.setAttribute('required', 'required'); }
+            if (priceRangeInput) { priceRangeInput.disabled = false; priceRangeInput.setAttribute('required', 'required'); }
         } else if (discountType === 'combo') {
             if (actualCol) actualCol.style.display = '';
             if (discountCol) discountCol.style.display = 'none';
             if (offerCol) offerCol.style.display = '';
             if (offerTextCol) offerTextCol.style.display = '';
+            if (priceRangeCol) priceRangeCol.style.display = 'none';
             
             if (actualPriceInput) { actualPriceInput.setAttribute('required', 'required'); actualPriceInput.disabled = false; }
             if (discountInput) { discountInput.removeAttribute('required'); discountInput.disabled = true; discountInput.value = '0'; }
@@ -397,11 +410,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 offerPriceInput.removeAttribute('readonly');
             }
             if (offerTextInput) { offerTextInput.disabled = false; offerTextInput.setAttribute('required', 'required'); }
+            if (priceRangeInput) { priceRangeInput.disabled = true; priceRangeInput.removeAttribute('required'); }
         } else {
             if (actualCol) actualCol.style.display = '';
             if (discountCol) discountCol.style.display = '';
             if (offerCol) offerCol.style.display = '';
             if (offerTextCol) offerTextCol.style.display = 'none';
+            if (priceRangeCol) priceRangeCol.style.display = 'none';
             
             if (actualPriceInput) { actualPriceInput.setAttribute('required', 'required'); actualPriceInput.disabled = false; }
             if (discountInput) { discountInput.setAttribute('required', 'required'); discountInput.disabled = false; }
@@ -411,6 +426,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 offerPriceInput.setAttribute('readonly', 'readonly');
             }
             if (offerTextInput) { offerTextInput.disabled = true; offerTextInput.removeAttribute('required'); }
+            if (priceRangeInput) { priceRangeInput.disabled = true; priceRangeInput.removeAttribute('required'); }
             
             // Recalculate
             const actualPrice = parseFloat(actualPriceInput.value) || 0;
@@ -467,8 +483,14 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                     <div class="col-md-2 offer-text-field" style="display: none;">
                         <div class="mb-3">
-                            <label class="form-label">Offer Text *</label>
-                            <input type="text" class="form-control offer-text-input" name="levels[${newIndex}][offer_text]" placeholder="Enter Offer Text (e.g., Buy 1 Get 1 Free)">
+                            <label class="form-label">Offer Title *</label>
+                            <input type="text" class="form-control offer-text-input" name="levels[${newIndex}][offer_text]" placeholder="Enter Offer Title (e.g. Free Hair Spa)">
+                        </div>
+                    </div>
+                    <div class="col-md-2 price-range-field" style="display: none;">
+                        <div class="mb-3">
+                            <label class="form-label">Price Range *</label>
+                            <input type="text" class="form-control price-range-input" name="levels[${newIndex}][price_range]" placeholder="Enter Price Range (e.g. ₹500 - ₹1,000)">
                         </div>
                     </div>
                     <div class="col-md-2">

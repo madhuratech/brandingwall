@@ -53,8 +53,8 @@ class FlashSaleService
                 } else if ($discountType === 'combo') {
                     $points = (int) ($level->actual_price ?? 0);
                 } else if ($discountType === 'no_price') {
-                    $offerText = $level->offer_text ?? '';
-                    $cleaned = str_replace([',', '₹', '$', '£', '€'], '', $offerText);
+                    $priceRange = $level->price_range ?? '';
+                    $cleaned = str_replace([',', '₹', '$', '£', '€'], '', $priceRange);
                     preg_match_all('/\d+/', $cleaned, $matches);
                     if (!empty($matches[0])) {
                         $numbers = array_map('intval', $matches[0]);

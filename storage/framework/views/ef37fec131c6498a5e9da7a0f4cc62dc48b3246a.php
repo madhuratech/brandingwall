@@ -195,11 +195,20 @@
                                 </div>
                                 <?php elseif($firstLevel && $firstLevel->discount_type === 'combo'): ?>
                                 <span class="badge bg-warning text-dark mb-1">🎁 COMBO OFFER</span>
-                                <h5 class="text-dark fw-bold mb-1" style="font-size: 17px; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;"><?php echo e($firstLevel->offer_text ?: $firstLevel->name); ?></h5>
+                                <?php if($firstLevel->offer_text): ?>
+                                <div class="text-dark small fw-bold mb-1"><?php echo e($firstLevel->name); ?></div>
+                                <?php endif; ?>
+                                <h5 class="text-dark fw-bold mb-1" style="font-size: 17px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;"><?php echo e($firstLevel->offer_text ?: $firstLevel->name); ?></h5>
                                 <h5 class="text-danger fw-bold mb-0" style="font-size: 18px;">Rs.<?php echo e(number_format($actualPrice, 2)); ?></h5>
                                 <?php elseif($firstLevel && $firstLevel->discount_type === 'no_price'): ?>
                                 <span class="badge bg-info text-white mb-1">🎁 SPECIAL OFFER</span>
-                                <h5 class="text-dark fw-bold mb-0" style="font-size: 17px; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;"><?php echo e($firstLevel->offer_text ?: $firstLevel->name); ?></h5>
+                                <?php if($firstLevel->offer_text): ?>
+                                <div class="text-dark small fw-bold mb-1"><?php echo e($firstLevel->name); ?></div>
+                                <?php endif; ?>
+                                <h5 class="text-dark fw-bold mb-1" style="font-size: 17px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;"><?php echo e($firstLevel->offer_text ?: $firstLevel->name); ?></h5>
+                                <?php if($firstLevel->price_range): ?>
+                                <h5 class="text-danger fw-bold mb-0" style="font-size: 18px;">Rs.<?php echo e($firstLevel->price_range); ?></h5>
+                                <?php endif; ?>
                                 <?php else: ?>
                                 <h5 class="text-dark fw-bold mb-0"><?php echo e($firstLevel->name ?? ''); ?></h5>
                                 <?php endif; ?>

@@ -101,7 +101,10 @@
                 <div class="card border-0 shadow-sm mb-4">
                     <div class="card-body">
                         <span class="badge bg-info text-white mb-2">🎁 SPECIAL OFFER</span>
-                        <h2 class="text-dark fw-bold mb-0 fs-3">{{ $currentLevel->offer_text ?: $currentLevel->name }}</h2>
+                        <h2 class="text-dark fw-bold mb-2 fs-3">{{ $currentLevel->offer_text ?: $currentLevel->name }}</h2>
+                        @if($currentLevel->price_range)
+                            <h3 class="text-muted fw-bold mb-0 fs-4">{{ $currentLevel->price_range }}</h3>
+                        @endif
                     </div>
                 </div>
                 @else
@@ -190,8 +193,9 @@
                                         <span
                                             class="badge text-danger rounded-pill px-3 py-2 fs-6">Rs.{{ number_format($level->offer_price, 2) }}</span>
                                         @else
-                                        <span
-                                            class="badge text-dark rounded-pill px-3 py-2 fs-6">{{ $level->name }}</span>
+                                        <span class="badge text-dark rounded-pill px-3 py-2 fs-6">
+                                            {{ $level->price_range ? $level->price_range . ' | ' : '' }}{{ $level->offer_text ?: $level->name }}
+                                        </span>
                                         @endif
                                     </div>
                                 </div>

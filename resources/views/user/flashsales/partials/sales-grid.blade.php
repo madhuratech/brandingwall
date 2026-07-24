@@ -58,11 +58,20 @@
                             </div>
                         @elseif($firstLevel && $firstLevel->discount_type === 'combo')
                             <span class="badge bg-warning text-dark mb-1">🎁 COMBO OFFER</span>
-                            <h5 class="text-dark fw-bold mb-1" style="font-size: 17px; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">{{ $firstLevel->offer_text ?: $firstLevel->name }}</h5>
+                            @if($firstLevel->offer_text)
+                            <div class="fw-bolder mb-1" style="color: #000; font-size: 14px;">{{ is_numeric($firstLevel->name) ? 'Level ' . $firstLevel->name : $firstLevel->name }}</div>
+                            @endif
+                            <h5 class="text-dark fw-bold mb-1" style="font-size: 17px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">{{ $firstLevel->offer_text ?: $firstLevel->name }}</h5>
                             <h5 class="text-danger fw-bold mb-0" style="font-size: 18px;">Rs.{{ number_format($actualPrice, 2) }}</h5>
                         @elseif($firstLevel && $firstLevel->discount_type === 'no_price')
                             <span class="badge bg-info text-white mb-1">🎁 SPECIAL OFFER</span>
-                            <h5 class="text-dark fw-bold mb-0" style="font-size: 17px; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">{{ $firstLevel->offer_text ?: $firstLevel->name }}</h5>
+                            @if($firstLevel->offer_text)
+                            <div class="fw-bolder mb-1" style="color: #000; font-size: 14px;">{{ is_numeric($firstLevel->name) ? 'Level ' . $firstLevel->name : $firstLevel->name }}</div>
+                            @endif
+                            <h5 class="text-dark fw-bold mb-1" style="font-size: 17px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">{{ $firstLevel->offer_text ?: $firstLevel->name }}</h5>
+                            @if($firstLevel->price_range)
+                            <h5 class="text-danger fw-bold mb-0" style="font-size: 18px;">Rs.{{ $firstLevel->price_range }}</h5>
+                            @endif
                         @else
                             <h5 class="text-dark fw-bold mb-0">{{ $firstLevel->name ?? '' }}</h5>
                         @endif
