@@ -65,6 +65,17 @@
         </div>
 
         <div class="card">
+            <div class="card-header border-bottom d-flex justify-content-between align-items-center">
+                <form action="{{ route('admin.flashsales.index') }}" method="GET" class="d-flex w-50">
+                    <div class="input-group">
+                        <input type="text" name="search" class="form-control" placeholder="Search by Title, Company, Offer ID, Location, or Status..." value="{{ request('search') }}">
+                        <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search"></i> Search</button>
+                        @if(request('search'))
+                            <a href="{{ route('admin.flashsales.index') }}" class="btn btn-outline-secondary"><i class="fas fa-times"></i> Clear</a>
+                        @endif
+                    </div>
+                </form>
+            </div>
             <div class="card-body">
                 <div class="table-responsive">
                     <table class="table table-striped table-bordered">

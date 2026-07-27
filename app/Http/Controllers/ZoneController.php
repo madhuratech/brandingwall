@@ -19,6 +19,13 @@ class ZoneController extends Controller
             $locationName = explode(' / ', $locationName)[0];
         }
 
+        $previousUrl = url()->previous();
+        
+        // If the user was on a specific flash sale offer page, keep them there
+        if ($previousUrl && str_contains($previousUrl, '/flashsale/') && !str_contains($previousUrl, '/flashsales')) {
+            return redirect($previousUrl);
+        }
+
         return redirect()->route('user.flashsales.index', $locationName ? ['location' => $locationName] : []);
     }
 

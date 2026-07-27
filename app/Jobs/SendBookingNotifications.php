@@ -149,12 +149,12 @@ class SendBookingNotifications implements ShouldQueue
                     ];
                 } elseif ($discountType === 'no_price') {
                     $productTemplate = 'ksl_booking_offer_3';
-                    $offerText = !empty($bookedLevel->offer_text) ? $bookedLevel->offer_text : 'Special Offer';
+                    $priceRange = !empty($bookedLevel->price_range) ? $bookedLevel->price_range : '';
                     $productParams = [
                         (string)($flashsale->title ?? ''),
                         (string)($flashsale->offer_id ?? ''),
                         (string)($bookedLevel->level_order ?? ''),
-                        (string)$offerText
+                        (string)$priceRange
                     ];
                 } else {
                     $productTemplate = 'ksl_booking_offer1';
@@ -225,7 +225,7 @@ class SendBookingNotifications implements ShouldQueue
         if ($customerPhone) {
             if ($isCombo) {
                 // Combo Offer (ksl_booking_offer2) may experience delivery delay by Meta, so we wait longer
-                sleep(20);
+                sleep(30);
             } else {
                 sleep(10);
             }

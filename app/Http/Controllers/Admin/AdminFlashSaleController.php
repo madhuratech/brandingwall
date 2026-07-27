@@ -20,9 +20,29 @@ use App\Models\{
 class AdminFlashSaleController extends Controller
 {
     // Display all flash sales
-    public function index()
+    public function index(Request $request)
     {
-        $flashSales = FlashSale::with('company')->latest()->paginate(10);
+        $query = FlashSale::with('company')->latest();
+        
+        if ($request->has('search') && !empty($request->search)) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('offer_id', 'like', "%{$search}%")
+                  ->orWhere('locations', 'like', "%{$search}%")
+                  ->orWhereHas('company', function($cq) use ($search) {
+                      $cq->where('company_name', 'like', "%{$search}%");
+                  });
+                
+                if (strtolower($search) === 'active') {
+                    $q->orWhere('is_active', 1);
+                } elseif (strtolower($search) === 'inactive') {
+                    $q->orWhere('is_active', 0);
+                }
+            });
+        }
+        
+        $flashSales = $query->paginate(10)->withQueryString();
         $companies = Company::orderBy('company_name')->get();
 
         Log::info('ADMIN_INDEX_DEBUG: FlashSales page loaded', [

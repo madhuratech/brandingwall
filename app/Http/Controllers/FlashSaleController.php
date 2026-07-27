@@ -235,17 +235,25 @@ class FlashSaleController extends Controller
             $zone = Zone::where('zone_id', session('zone_id'))->first();
             if ($zone) {
                 $autoLocation = explode(' - ', $zone->zone_name)[0];
-                $autoLocation = explode(' / ', $autoLocation)[0];
-                $query->where('locations', 'like', "%{$autoLocation}%");
+                // Handle cases with or without spaces around the slash
+                $autoLocationParts = explode('/', str_replace(' / ', '/', $autoLocation));
+                $autoLocationBase = $autoLocationParts[0];
+                
+                $searchAutoLoc = str_replace('/', '%', $autoLocationBase);
+                $query->where('locations', 'like', "%{$searchAutoLoc}%");
             }
         }
 
         // Location filter
         if (request()->has('location') && !empty(request('location'))) {
             $location = request('location');
-            $query->where('locations', 'like', "%{$location}%");
+            
+            // Replace slashes with % wildcard to handle JSON-escaped slashes (\/) in the DB
+            $searchLoc = str_replace('/', '%', $location);
+            $query->where('locations', 'like', "%{$searchLoc}%");
+            
             // Store selected location in session so BannerService can use it
-            $zone = Zone::where('zone_name', 'like', "%{$location}%")->first();
+            $zone = Zone::where('zone_name', 'like', "%{$searchLoc}%")->first();
             if ($zone) {
                 session(['zone_id' => $zone->zone_id]);
             }

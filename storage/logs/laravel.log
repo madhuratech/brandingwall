@@ -21775,3 +21775,335 @@ Contact Number: 6369980868","Get BBQ Pizza @ 40% OFF*","http://bit.ly/3KRkGdu"]}
 #34 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\artisan(35): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
 #35 {main}
 "} 
+[2026-07-24 17:16:40] local.DEBUG: No user location available  
+[2026-07-24 17:16:40] local.DEBUG: No user location available  
+[2026-07-24 17:16:40] local.DEBUG: No user location available  
+[2026-07-24 17:16:40] local.DEBUG: No user location available  
+[2026-07-24 17:16:40] local.DEBUG: No user location available  
+[2026-07-24 17:16:40] local.DEBUG: No user location available  
+[2026-07-24 17:16:40] local.DEBUG: No user location available  
+[2026-07-24 17:16:40] local.DEBUG: No user location available  
+[2026-07-24 17:16:40] local.DEBUG: No user location available  
+[2026-07-24 17:16:40] local.DEBUG: No user location available  
+[2026-07-24 17:30:09] local.DEBUG: No user location available  
+[2026-07-24 17:30:09] local.DEBUG: No user location available  
+[2026-07-24 17:30:09] local.DEBUG: No user location available  
+[2026-07-24 17:30:09] local.DEBUG: No user location available  
+[2026-07-24 17:30:09] local.DEBUG: No user location available  
+[2026-07-24 17:30:09] local.DEBUG: No user location available  
+[2026-07-24 17:30:09] local.DEBUG: No user location available  
+[2026-07-24 17:30:09] local.DEBUG: No user location available  
+[2026-07-24 17:30:09] local.DEBUG: No user location available  
+[2026-07-24 17:30:09] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:30:16] local.DEBUG: No user location available  
+[2026-07-24 17:42:58] local.INFO: LOGIN_ATTEMPT {"email":"lanskillacademy@gmail.com","user_found":true,"status":1,"email_verified":true,"account_type":2} 
+[2026-07-27 14:32:09] local.DEBUG: No user location available  
+[2026-07-27 14:32:09] local.DEBUG: No user location available  
+[2026-07-27 14:32:09] local.DEBUG: No user location available  
+[2026-07-27 14:32:09] local.DEBUG: No user location available  
+[2026-07-27 14:32:09] local.DEBUG: No user location available  
+[2026-07-27 14:32:09] local.DEBUG: No user location available  
+[2026-07-27 14:32:09] local.DEBUG: No user location available  
+[2026-07-27 14:32:09] local.DEBUG: No user location available  
+[2026-07-27 14:32:09] local.DEBUG: No user location available  
+[2026-07-27 14:32:09] local.DEBUG: No user location available  
+[2026-07-27 14:33:50] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":1,"per_page":10,"ids_on_page":[1169,1168,1155,1151,1147,1125,1124,1123,1122,1121]} 
+[2026-07-27 14:33:52] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":1,"per_page":10,"ids_on_page":[1169,1168,1155,1151,1147,1125,1124,1123,1122,1121]} 
+[2026-07-27 14:34:02] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":1,"per_page":10,"ids_on_page":[1169,1168,1155,1151,1147,1125,1124,1123,1122,1121]} 
+[2026-07-27 14:34:03] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":1,"per_page":10,"ids_on_page":[1169,1168,1155,1151,1147,1125,1124,1123,1122,1121]} 
+[2026-07-27 14:34:07] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":2,"per_page":10,"ids_on_page":[1120,1119,1118,1117,1116,1115,1112,1113,1111,1110]} 
+[2026-07-27 14:34:08] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":2,"per_page":10,"ids_on_page":[1120,1119,1118,1117,1116,1115,1112,1113,1111,1110]} 
+[2026-07-27 14:34:10] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":3,"per_page":10,"ids_on_page":[1109,1107,1106,1105,1104,1103,1102,1101,1100,1098]} 
+[2026-07-27 14:34:11] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":3,"per_page":10,"ids_on_page":[1109,1107,1106,1105,1104,1103,1102,1101,1100,1098]} 
+[2026-07-27 14:34:13] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":4,"per_page":10,"ids_on_page":[1099,1097,1096,1095,1094,1093,1092,1091,1090,1089]} 
+[2026-07-27 14:34:14] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":4,"per_page":10,"ids_on_page":[1099,1097,1096,1095,1094,1093,1092,1091,1090,1089]} 
+[2026-07-27 14:34:17] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":5,"per_page":10,"ids_on_page":[1088,1087,1086,1085,1084,1082,1083,1081,1080,1079]} 
+[2026-07-27 14:34:18] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":5,"per_page":10,"ids_on_page":[1088,1087,1086,1085,1084,1082,1083,1081,1080,1079]} 
+[2026-07-27 14:34:20] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":6,"per_page":10,"ids_on_page":[1061,1060,1059,1058,1056,1057,1055,1054,1053,1052]} 
+[2026-07-27 14:34:21] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":6,"per_page":10,"ids_on_page":[1061,1060,1059,1058,1056,1057,1055,1054,1053,1052]} 
+[2026-07-27 14:34:24] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":7,"per_page":10,"ids_on_page":[1051,1049,1050,1048,1047,1044,1042,1041,1040,1038]} 
+[2026-07-27 14:34:25] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":7,"per_page":10,"ids_on_page":[1051,1049,1050,1048,1047,1044,1042,1041,1040,1038]} 
+[2026-07-27 14:34:27] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":8,"per_page":10,"ids_on_page":[1039,1037,1036,1035,1033,1034,1032,1031,1030,1029]} 
+[2026-07-27 14:34:28] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":8,"per_page":10,"ids_on_page":[1039,1037,1036,1035,1033,1034,1032,1031,1030,1029]} 
+[2026-07-27 14:34:30] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":9,"per_page":10,"ids_on_page":[1028,1027,1026,1025,1024,1023,1022,1021,1020,1019]} 
+[2026-07-27 14:34:31] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":9,"per_page":10,"ids_on_page":[1028,1027,1026,1025,1024,1023,1022,1021,1020,1019]} 
+[2026-07-27 14:34:34] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":10,"per_page":10,"ids_on_page":[1018,1017,1016,1015,1014,1013,1012,1011,1010,1009]} 
+[2026-07-27 14:34:35] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":10,"per_page":10,"ids_on_page":[1018,1017,1016,1015,1014,1013,1012,1011,1010,1009]} 
+[2026-07-27 14:34:38] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":11,"per_page":10,"ids_on_page":[1008,1007,1006,1005,1004,1003,1002,1001,1000,999]} 
+[2026-07-27 14:34:38] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":11,"per_page":10,"ids_on_page":[1008,1007,1006,1005,1004,1003,1002,1001,1000,999]} 
+[2026-07-27 14:34:41] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":12,"per_page":10,"ids_on_page":[998,997,996,995,994,993,992,991,990,989]} 
+[2026-07-27 14:34:42] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":12,"per_page":10,"ids_on_page":[998,997,996,995,994,993,992,991,990,989]} 
+[2026-07-27 14:34:45] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":13,"per_page":10,"ids_on_page":[988,987,986,985,984,983,982,981,980,979]} 
+[2026-07-27 14:34:46] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":13,"per_page":10,"ids_on_page":[988,987,986,985,984,983,982,981,980,979]} 
+[2026-07-27 14:34:49] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":14,"per_page":10,"ids_on_page":[978,977,976,975,974,973,972,971,969,968]} 
+[2026-07-27 14:34:49] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":14,"per_page":10,"ids_on_page":[978,977,976,975,974,973,972,971,969,968]} 
+[2026-07-27 14:34:52] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":15,"per_page":10,"ids_on_page":[967,966,965,964,963,962,961,960,959,958]} 
+[2026-07-27 14:34:53] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":15,"per_page":10,"ids_on_page":[967,966,965,964,963,962,961,960,959,958]} 
+[2026-07-27 14:34:55] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":16,"per_page":10,"ids_on_page":[957,956,955,954,953,952,951,950,949,948]} 
+[2026-07-27 14:34:56] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":16,"per_page":10,"ids_on_page":[957,956,955,954,953,952,951,950,949,948]} 
+[2026-07-27 14:34:59] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":17,"per_page":10,"ids_on_page":[947,946,945,944,943,942,941,940,939,938]} 
+[2026-07-27 14:35:00] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":17,"per_page":10,"ids_on_page":[947,946,945,944,943,942,941,940,939,938]} 
+[2026-07-27 14:35:02] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":18,"per_page":10,"ids_on_page":[937,936,935,934,933,932,931,930,929,928]} 
+[2026-07-27 14:35:03] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":18,"per_page":10,"ids_on_page":[937,936,935,934,933,932,931,930,929,928]} 
+[2026-07-27 14:35:06] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":19,"per_page":10,"ids_on_page":[927,926,924,923,922,921,920,919,918,917]} 
+[2026-07-27 14:35:07] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":19,"per_page":10,"ids_on_page":[927,926,924,923,922,921,920,919,918,917]} 
+[2026-07-27 14:35:17] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":20,"per_page":10,"ids_on_page":[916,915,914,913,912,911,910,909,908,907]} 
+[2026-07-27 14:35:17] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":20,"per_page":10,"ids_on_page":[916,915,914,913,912,911,910,909,908,907]} 
+[2026-07-27 14:35:18] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":20,"per_page":10,"ids_on_page":[916,915,914,913,912,911,910,909,908,907]} 
+[2026-07-27 14:35:21] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":21,"per_page":10,"ids_on_page":[906,905,904,903,902,901,900,899,898,897]} 
+[2026-07-27 14:35:22] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":21,"per_page":10,"ids_on_page":[906,905,904,903,902,901,900,899,898,897]} 
+[2026-07-27 14:35:39] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":1,"per_page":10,"ids_on_page":[1169,1168,1155,1151,1147,1125,1124,1123,1122,1121]} 
+[2026-07-27 14:35:40] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":1,"per_page":10,"ids_on_page":[1169,1168,1155,1151,1147,1125,1124,1123,1122,1121]} 
+[2026-07-27 14:46:28] local.ERROR: PHP Parse error: Syntax error, unexpected '=' on line 1 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected '=' on line 1 at C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\Exception\\ParseErrorException.php:44)
+[stacktrace]
+#0 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\CodeCleaner.php(332): Psy\\Exception\\ParseErrorException::fromParseError(Object(PhpParser\\Error))
+#1 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\CodeCleaner.php(261): Psy\\CodeCleaner->parse('<?php  = 'Thudi...', false)
+#2 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\Shell.php(848): Psy\\CodeCleaner->clean(Array, false)
+#3 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\Shell.php(877): Psy\\Shell->addCode(' = 'Thudiyalur/...', true)
+#4 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\Shell.php(1342): Psy\\Shell->setCode(' = 'Thudiyalur/...', true)
+#5 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\tinker\\src\\Console\\TinkerCommand.php(76): Psy\\Shell->execute(' = 'Thudiyalur/...')
+#6 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Laravel\\Tinker\\Console\\TinkerCommand->handle()
+#7 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(41): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#8 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(93): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#9 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#10 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(661): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#11 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(183): Illuminate\\Container\\Container->call(Array)
+#12 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Command\\Command.php(326): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#13 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(152): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#14 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(1078): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#15 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(324): Symfony\\Component\\Console\\Application->doRunCommand(Object(Laravel\\Tinker\\Console\\TinkerCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#16 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(175): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Application.php(102): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(155): Illuminate\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\artisan(35): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#20 {main}
+"} 
+[2026-07-27 14:47:31] local.ERROR: PHP Parse error: Syntax error, unexpected '=' on line 1 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected '=' on line 1 at C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\Exception\\ParseErrorException.php:44)
+[stacktrace]
+#0 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\CodeCleaner.php(332): Psy\\Exception\\ParseErrorException::fromParseError(Object(PhpParser\\Error))
+#1 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\CodeCleaner.php(261): Psy\\CodeCleaner->parse('<?php  = 'Thudi...', false)
+#2 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\Shell.php(848): Psy\\CodeCleaner->clean(Array, false)
+#3 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\Shell.php(877): Psy\\Shell->addCode(' = 'Thudiyalur/...', true)
+#4 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\Shell.php(1342): Psy\\Shell->setCode(' = 'Thudiyalur/...', true)
+#5 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\tinker\\src\\Console\\TinkerCommand.php(76): Psy\\Shell->execute(' = 'Thudiyalur/...')
+#6 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Laravel\\Tinker\\Console\\TinkerCommand->handle()
+#7 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(41): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#8 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(93): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#9 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#10 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(661): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#11 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(183): Illuminate\\Container\\Container->call(Array)
+#12 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Command\\Command.php(326): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#13 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(152): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#14 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(1078): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#15 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(324): Symfony\\Component\\Console\\Application->doRunCommand(Object(Laravel\\Tinker\\Console\\TinkerCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#16 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(175): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Application.php(102): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(155): Illuminate\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\artisan(35): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#20 {main}
+"} 
+[2026-07-27 15:00:43] local.ERROR: Class "RazorpayWebhookController" does not exist {"exception":"[object] (ReflectionException(code: -1): Class \"RazorpayWebhookController\" does not exist at C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php:234)
+[stacktrace]
+#0 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(234): ReflectionClass->__construct('RazorpayWebhook...')
+#1 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(156): Illuminate\\Foundation\\Console\\RouteListCommand->isVendorRoute(Object(Illuminate\\Routing\\Route))
+#2 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(125): Illuminate\\Foundation\\Console\\RouteListCommand->getRouteInformation(Object(Illuminate\\Routing\\Route))
+#3 [internal function]: Illuminate\\Foundation\\Console\\RouteListCommand->Illuminate\\Foundation\\Console\\{closure}(Object(Illuminate\\Routing\\Route), 5)
+#4 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Collections\\Arr.php(560): array_map(Object(Closure), Array, Array)
+#5 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Collections\\Collection.php(768): Illuminate\\Support\\Arr::map(Array, Object(Closure))
+#6 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(124): Illuminate\\Support\\Collection->map(Object(Closure))
+#7 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(110): Illuminate\\Foundation\\Console\\RouteListCommand->getRoutes()
+#8 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Illuminate\\Foundation\\Console\\RouteListCommand->handle()
+#9 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(41): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#10 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(93): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#11 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#12 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(661): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#13 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(183): Illuminate\\Container\\Container->call(Array)
+#14 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Command\\Command.php(326): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#15 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(152): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#16 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(1078): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(324): Symfony\\Component\\Console\\Application->doRunCommand(Object(Illuminate\\Foundation\\Console\\RouteListCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(175): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Application.php(102): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#20 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(155): Illuminate\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#21 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\artisan(35): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#22 {main}
+"} 
+[2026-07-27 15:02:08] local.ERROR: Class "RazorpayWebhookController" does not exist {"exception":"[object] (ReflectionException(code: -1): Class \"RazorpayWebhookController\" does not exist at C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php:234)
+[stacktrace]
+#0 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(234): ReflectionClass->__construct('RazorpayWebhook...')
+#1 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(156): Illuminate\\Foundation\\Console\\RouteListCommand->isVendorRoute(Object(Illuminate\\Routing\\Route))
+#2 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(125): Illuminate\\Foundation\\Console\\RouteListCommand->getRouteInformation(Object(Illuminate\\Routing\\Route))
+#3 [internal function]: Illuminate\\Foundation\\Console\\RouteListCommand->Illuminate\\Foundation\\Console\\{closure}(Object(Illuminate\\Routing\\Route), 5)
+#4 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Collections\\Arr.php(560): array_map(Object(Closure), Array, Array)
+#5 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Collections\\Collection.php(768): Illuminate\\Support\\Arr::map(Array, Object(Closure))
+#6 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(124): Illuminate\\Support\\Collection->map(Object(Closure))
+#7 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(110): Illuminate\\Foundation\\Console\\RouteListCommand->getRoutes()
+#8 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Illuminate\\Foundation\\Console\\RouteListCommand->handle()
+#9 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(41): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#10 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(93): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#11 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#12 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(661): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#13 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(183): Illuminate\\Container\\Container->call(Array)
+#14 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Command\\Command.php(326): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#15 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(152): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#16 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(1078): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(324): Symfony\\Component\\Console\\Application->doRunCommand(Object(Illuminate\\Foundation\\Console\\RouteListCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(175): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Application.php(102): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#20 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(155): Illuminate\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#21 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\artisan(35): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#22 {main}
+"} 
+[2026-07-27 15:06:55] local.ERROR: PHP Parse error: Syntax error, unexpected T_ENCAPSED_AND_WHITESPACE on line 1 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected T_ENCAPSED_AND_WHITESPACE on line 1 at C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\Exception\\ParseErrorException.php:44)
+[stacktrace]
+#0 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\CodeCleaner.php(332): Psy\\Exception\\ParseErrorException::fromParseError(Object(PhpParser\\Error))
+#1 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\CodeCleaner.php(261): Psy\\CodeCleaner->parse('<?php echo exec...', false)
+#2 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\Shell.php(848): Psy\\CodeCleaner->clean(Array, false)
+#3 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\Shell.php(877): Psy\\Shell->addCode('echo exec('find...', true)
+#4 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\Shell.php(1342): Psy\\Shell->setCode('echo exec('find...', true)
+#5 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\tinker\\src\\Console\\TinkerCommand.php(76): Psy\\Shell->execute('echo exec('find...')
+#6 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Laravel\\Tinker\\Console\\TinkerCommand->handle()
+#7 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(41): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#8 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(93): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#9 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#10 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(661): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#11 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(183): Illuminate\\Container\\Container->call(Array)
+#12 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Command\\Command.php(326): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#13 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(152): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#14 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(1078): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#15 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(324): Symfony\\Component\\Console\\Application->doRunCommand(Object(Laravel\\Tinker\\Console\\TinkerCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#16 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(175): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Application.php(102): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(155): Illuminate\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\artisan(35): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#20 {main}
+"} 
+[2026-07-27 15:07:42] local.ERROR: PHP Parse error: Syntax error, unexpected T_ENCAPSED_AND_WHITESPACE on line 1 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected T_ENCAPSED_AND_WHITESPACE on line 1 at C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\Exception\\ParseErrorException.php:44)
+[stacktrace]
+#0 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\CodeCleaner.php(332): Psy\\Exception\\ParseErrorException::fromParseError(Object(PhpParser\\Error))
+#1 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\CodeCleaner.php(261): Psy\\CodeCleaner->parse('<?php echo exec...', false)
+#2 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\Shell.php(848): Psy\\CodeCleaner->clean(Array, false)
+#3 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\Shell.php(877): Psy\\Shell->addCode('echo exec('find...', true)
+#4 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\psy\\psysh\\src\\Shell.php(1342): Psy\\Shell->setCode('echo exec('find...', true)
+#5 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\tinker\\src\\Console\\TinkerCommand.php(76): Psy\\Shell->execute('echo exec('find...')
+#6 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Laravel\\Tinker\\Console\\TinkerCommand->handle()
+#7 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(41): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#8 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(93): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#9 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#10 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(661): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#11 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(183): Illuminate\\Container\\Container->call(Array)
+#12 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Command\\Command.php(326): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#13 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(152): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#14 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(1078): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#15 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(324): Symfony\\Component\\Console\\Application->doRunCommand(Object(Laravel\\Tinker\\Console\\TinkerCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#16 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(175): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Application.php(102): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(155): Illuminate\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\artisan(35): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#20 {main}
+"} 
+[2026-07-27 15:08:24] local.ERROR: Class "RazorpayWebhookController" does not exist {"exception":"[object] (ReflectionException(code: -1): Class \"RazorpayWebhookController\" does not exist at C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php:234)
+[stacktrace]
+#0 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(234): ReflectionClass->__construct('RazorpayWebhook...')
+#1 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(156): Illuminate\\Foundation\\Console\\RouteListCommand->isVendorRoute(Object(Illuminate\\Routing\\Route))
+#2 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(125): Illuminate\\Foundation\\Console\\RouteListCommand->getRouteInformation(Object(Illuminate\\Routing\\Route))
+#3 [internal function]: Illuminate\\Foundation\\Console\\RouteListCommand->Illuminate\\Foundation\\Console\\{closure}(Object(Illuminate\\Routing\\Route), 5)
+#4 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Collections\\Arr.php(560): array_map(Object(Closure), Array, Array)
+#5 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Collections\\Collection.php(768): Illuminate\\Support\\Arr::map(Array, Object(Closure))
+#6 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(124): Illuminate\\Support\\Collection->map(Object(Closure))
+#7 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(110): Illuminate\\Foundation\\Console\\RouteListCommand->getRoutes()
+#8 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Illuminate\\Foundation\\Console\\RouteListCommand->handle()
+#9 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(41): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#10 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(93): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#11 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#12 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(661): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#13 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(183): Illuminate\\Container\\Container->call(Array)
+#14 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Command\\Command.php(326): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#15 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(152): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#16 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(1078): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(324): Symfony\\Component\\Console\\Application->doRunCommand(Object(Illuminate\\Foundation\\Console\\RouteListCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(175): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Application.php(102): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#20 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(155): Illuminate\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#21 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\artisan(35): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#22 {main}
+"} 
+[2026-07-27 15:08:35] local.ERROR: Class "RazorpayWebhookController" does not exist {"exception":"[object] (ReflectionException(code: -1): Class \"RazorpayWebhookController\" does not exist at C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php:234)
+[stacktrace]
+#0 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(234): ReflectionClass->__construct('RazorpayWebhook...')
+#1 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(156): Illuminate\\Foundation\\Console\\RouteListCommand->isVendorRoute(Object(Illuminate\\Routing\\Route))
+#2 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(125): Illuminate\\Foundation\\Console\\RouteListCommand->getRouteInformation(Object(Illuminate\\Routing\\Route))
+#3 [internal function]: Illuminate\\Foundation\\Console\\RouteListCommand->Illuminate\\Foundation\\Console\\{closure}(Object(Illuminate\\Routing\\Route), 5)
+#4 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Collections\\Arr.php(560): array_map(Object(Closure), Array, Array)
+#5 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Collections\\Collection.php(768): Illuminate\\Support\\Arr::map(Array, Object(Closure))
+#6 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(124): Illuminate\\Support\\Collection->map(Object(Closure))
+#7 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(110): Illuminate\\Foundation\\Console\\RouteListCommand->getRoutes()
+#8 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Illuminate\\Foundation\\Console\\RouteListCommand->handle()
+#9 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(41): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#10 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(93): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#11 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#12 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(661): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#13 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(183): Illuminate\\Container\\Container->call(Array)
+#14 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Command\\Command.php(326): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#15 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(152): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#16 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(1078): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(324): Symfony\\Component\\Console\\Application->doRunCommand(Object(Illuminate\\Foundation\\Console\\RouteListCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(175): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Application.php(102): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#20 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(155): Illuminate\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#21 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\artisan(35): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#22 {main}
+"} 
+[2026-07-27 15:08:45] local.ERROR: Class "RazorpayWebhookController" does not exist {"exception":"[object] (ReflectionException(code: -1): Class \"RazorpayWebhookController\" does not exist at C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php:234)
+[stacktrace]
+#0 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(234): ReflectionClass->__construct('RazorpayWebhook...')
+#1 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(156): Illuminate\\Foundation\\Console\\RouteListCommand->isVendorRoute(Object(Illuminate\\Routing\\Route))
+#2 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(125): Illuminate\\Foundation\\Console\\RouteListCommand->getRouteInformation(Object(Illuminate\\Routing\\Route))
+#3 [internal function]: Illuminate\\Foundation\\Console\\RouteListCommand->Illuminate\\Foundation\\Console\\{closure}(Object(Illuminate\\Routing\\Route), 5)
+#4 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Collections\\Arr.php(560): array_map(Object(Closure), Array, Array)
+#5 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Collections\\Collection.php(768): Illuminate\\Support\\Arr::map(Array, Object(Closure))
+#6 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(124): Illuminate\\Support\\Collection->map(Object(Closure))
+#7 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(110): Illuminate\\Foundation\\Console\\RouteListCommand->getRoutes()
+#8 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Illuminate\\Foundation\\Console\\RouteListCommand->handle()
+#9 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(41): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#10 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(93): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#11 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#12 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(661): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#13 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(183): Illuminate\\Container\\Container->call(Array)
+#14 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Command\\Command.php(326): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#15 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(152): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#16 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(1078): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(324): Symfony\\Component\\Console\\Application->doRunCommand(Object(Illuminate\\Foundation\\Console\\RouteListCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\symfony\\console\\Application.php(175): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Application.php(102): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#20 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(155): Illuminate\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#21 C:\\Users\\Hp\\Desktop\\Brandingwall\\well-known (1)\\artisan(35): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#22 {main}
+"} 
+[2026-07-27 15:09:54] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":1,"per_page":10,"ids_on_page":[1169,1168,1155,1151,1147,1125,1124,1123,1122,1121]} 
+[2026-07-27 15:09:56] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":1,"per_page":10,"ids_on_page":[1169,1168,1155,1151,1147,1125,1124,1123,1122,1121]} 
+[2026-07-27 15:10:06] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":0,"current_page":1,"per_page":10,"ids_on_page":[]} 
+[2026-07-27 15:10:08] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":0,"current_page":1,"per_page":10,"ids_on_page":[]} 
+[2026-07-27 15:10:21] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":2,"current_page":1,"per_page":10,"ids_on_page":[1125,890]} 
+[2026-07-27 15:10:23] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":2,"current_page":1,"per_page":10,"ids_on_page":[1125,890]} 
+[2026-07-27 15:10:27] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":1,"per_page":10,"ids_on_page":[1169,1168,1155,1151,1147,1125,1124,1123,1122,1121]} 
+[2026-07-27 15:10:29] local.INFO: ADMIN_INDEX_DEBUG: FlashSales page loaded {"total":732,"current_page":1,"per_page":10,"ids_on_page":[1169,1168,1155,1151,1147,1125,1124,1123,1122,1121]} 

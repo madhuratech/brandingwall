@@ -103,7 +103,10 @@
                 <div class="card border-0 shadow-sm mb-4">
                     <div class="card-body">
                         <span class="badge bg-info text-white mb-2">🎁 SPECIAL OFFER</span>
-                        <h2 class="text-dark fw-bold mb-0 fs-3"><?php echo e($currentLevel->offer_text ?: $currentLevel->name); ?></h2>
+                        <h2 class="text-dark fw-bold mb-2 fs-3"><?php echo e($currentLevel->offer_text ?: $currentLevel->name); ?></h2>
+                        <?php if($currentLevel->price_range): ?>
+                            <h3 class="text-muted fw-bold mb-0 fs-4"><?php echo e($currentLevel->price_range); ?></h3>
+                        <?php endif; ?>
                     </div>
                 </div>
                 <?php else: ?>
@@ -193,8 +196,10 @@
                                         <span
                                             class="badge text-danger rounded-pill px-3 py-2 fs-6">Rs.<?php echo e(number_format($level->offer_price, 2)); ?></span>
                                         <?php else: ?>
-                                        <span
-                                            class="badge text-dark rounded-pill px-3 py-2 fs-6"><?php echo e($level->name); ?></span>
+                                        <span class="badge text-dark rounded-pill px-3 py-2 fs-6">
+                                            <?php echo e($level->price_range ? $level->price_range . ' | ' : ''); ?><?php echo e($level->offer_text ?: $level->name); ?>
+
+                                        </span>
                                         <?php endif; ?>
                                     </div>
                                 </div>
