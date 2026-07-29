@@ -279,6 +279,11 @@ class FlashSaleController extends Controller
     // Show flash sale details
     public function show($id)
     {
+        // Clear zone_id for fresh location check if not coming from zone update or validation errors
+        if (!session('from_zone_update') && !session()->has('errors')) {
+            session()->forget('zone_id');
+        }
+
         $flashsale = FlashSale::with(['levels' => function($query) {
             $query->where('is_active', true)
                 ->orderBy('level_order')
