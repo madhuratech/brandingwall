@@ -338,6 +338,33 @@
                     </div>
                   </div>
                   
+                  <div class="col-12 mt-3" id="membershipSection" style="display: none;">
+                    <label class="form-label fw-bold"><i class="bi bi-card-checklist me-2"></i>Membership Plan</label>
+                    <div class="border rounded p-3 bg-light">
+                      @foreach($plans as $plan)
+                      <div class="form-check mb-2">
+                        <input class="form-check-input plan-radio" type="radio" name="plan_id" id="plan-{{ $plan->id }}" value="{{ $plan->id }}" data-fee="{{ $plan->offer_fee }}" required>
+                        <label class="form-check-label w-100 d-flex justify-content-between" for="plan-{{ $plan->id }}">
+                          <span>{{ $plan->duration }}</span>
+                          <span><del class="text-muted small">₹{{ $plan->actual_fee }}</del> <strong>₹{{ $plan->offer_fee }}</strong></span>
+                        </label>
+                      </div>
+                      @endforeach
+                      <hr>
+                      <div id="feeSummary" class="d-none">
+                        <div class="d-flex justify-content-between small">
+                          <span>Membership Fee:</span> <span id="summaryFee">₹0</span>
+                        </div>
+                        <div class="d-flex justify-content-between small">
+                          <span>GST (18%):</span> <span id="summaryGST">₹0</span>
+                        </div>
+                        <div class="d-flex justify-content-between fw-bold mt-2 pt-2 border-top text-primary">
+                          <span>Grand Total:</span> <span id="summaryTotal">₹0</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
                   <div class="col-12 mt-3">
                     <button type="submit" class="btn btn-primary w-100 py-3">
                       <span class="submit-text">Submit Application</span>
@@ -802,11 +829,27 @@
   });
 </script> --}}
 
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
 $(document).ready(function() {
     const $form = $('#kslForm');
     let isSubmitting = false;
     let alertTimeout;
+
+    $(document).on('change', 'input[name="location"]', function() {
+        $('#membershipSection').slideDown();
+    });
+
+    $(document).on('change', '.plan-radio', function() {
+        const fee = parseFloat($(this).data('fee'));
+        const gst = fee * 0.18;
+        const total = fee + gst;
+
+        $('#summaryFee').text('₹' + fee.toFixed(2));
+        $('#summaryGST').text('₹' + gst.toFixed(2));
+        $('#summaryTotal').text('₹' + total.toFixed(2));
+        $('#feeSummary').removeClass('d-none');
+    });
 
     // Form submission handler
     $form.off('submit').on('submit', function(e) {
@@ -816,7 +859,6 @@ $(document).ready(function() {
         if (isSubmitting) return;
         isSubmitting = true;
         
-        // Clear any existing timeout
         clearTimeout(alertTimeout);
         
         const $btn = $(this).find('[type="submit"]');
@@ -824,63 +866,98 @@ $(document).ready(function() {
         const $successMsg = $('#successAlert');
         const $errorMsg = $('#errorAlert');
         
-        // Show loading, hide previous messages
         $loading.removeClass('d-none');
         $successMsg.addClass('d-none');
         $errorMsg.addClass('d-none');
         
-        // Disable submit button and show spinner
         $btn.prop('disabled', true);
         $btn.find('.submit-text').text('Processing...');
         $btn.find('.spinner-border').removeClass('d-none');
         
         $.ajax({
-            url: '/ksl-booking',
+            url: '/ksl-payment-initiate',
             method: 'POST',
             data: $form.serialize(),
             dataType: 'json',
             success: function(response) {
-                // Show success message
-                $successMsg.text(response.message).removeClass('d-none');
-                
-                // Hide message after 5 seconds
-                alertTimeout = setTimeout(() => {
-                    $successMsg.fadeOut();
-                }, 5000);
-                
-                // Reset form but keep category selection
-                const selectedCategory = $('input[name="category"]:checked').val();
-                $form[0].reset();
-                
-                // Re-check the selected category if exists
-                if (selectedCategory) {
-                    $(`input[name="category"][value="${selectedCategory}"]`).prop('checked', true);
+                if(response.success) {
+                    var options = {
+                        "key": response.key, 
+                        "amount": response.amount,
+                        "currency": "INR",
+                        "name": "KSL 20/20",
+                        "description": response.plan_name + " Membership",
+                        "order_id": response.order_id,
+                        "handler": function (rzp_response){
+                            $.ajax({
+                                url: '/ksl-payment-success',
+                                method: 'POST',
+                                data: {
+                                    _token: $('input[name="_token"]').val(),
+                                    registration_id: response.registration_id,
+                                    razorpay_payment_id: rzp_response.razorpay_payment_id,
+                                    razorpay_order_id: rzp_response.razorpay_order_id,
+                                    razorpay_signature: rzp_response.razorpay_signature
+                                },
+                                success: function(verify_response) {
+                                    if(verify_response.success) {
+                                        window.location.href = verify_response.redirect_url;
+                                    } else {
+                                        alert("Payment Verification Failed. " + verify_response.message);
+                                    }
+                                },
+                                error: function(xhr) {
+                                    let msg = "Unknown error";
+                                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                                        msg = xhr.responseJSON.message;
+                                    }
+                                    alert("Payment Verification Error: " + msg);
+                                    console.error(xhr.responseText);
+                                }
+                            });
+                        },
+                        "prefill": {
+                            "name": $('input[name="name"]').val(),
+                            "email": $('input[name="email"]').val(),
+                            "contact": $('input[name="phone"]').val()
+                        },
+                        "theme": {
+                            "color": "#0d6efd"
+                        }
+                    };
+                    
+                    isSubmitting = false;
+                    $btn.prop('disabled', false);
+                    $loading.addClass('d-none');
+                    $btn.find('.submit-text').text('Submit Application');
+                    $btn.find('.spinner-border').addClass('d-none');
+                    
+                    var rzp1 = new Razorpay(options);
+                    rzp1.on('payment.failed', function (resp){
+                        alert("Payment Failed");
+                    });
+                    rzp1.open();
                 }
-                
-                // Reset location container
-                $('.location-container').html('<div class="text-center py-2 text-muted">Select a category first</div>');
             },
             error: function(xhr) {
                 let errorMsg = 'An error occurred. Please try again.';
                 if (xhr.status === 422) {
-                    errorMsg = Object.values(xhr.responseJSON.errors).join('\n');
+                    if (xhr.responseJSON.errors) {
+                        errorMsg = Object.values(xhr.responseJSON.errors).map(e => e.join('\n')).join('\n');
+                    } else if (xhr.responseJSON.message) {
+                        errorMsg = xhr.responseJSON.message;
+                    }
                 } else if (xhr.responseJSON?.message) {
                     errorMsg = xhr.responseJSON.message;
                 }
                 
                 $errorMsg.text(errorMsg).removeClass('d-none');
+                alertTimeout = setTimeout(() => { $errorMsg.fadeOut(); }, 5000);
                 
-                // Hide error after 5 seconds
-                alertTimeout = setTimeout(() => {
-                    $errorMsg.fadeOut();
-                }, 5000);
-                
-                // Scroll to error message
                 $('html, body').animate({
                     scrollTop: $errorMsg.offset().top - 100
                 }, 500);
-            },
-            complete: function() {
+                
                 isSubmitting = false;
                 $btn.prop('disabled', false);
                 $loading.addClass('d-none');
@@ -914,6 +991,9 @@ $(document).ready(function() {
         const $container = $('.location-container');
         
         $container.html('<div class="text-center py-3"><div class="spinner-border"></div></div>');
+        $('#membershipSection').slideUp();
+        $('.plan-radio').prop('checked', false);
+        $('#feeSummary').addClass('d-none');
         
         const isMultiReg = @json($multiRegistrationCategories).includes(category);
         const endpoint = isMultiReg ? '/get-all-areas' : '/get-available-areas';
@@ -932,13 +1012,15 @@ $(document).ready(function() {
                 const chunk = areas.slice(i, i + chunkSize);
                 
                 chunk.forEach(area => {
+                    let areaName = area.name || area;
+                    let displayLabel = area.name ? area.name + ' (Tot: ' + area.total + ' | Avail: ' + area.available + ')' : area;
                     html += `
                     <div class="col-md-4 col-6">
                         <div class="form-check">
                             <input class="form-check-input" type="radio" name="location" 
-                                   id="loc-${area.replace(/\s+/g, '-')}" value="${area}" required>
-                            <label class="form-check-label small" for="loc-${area.replace(/\s+/g, '-')}">
-                                ${area}
+                                   id="loc-${areaName.replace(/\s+/g, '-')}" value="${areaName}" required>
+                            <label class="form-check-label small" for="loc-${areaName.replace(/\s+/g, '-')}">
+                                ${displayLabel}
                             </label>
                         </div>
                     </div>`;

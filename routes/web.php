@@ -82,7 +82,10 @@ Route::name(USER_ROUTE_NAME_PREFIX . ".")->group(function () {
             Route::post('/payment-success', [ServiceController::class, 'handlePaymentSuccess'])->name('razorpay.payment.success');
             Route::post('/payment-failure', [ServiceController::class, 'handlePaymentFailure'])->name('razorpay.payment.failure');
           
-            Route::post('/ksl-booking', [KSLController::class, 'storeBooking'])->name('ksl-booking'); 
+            Route::post('/ksl-calculate-fees', [KSLController::class, 'calculateFees']);
+            Route::post('/ksl-payment-initiate', [KSLController::class, 'initiatePayment']);
+            Route::post('/ksl-payment-success', [KSLController::class, 'paymentSuccess']);
+            Route::get('/ksl-success/{id}', [KSLController::class, 'kslSuccess'])->name('ksl.success');
             Route::get('/get-all-areas', [KSLController::class, 'getAllAreas']);
             Route::get('/get-available-areas', [KSLController::class, 'getAvailableAreas'])->name('ksl.booking.areas');
 
@@ -177,3 +180,11 @@ Route::name(USER_ROUTE_NAME_PREFIX . ".")->group(function () {
         }
     );
 });
+
+// Shop Registration and Payment Flow Routes
+Route::post('/api/shop-registration/check-availability', [\App\Http\Controllers\ShopRegistrationController::class, 'checkAvailability']);
+Route::post('/api/shop-registration/calculate-fees', [\App\Http\Controllers\ShopRegistrationController::class, 'calculateFees']);
+Route::post('/api/shop-registration/validate', [\App\Http\Controllers\ShopRegistrationController::class, 'validateRegistration']);
+Route::post('/api/shop-payment/initiate', [\App\Http\Controllers\ShopPaymentController::class, 'initiatePayment']);
+Route::post('/api/shop-payment/success', [\App\Http\Controllers\ShopPaymentController::class, 'paymentSuccess']);
+Route::get('/ksl-success/{id}', [\App\Http\Controllers\KSLController::class, 'kslSuccess'])->name('ksl.success');
